@@ -199,6 +199,7 @@ EXPECTED = {
     "lead-screw-t8": lambda p: _axial(p.length, ("end_a", "end_b")),
     "round-steel-tube": lambda p: _axial(p.length, ("end_a", "end_b")),
     # bearings / linear
+    "crossed-roller-bearing": lambda p: _axial(p.width),
     "deep-groove-ball-bearing": lambda p: _axial(p.width),
     "lm-uu-linear-bearing": lambda p: {
         **_axial(p.length, ("end_a", "end_b")),
