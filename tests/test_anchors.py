@@ -200,6 +200,9 @@ EXPECTED = {
     "round-steel-tube": lambda p: _axial(p.length, ("end_a", "end_b")),
     # bearings / linear
     "deep-groove-ball-bearing": lambda p: _axial(p.width),
+    "strain-wave-circular-spline": lambda p: _axial(p.width),
+    "strain-wave-flexspline": lambda p: _axial(p.length),
+    "strain-wave-generator": lambda p: _axial(p.width),
     "lm-uu-linear-bearing": lambda p: {
         **_axial(p.length, ("end_a", "end_b")),
         "center": ((0, 0, p.length / 2), UP),
