@@ -101,7 +101,9 @@ must be registered on the part (`part.add_anchor`) first.
 ## Plastics, shafts, seals
 
 ```python
-heat_set_insert("M3")         # hole 4.0, length 5.7, depth 6.7, boss ...
+heat_set_insert("M3")         # CNC Kitchen: hole 4.0, length 5.7, depth 6.7, wall 1.6, boss 7.8
+heat_set_insert("M4", vendor="ruthex")   # hole 5.6 (CNC Kitchen 5.7): hole sizes are vendor-specific
+heat_set_insert("1/4-20")     # camera-thread insert, hole 8.1
 self_tap_hole(3, "PC")        # pilot 2.55 (0.85 d), boss 7.5, engagement 6
 keyway(20)                    # DIN 6885 A 6 x 6, t1 3.5 (shaft), t2 2.8 (hub)
 circlip_shaft(8); circlip_bore(22)   # DIN 471 / 472 groove Ø, width, ring thickness

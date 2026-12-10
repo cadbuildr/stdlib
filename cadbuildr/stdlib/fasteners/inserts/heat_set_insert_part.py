@@ -24,12 +24,13 @@ from cadbuildr.stdlib.common import (
     require_option,
 )
 from cadbuildr.stdlib.interfaces import InsertBody
+from cadbuildr.stdlib.standards.inserts import HEAT_SET_INSERTS
 
 
 @part(
     category="Fasteners/Threaded Inserts",
     name="Heat-Set Insert (brass)",
-    standard="Ruthex RX-series style · M2 – M6",
+    standard="CNC Kitchen chart · M2 – M6",
     description="Knurled brass insert melted into a 3D-printed pocket to give plastic a metal thread; sits flush with the face.",
     inputs={"with_thread": {"label": "Modeled thread"}},
     catalog_id="heat-set-insert",
@@ -37,15 +38,17 @@ from cadbuildr.stdlib.interfaces import InsertBody
     example={"size": "M3"},
 )
 class HeatSetInsert(Part):
-    # od = outer (knurl) diameter, l = length, hole = recommended pocket
-    # diameter in printed plastic (typical RX-series values).
+    # od = outer (knurl) diameter, l = length, hole = pocket diameter in
+    # printed plastic: the default-vendor (CNC Kitchen [S42]) standard rows of
+    # cadbuildr.stdlib.standards.inserts, the one insert table.
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
-        "M2": {"od": 3.6, "l": 3.0, "hole": 3.2},
-        "M2.5": {"od": 4.0, "l": 4.0, "hole": 3.6},
-        "M3": {"od": 4.6, "l": 5.7, "hole": 4.0},
-        "M4": {"od": 6.3, "l": 8.1, "hole": 5.6},
-        "M5": {"od": 7.1, "l": 9.5, "hole": 6.4},
-        "M6": {"od": 8.7, "l": 12.7, "hole": 8.0},
+        size: {
+            "od": row["standard"][2],
+            "l": row["standard"][1],
+            "hole": row["standard"][0],
+        }
+        for size, row in HEAT_SET_INSERTS.items()
+        if size in ("M2", "M2.5", "M3", "M4", "M5", "M6")
     }
 
     def __init__(self, size: OneOf[TABLE] = "M3", with_thread: bool = False):

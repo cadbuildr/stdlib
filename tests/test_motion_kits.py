@@ -198,7 +198,7 @@ def test_camera_mount_plate_unless_belt_clamp():
 
 BUILT = {name: build_layout(layout) for name, layout in LAYOUTS.items()}
 REFERENCE = json.load(
-    open(os.path.join(os.path.dirname(__file__), "data", "layouts_at_9466104.json"))
+    open(os.path.join(os.path.dirname(__file__), "data", "layouts_reference.json"))
 )
 
 
@@ -327,7 +327,7 @@ def _compare(asm, ref_key, ref_part):
 def test_solved_positions_match_the_old_coordinate_tables(
     name, values, ref_key, ref_part
 ):
-    """The joints put every part where the coordinate tables of git 9466104
+    """The joints put every part where the original coordinate tables
     did (boxes relative to the grounded plate), for the defaults and for a
     changed rod / length / spacing (lengths drive positions through the chain)."""
     asm = getattr(demos, f"build_{name}")(**values)

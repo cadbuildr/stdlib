@@ -13,18 +13,35 @@ register a ``mate_rule``. Importing a stdlib part module imports this one, so
 * ``RailTrack(series)`` (a profile rail's datum: bottom centre, +Z along the
   rail, +X up) <-> ``RailBlock(series)`` (a carriage's datum, same frame):
   slider — the carriage runs along the rail (``offset``).
+* ``Port(kind, size, rating)`` (female, a fluid connection on a body: +Z
+  out of the sealing face along the flow axis) <-> ``PortEnd(kind, size)``
+  (the mating end of a fitting / plug / pipe, +Z out of its end): rigid,
+  face to face, same ``kind`` and ``size``. ``kind`` is ``"thread"``
+  (``size`` "G1/4", "1/2 NPT"), ``"flange"`` (``size`` "EN 1092-1 DN25",
+  "ASME B16.5 NPS 1", ``rating`` "PN16" / "Class 150"), ``"barb"``
+  (``size`` = hose ID, mm), ``"tube"`` (push-fit, ``size`` = tube OD) or
+  ``"weld"`` (``size`` = pipe OD). ``Port`` <-> ``Port`` bolts two flanges
+  face to face; :func:`ports_mate` refuses EN with ASME, and PN10 with PN16
+  above DN150 (fluids-aero map §5.2).
 """
 
 from __future__ import annotations
 
 from cadbuildr.foundation.interfaces import Interface, mate_rule
+from cadbuildr.foundation.interfaces.types import same_value
 
 __all__ = [
     "InsertBody",
     "InsertPocket",
+    "PORT_KINDS",
+    "Port",
+    "PortEnd",
     "RailBlock",
     "RailTrack",
+    "ports_mate",
 ]
+
+PORT_KINDS = ("thread", "flange", "barb", "tube", "weld")
 
 
 class InsertPocket(Interface):
@@ -69,4 +86,83 @@ def insert_in_pocket(body, pocket, ctx):
 @mate_rule(RailBlock, RailTrack, joint="slider", flip=False, equal=["series"])
 def carriage_on_rail(block, track, ctx):
     """A carriage runs along its rail (offset along the rail)."""
+    return None
+
+
+class Port(Interface):
+    """A fluid port on a body (pump inlet / outlet, block, boss, flange
+    face): origin on the sealing face, +Z out along the flow axis."""
+
+    PARAMS = ("kind", "size", "rating")
+    ROLE = "female"
+
+    def __init__(self, *args, **params):
+        super().__init__(*args, **params)
+        kind = self.params.get("kind")
+        if kind is not None and kind not in PORT_KINDS:
+            raise ValueError(f"Port kind {kind!r}: choose from {list(PORT_KINDS)}")
+
+
+class PortEnd(Interface):
+    """The mating end of a fitting, plug or pipe (+Z out of the end, into
+    the port it screws / bolts / pushes into)."""
+
+    PARAMS = ("kind", "size", "rating")
+    ROLE = "male"
+
+    def __init__(self, *args, **params):
+        super().__init__(*args, **params)
+        kind = self.params.get("kind")
+        if kind is not None and kind not in PORT_KINDS:
+            raise ValueError(f"PortEnd kind {kind!r}: choose from {list(PORT_KINDS)}")
+
+
+def _rating_class(size, rating) -> str:
+    """EN 1092-1 PN10 and PN16 are one class up to DN150 (map §5.2)."""
+    s = str(size or "")
+    if rating in ("PN10", "PN16") and "DN" in s:
+        try:
+            if int(s.split("DN")[-1].strip()) <= 150:
+                return "PN10/16"
+        except ValueError:
+            pass
+    return str(rating)
+
+
+def ports_mate(a, b) -> list:
+    """Reasons two port specs do not connect (empty list: they do)."""
+    out = []
+    if a.kind != b.kind:
+        out.append(f"port kinds differ: {a.kind} vs {b.kind}")
+        return out
+    sa, sb = str(a.size or ""), str(b.size or "")
+    if a.kind == "flange" and (sa.startswith("EN") != sb.startswith("EN")):
+        out.append(
+            f"{sa} and {sb}: EN 1092-1 and ASME B16.5 flanges never bolt together"
+        )
+        return out
+    if a.size is not None and b.size is not None and not same_value(a.size, b.size):
+        out.append(f"port sizes differ: {a.size} vs {b.size}")
+    if (
+        a.rating is not None
+        and b.rating is not None
+        and _rating_class(a.size, a.rating) != _rating_class(b.size, b.rating)
+    ):
+        out.append(f"flange ratings differ: {a.rating} vs {b.rating}")
+    return out
+
+
+@mate_rule(PortEnd, Port)
+def fitting_in_port(end, port, ctx):
+    """A fitting, plug or pipe end seated in a port, face to face."""
+    for reason in ports_mate(end, port):
+        ctx.require(False, reason)
+    return None
+
+
+@mate_rule(Port, Port)
+def flange_to_flange(a, b, ctx):
+    """Two flange faces bolted together (same standard, size and class)."""
+    for reason in ports_mate(a, b):
+        ctx.require(False, reason)
     return None

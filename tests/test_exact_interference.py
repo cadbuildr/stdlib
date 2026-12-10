@@ -7,7 +7,7 @@ too, and line-to-line fits (shaft == bore) must come out clean.
 ``test_gear_mesh.py`` is the fast, kernel-free fallback for the gears.
 
 Needs ``cadbuildr-foundation[exact]`` (manifold3d) and a reachable kernel API
-(``CAD_COMPILE_API_BASE_URL``; a local kernel-api with no token configured
+(``CAD_COMPILE_API_BASE_URL``; a local kernel API with no token configured
 runs in open mode). Skips, with the reason, when either is missing.
 """
 
@@ -57,7 +57,7 @@ def test_example_has_no_solid_overlap(name, mesher):
 
 
 def test_exact_check_catches_a_mis_phased_gear(mesher, monkeypatch):
-    """Control: half a tooth off puts tooth on tooth (~20 mm^3 on openclaw)."""
+    """Control: half a tooth off puts tooth on tooth (~20 mm^3)."""
     import math
 
     from cadbuildr.foundation import Assembly

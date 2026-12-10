@@ -295,6 +295,10 @@ def get_catalog_entries() -> list[CatalogEntry]:
     for item in items("cadbuildr.stdlib"):
         if item.kind not in ("part", "assembly"):
             continue
+        # Sub-libraries (stdlib.catalogs / .drives / .piping) have their own
+        # manifests and panels; this catalog is stdlib's own items.
+        if str(getattr(item, "id", "stdlib:")).split(":", 1)[0] != "stdlib":
+            continue
         entry = _entry_for(item)
         entries[entry.id] = entry  # last registration wins
     return sorted(entries.values(), key=lambda e: (e.category, e.subcategory, e.name))

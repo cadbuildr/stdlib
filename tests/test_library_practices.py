@@ -21,8 +21,16 @@ from cadbuildr.stdlib.catalog import get_catalog_entries
 PKG = pathlib.Path(__file__).resolve().parents[1] / "cadbuildr" / "stdlib"
 get_catalog_entries()  # discovery: import every module once
 MANIFEST = get_manifest("cadbuildr.stdlib")
-ITEMS = {i["cls"]: i for i in MANIFEST["items"]}
-LIB_ITEMS = [i for i in items("cadbuildr.stdlib") if i.kind in ("part", "assembly")]
+
+# stdlib's own items. The sub-libraries it absorbed (stdlib.catalogs /
+# .drives / .piping) have their own manifests and tests under tests/<sub>/.
+OWN_ITEMS = [i for i in MANIFEST["items"] if i["id"].split(":", 1)[0] == "stdlib"]
+ITEMS = {i["cls"]: i for i in OWN_ITEMS}
+LIB_ITEMS = [
+    i
+    for i in items("cadbuildr.stdlib")
+    if i.kind in ("part", "assembly") and i.id.split(":", 1)[0] == "stdlib"
+]
 
 
 def test_no_module_uses_the_deprecated_catalog_part():
@@ -37,11 +45,16 @@ def test_no_module_uses_the_deprecated_catalog_part():
 def test_manifest_has_no_errors_and_one_section_per_top_category():
     assert "errors" not in MANIFEST
     sections = [s["label"] for s in MANIFEST["toolbar"]["sections"]]
-    tops = {i["category"].split("/")[0] for i in MANIFEST["items"]}
+    # the root toolbar also groups the sub-libraries' items (stdlib.catalogs,
+    # stdlib.drives, stdlib.piping) by their own top category
+    tops = {
+        i["category"].split("/")[0] for i in MANIFEST["items"] if i["kind"] != "project"
+    }
+    assert len(sections) == len(set(sections))
     assert set(sections) == tops
 
 
-@pytest.mark.parametrize("item", MANIFEST["items"], ids=lambda i: i["id"])
+@pytest.mark.parametrize("item", OWN_ITEMS, ids=lambda i: i["id"])
 def test_inputs_are_typed_and_bounded(item):
     for inp in item["inputs"]:
         w = inp["widget"]
@@ -55,7 +68,7 @@ def test_inputs_are_typed_and_bounded(item):
             )
 
 
-@pytest.mark.parametrize("item", MANIFEST["items"], ids=lambda i: i["id"])
+@pytest.mark.parametrize("item", OWN_ITEMS, ids=lambda i: i["id"])
 def test_configurable_items_offer_named_configurations(item):
     non_bool = [i for i in item["inputs"] if i["widget"]["kind"] != "bool"]
     if non_bool:
@@ -64,7 +77,7 @@ def test_configurable_items_offer_named_configurations(item):
 
 @pytest.mark.parametrize(
     "item",
-    [i for i in MANIFEST["items"] if i["kind"] == "part"],
+    [i for i in OWN_ITEMS if i["kind"] == "part"],
     ids=lambda i: i["id"],
 )
 def test_every_part_has_an_interface(item):

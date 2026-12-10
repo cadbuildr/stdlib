@@ -13,7 +13,11 @@ from cadbuildr.stdlib.catalog import get_catalog_manifest
 from cadbuildr.stdlib.fasteners.screws_and_bolts.din912_part import DIN912Screw
 
 MANIFEST = get_manifest("cadbuildr.stdlib")
-ITEMS = {i["cls"]: i for i in MANIFEST["items"]}
+
+# stdlib's own items. The sub-libraries it absorbed (stdlib.catalogs /
+# .drives / .piping) have their own manifests and tests under tests/<sub>/.
+OWN_ITEMS = [i for i in MANIFEST["items"] if i["id"].split(":", 1)[0] == "stdlib"]
+ITEMS = {i["cls"]: i for i in OWN_ITEMS}
 
 
 def test_manifest_library_block_and_toolbar():
@@ -30,9 +34,9 @@ def test_manifest_library_block_and_toolbar():
 
 def test_every_catalog_part_is_a_library_item_with_widgets():
     catalog = {(e["module"], e["cls"]) for e in get_catalog_manifest()}
-    items = {(i["module"], i["cls"]) for i in MANIFEST["items"]}
+    items = {(i["module"], i["cls"]) for i in OWN_ITEMS}
     assert catalog == items
-    for item in MANIFEST["items"]:
+    for item in OWN_ITEMS:
         assert item["anchors"], item["id"]
         for inp in item["inputs"]:
             assert inp["widget"]["kind"] in ("enum", "number", "bool", "text"), (
@@ -113,8 +117,6 @@ def test_installed_entry_point():
 
     eps = library_entry_points()
     if "cadbuildr.stdlib" not in eps:
-        pytest.skip(
-            "installed without package metadata: no entry points"
-        )
+        pytest.skip("installed without package metadata (source tree): no entry points")
     info = eps["cadbuildr.stdlib"]
     assert info["id"] == "stdlib" and info["dist"] == "cadbuildr-stdlib"

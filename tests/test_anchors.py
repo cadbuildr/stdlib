@@ -632,3 +632,37 @@ EXPECTED.update(
         },
     }
 )
+
+
+def _flange(p):
+    f = p.spec
+    z = p.plate_z + f.thickness
+    out = {"face": ((0, 0, p.length), UP), "weld_end": ((0, 0, 0), DOWN)}
+    for i in range(f.bolts):
+        a = 2 * math.pi * (i + 0.5) / f.bolts
+        out[f"bolt_{i}"] = ((f.pcd / 2 * math.cos(a), f.pcd / 2 * math.sin(a), z), UP)
+    return out
+
+
+EXPECTED.update(
+    {
+        "pipe-flange": _flange,
+        "g-port-boss": lambda p: {
+            "port": ((0, 0, p.height), UP),
+            "base": ((0, 0, 0), DOWN),
+        },
+        "g14-stop-plug": lambda p: {
+            "seat": ((0, 0, 0), DOWN),
+            "top": ((0, 0, 8.5), UP),
+        },
+        "hose-barb": lambda p: {
+            "seat": ((0, 0, 0), DOWN),
+            "hose_end": ((0, 0, p.length), UP),
+        },
+        "steel-pipe-b36-10m": lambda p: {
+            **_axial(p.length, ("end_a", "end_b")),
+            "weld_a": ((0, 0, 0), DOWN),
+            "weld_b": ((0, 0, p.length), UP),
+        },
+    }
+)

@@ -15,11 +15,15 @@ Modules: :mod:`.fits` (ISO 286 limits and fits, bearing seats, printed
 clearances), :mod:`.threads` (metric / unified threads, ISO 273 clearance,
 counterbores, countersinks, screw lengths), :mod:`.inserts` (heat-set inserts,
 self-tapping into plastic), :mod:`.shaft_features` (DIN 6885 keys, DIN 471 /
-472 circlips), :mod:`.seals` (AS568 / ISO 3601 O-rings, gland design),
+472 circlips), :mod:`.seals` (AS568 / ISO 3601 O-rings, gland design, Parker 5-2
+dynamic and rod glands, DIN 3760 lip-seal housings, EN 12756 mechanical seals),
+:mod:`.flanges` (EN 1092-1 PN10 / PN16 and ASME B16.5 Class 150 flanges),
+:mod:`.pipes` (ASME B36.10M schedules, EN metric pipe ODs),
 :mod:`.preferred` (Renard / E series, sheet gauges, stock sizes),
 :mod:`.materials` (density, E, yield, cost, process flags), :mod:`.surface`
 (Ra / N grades, ISO 2768 general tolerances), :mod:`.special_threads`
-(Tr lead screws, BSP / NPT pipe threads), :mod:`.wood` (pilot holes),
+(Tr lead screws, BSP / NPT pipe threads), :mod:`.wood` (pilot holes), :mod:`.wire` (AWG copper wire: diameter,
+ampacity, silicone OD),
 :mod:`.features` (holes and bores that ship with their interface) and
 :mod:`.cuts` (D-flats, keyways, circlip / O-ring grooves, captive-nut pockets). Lengths are mm; every lookup raises a
 :class:`StandardsError` naming the table and the known keys.
@@ -61,7 +65,22 @@ from .fits import (
 from .inserts import HeatSetInsert, SelfTapHole, heat_set_insert, self_tap_hole
 from .materials import MATERIALS, Material, material, materials_for
 from .preferred import preferred, sheet_gauge, stock_size
-from .seals import Gland, ORing, gland, oring, piston_groove
+from .flanges import FlangeMismatch, FlangeSpec, flange, flange_designations
+from .pipes import PipeSize, en_pipe_od, pipe
+from .seals import (
+    Gland,
+    LipSealHousing,
+    MechanicalSeal,
+    ORing,
+    RodGroove,
+    UnknownSealDimension,
+    gland,
+    lip_seal_housing,
+    mechanical_seal,
+    oring,
+    piston_groove,
+    rod_groove,
+)
 from .shaft_features import (
     Key,
     RetainingRing,
@@ -94,6 +113,20 @@ from .threads import (
 )
 
 __all__ = [
+    "FlangeMismatch",
+    "FlangeSpec",
+    "LipSealHousing",
+    "MechanicalSeal",
+    "PipeSize",
+    "RodGroove",
+    "UnknownSealDimension",
+    "en_pipe_od",
+    "flange",
+    "flange_designations",
+    "lip_seal_housing",
+    "mechanical_seal",
+    "pipe",
+    "rod_groove",
     "NutPocket",
     "captive_nut_pocket",
     "circlip_groove",

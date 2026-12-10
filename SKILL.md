@@ -1,13 +1,13 @@
 ---
 name: cadbuildr-stdlib
-description: The CADbuildr parts catalog — fasteners (screws, ISO/DIN nuts, washers, lock washers, set screws, heat-set and wire thread inserts, pins and clips, rivets, studs, standoffs), helical springs (compression / extension / torsion), knobs, handles and levelling feet, bearings (incl. flanged, thrust, pillow blocks), MGN rails, gears + racks, steppers, servos, profiles — every part carries anchors and typed interfaces; place hardware with assembly.connect / connect_with_screw / connect_with_bolt_and_nut / connect_heat_set_insert / mesh_gears / mesh_rack / mount_carriage instead of transform math.
+description: The CADbuildr parts catalog — fasteners (screws, nuts, washers, set screws, heat-set inserts, dowel pins, standoffs), bearings (incl. flanged, thrust, pillow blocks), MGN rails, gears + racks, steppers, servos, profiles, pipe fittings (flanges, steel pipe, G ports, plugs, hose barbs) and seal tables, power-transmission drives (GT2 / HTD / T / MXL timing belts and pulleys, roller chain and sprockets, V-belt sheaves, jaw / bellows / Oldham / disc couplings, keyed shafts, whole belt and chain drives with ratio / torque checks) and vendor catalogs by part number (goBILDA, HIWIN MGN, MISUMI shafts, any SKU via CatalogItem) — every part carries anchors and typed interfaces; place hardware with assembly.connect / connect_with_screw / connect_with_bolt_and_nut / connect_heat_set_insert / mesh_gears / mesh_rack / mount_carriage instead of transform math.
 ---
 
 # cadbuildr-stdlib
 
 The parts catalog every CADbuildr project stands on. **Never model
 standard hardware by hand — import it.** Needs
-`cadbuildr-foundation>=0.3.0,<0.4.0`.
+`cadbuildr-foundation>=0.3.0,<0.5.0`.
 
 ```python
 from cadbuildr.stdlib.fasteners import (
@@ -25,16 +25,8 @@ from cadbuildr.stdlib.power_transmission.pulleys import GT2Pulley, GT2Idler, GT2
 from cadbuildr.stdlib.power_transmission.shafts.shaft_collar_part import ShaftCollar
 from cadbuildr.stdlib.fasteners.retaining_rings import ExternalCirclip, InternalCirclip
 from cadbuildr.stdlib.linear_motion.rollers import VWheel
-# wave 2: standard parts
-from cadbuildr.stdlib.fasteners import (
-    ISO4032Nut, ISO4035Nut, NylonInsertNut, CapNut, FlangeNut,       # ISO 4032/4035/7040/10511, DIN 1587/6923
-    ISO7090Washer, DIN433Washer, ToothLockWasher,                    # ISO 7090, DIN 433, DIN 6798 A/J
-    ParallelPin, SpringPin, CoiledPin, CotterPin, ClevisPin, RClip,  # ISO 2338/8752/8750/1234/2341, DIN 11024
-    BlindRivet, SolidRivet, WireThreadInsert, StudBolt, DIN976Rod,   # ISO 15977/15983, DIN 660/661, 8140, 938/939, 976
-    pin_hole, rivet_hole, wire_thread_insert_hole,
-)
-from cadbuildr.stdlib.springs import CompressionSpring, ExtensionSpring, TorsionSpring
-from cadbuildr.stdlib.hardware import BallKnob, FixedHandle, LevellingFoot   # DIN 319, DIN 39, GN 343.1
+from cadbuildr.stdlib.fittings import Flange, HoseBarb, PortPlug, ThreadedPortBoss
+from cadbuildr.stdlib.profiles.tubes import SteelPipe
 ```
 
 Before building a substitute, list what exists:
@@ -78,18 +70,10 @@ asm.connect(carriage.interface("datum"), rail.interface("datum"), offset=80)  # 
 | `GT2Idler`, `GT2Belt` | idler: `belt_plane`, `axis` (Bore) / belt: `pulley_a`, `pulley_b`, `back` |
 | `VWheel` | `axis` (Bore 5), `contact` (V ridge tip, +Z radial) |
 | `AluExtrusion` | `end_a`, `end_b`, `axis`, `slot_*` (TSlot); `slot_anchor(name, at=)` slides along |
-| `ParallelPin`, `SpringPin`, `CoiledPin` | `end_a` / `end_b` (ShaftEnd), `axis` (Shaft); `pin_hole(face, pin, depth)` drills nominal d at the standard's fit (H7 / H12 / H10) and binds `Bore` |
-| `ClevisPin` | `head_seat` (PivotPin), `tip`, `axis` (Shaft); form B `split_pin` (Bore d1, +Z = part +Y) |
-| `CotterPin` / `RClip` | `axis` / `leg` (Shaft of the nominal = hole size) — connect to `ClevisPin.interface("split_pin")`; `eye`, `tip` |
-| `BlindRivet`, `SolidRivet` | `head_seat` (ScrewHead `rivet-<d>`), `tip`; `rivet_hole(face, rivet, depth)` binds the matching ScrewHole |
-| `WireThreadInsert` | `seat` (InsertBody), `top` (tapped ScrewHole); `wire_thread_insert_hole(face, "M6", "1.5d")` cuts the STI hole (InsertPocket) |
-| `StudBolt` | `metal_end` / `nut_end` (ScrewTip), `stud_seat` (flush with the tapped face), `axis` |
-| `CompressionSpring` | `bottom` / `top` (PlaneFace seats), `axis` (Bore Di — a guide rod) |
-| `ExtensionSpring` | `hook_a` / `hook_b` (PivotHole Di, +Z = part +Y, loop centres), `axis` |
-| `TorsionSpring` | `axis` (Bore Di — the arbor), `leg_a` / `leg_b` (PlaneFace, +Z along the leg) |
-| `BallKnob` | `bottom` (tapped ScrewHole), `top`, `axis` |
-| `FixedHandle` | `head_seat` (ScrewHead), `tip`, `top`, `axis` |
-| `LevellingFoot` | `bottom` (PlaneFace floor), `stud_tip` (ScrewTip), `axis` |
+| `Flange` | `face` (Port flange, clocks by bolt count), `weld_end` (Port weld), `bolt_<i>` (ScrewHole) |
+| `SteelPipe` | `end_a` / `end_b` (ShaftEnd), `axis` (Shaft), `weld_a` / `weld_b` (PortEnd weld) |
+| `ThreadedPortBoss` | `port` (Port thread, e.g. G1/4), `base` (PlaneFace) |
+| `HoseBarb`, `PortPlug` | `seat` (PortEnd thread, collar underside); barb `hose_end` (PortEnd barb = hose ID), plug `top` |
 
 A component is placed by one joint only and its parent must already be
 placed. Keep the part handles: anchors are queried on the part you built.
@@ -120,6 +104,39 @@ placed. Keep the part handles: anchors are queried on the part you built.
   centre along the rail; raises on series mismatch or overhang.
 - `tube_tee(asm, branch, main, at=)` — coped tube tee.
 
+## Pipes, ports and seals (fluids)
+
+Every fluid connection is a `Port(kind, size, rating)` (on the body: +Z out
+of the sealing face) or a `PortEnd` (on the fitting / plug / pipe end).
+`kind` is `thread` ("G1/4"), `flange` ("EN 1092-1 DN25" + rating "PN16",
+"ASME B16.5 NPS 1" + "Class 150"), `barb` (hose ID), `tube` or `weld`
+(pipe OD). `connect(PortEnd, Port)` seats a fitting; `connect(Port, Port)`
+bolts two flanges. Both refuse a size mismatch, EN with ASME (never
+interchangeable: DN15 PCD 65 vs NPS 1/2 BC 60.5), and PN10 with PN16
+above DN150. Fluid libraries put `Port` on their own inlets and outlets.
+
+```python
+from cadbuildr.stdlib.standards import flange, pipe, pipe_thread, gland, rod_groove, lip_seal_housing, mechanical_seal
+flange("EN 1092-1 DN25 PN16")     # OD 115, PCD 85, 4 x M12, K 18, neck to 33.7 pipe
+pipe("1", "40")                   # B36.10M: OD 33.401, wall 3.378 (OD fixed by NPS)
+pipe_thread("G1/4").tap_drill     # 11.8 (G 80 %); R / Rc use the 95 % drill
+gland(2.62, "dynamic_radial")     # Parker 5-2 row for THIS section: depth, width, squeeze
+gland(3.53, "dynamic_radial", backups=2)   # wider groove for two back-up rings, 63 RMS
+rod_groove(16, 2.62)              # rod gland: groove Ø = rod + 2 depth, AS568-114
+lip_seal_housing(30, 47, 7)       # DIN 3760: bore H8, shaft h11, Ra 0.2-0.8, >= 45 HRC
+mechanical_seal(20, "K")          # EN 12756: l1K 37.5 ± 1.5, rotating Ø da 37
+```
+
+- Never one squeeze for every cross-section: dynamic glands come from the
+  Parker 5-2 row (1.78: 15-25 %, 2.62: 10-17 %, 3.53: 9-16 %, 5.33: 8-14 %).
+- G threads seal on the face (O-ring / bonded washer); R and NPT seal on
+  the thread. Threads render as plain cylinders (a foundation `Thread` in a
+  boolean does not paint).
+- Unknown in the sources, so the API raises instead of guessing: the DIN
+  3760 size series (pass d, D, b from the seal catalogue), the ISO 3069
+  seal-chamber bore (`MechanicalSeal.chamber_bore`), ISO 5597 / 3601-2
+  metric housings, wiper grooves.
+
 ## Sizes and lengths
 
 - `length` is the standard's nominal length: **under the head** for cap,
@@ -137,35 +154,9 @@ placed. Keep the part handles: anchors are queried on the part you built.
 - `LeadScrewT8(length, lead="8")` is the printer Tr8x8: DIN 103 trapezoidal
   30°, 4 starts, **8 mm per turn** (`lead="2"`: Tr8x2 single start). Use
   `screw.lead` (not `pitch`) for a `ScrewRelation`; the nut takes the same `lead`.
-- Pins: nominal diameter = hole diameter (ISO 8752 / 8750 pins are oversize
-  in the free state); `CotterPin("3.2", 25).suits(12)` checks the ISO 1234
-  bolt range, `ClevisPin(...).SPLIT_PIN` names the cotter size.
-- Rivets: `BlindRivet(d, l).grip_range` / `.drill_diameter`; pass
-  `grip=` to have `check()` flag a wrong length. `StudBolt.length` is the
-  nut-end length l; `total_length = bm + l`.
 - `GT2Pulley` has a 7 mm set-screw hub by default (`set_screw_0/1`, M3:
   `connect_with_screw(asm, SetScrew("M3", 4, "cup"), p.anchor("set_screw_0"), drill=False)`);
   `hub=False` for a pulley used as an idler.
-
-## Springs
-
-Springs are real swept helices of round wire, sized by EN 13906:
-
-```python
-s = CompressionSpring(wire_diameter=1.6, mean_diameter=12, free_length=40,
-                      active_coils=7, ends="ground", wire="EN 10270-1", stroke=18)
-s.rate, s.solid_length, s.travel_to_solid, s.force(18), s.stress(18)
-```
-
-`active_coils` are whole turns (nt = n + 2 dead coils, DIN 2095);
-`__checks__` warns when `stroke` > 80 % of the travel to solid (error past
-solid), when D/d leaves 4..20 and when L0/D > 5.24 (buckling).
-`ExtensionSpring(d, D, body_coils, hook="german"|"hook", initial_tension=, extension=)`
-checks tau_k <= 0.45 Rm; `TorsionSpring(d, D, coils, leg_length, angle=, arbor=)`
-takes coils in quarter turns (sets the leg angle), checks sigma_q <= 0.7 Rm
-and that the wound-up bore clears the arbor. Formulas:
-`cadbuildr.stdlib.springs` (`compression_rate`, `torsion_rate`,
-`solid_length`, `shear_stress`, `SPRING_WIRES` moduli).
 
 ## Worked examples
 
@@ -181,3 +172,248 @@ Instantiate the part in Python first; run `assembly.check()`; then
 `show(...)` and confirm the render (a wood screw has a point, a machine
 screw does not; a placed nut sits on the far face, not in the plate; a
 rack's teeth sit in the pinion's gaps).
+
+## Drives: `cadbuildr.stdlib.power_transmission.drives`
+
+Use it whenever something is **driven by a belt, a chain or a coupling**.
+Never draw a pulley as a cylinder, never hand-place a belt, never guess a
+centre distance: the library builds the standard's tooth forms, solves the
+centre distance (or tensioner) for an exact belt / chain, and checks teeth in
+mesh. Needs `cadbuildr-foundation`, `cadbuildr-stdlib`.
+
+```python
+from cadbuildr.foundation import show
+from cadbuildr.stdlib.power_transmission.drives import MotorBeltDrive
+
+drive = MotorBeltDrive(profile="GT2-2M", motor="NEMA17", teeth_driver=20, teeth_driven=60, center_distance=120)
+print(drive.report().data)       # ratio, output rpm / torque, belt teeth, teeth in mesh, wrap
+print([i for i in drive.check() if i["severity"] != "info"])   # [] = good drive
+show(drive)
+```
+
+### Timing belts
+
+```python
+from cadbuildr.stdlib.power_transmission.drives import SyncPulley, BeltIdler, SyncBelt, SYNC_PROFILES
+
+SyncPulley(profile="GT2-2M", teeth=20, bore=5, belt_width=6)                 # set screws (default)
+SyncPulley(profile="HTD5M", teeth=30, bore=14, belt_width=15, bore_type="keyed+set_screw")
+SyncPulley(profile="T10", teeth=24, bore=20, belt_width=25, bore_type="keyed", flanges="none", hub_length=16)
+BeltIdler(profile="GT2-2M", kind="smooth", outside_diameter=18, bore=5)   # back-side idler
+SyncBelt(profile="GT2-2M", teeth_1=20, teeth_2=40, belt_teeth=158)       # C solved exactly
+```
+
+Profiles: `GT2-2M` (alias `GT2`), `GT2-3M`, `GT2-5M`, `HTD3M`, `HTD5M`, `HTD8M`
+(aliases `3M`/`5M`/`8M`), `T2.5`, `T5`, `T10`, `MXL`, `XL`, `L`.
+`bore_type`: `set_screw`, `keyed` (DIN 6885), `keyed+set_screw`, `pilot`.
+`flanges`: `both`, `one`, `none`. Pulley attributes: `pitch_diameter`,
+`outside_diameter`, `flange_diameter`, `band` (z of the toothed band),
+`height`, `threads` (cosmetic thread data).
+
+A belt on any path: `SyncBeltLoop(profile, wheels, belt_teeth, width)` with
+`Wheel(x, y, r, side, teeth, name, driving=True)`; wheels in loop order
+(counter-clockwise), `side=+1` inside the loop on the teeth, `-1` a back-side
+idler (its `r` is `BeltIdler.path_radius`). Raises `BeltLengthError` when the
+path is not `belt_teeth x pitch` long: move a wheel, or let
+`MotorBeltDrive(tensioner=True)` place the tensioner. `belt.tooth_phase(j)`
+is the angle to clock wheel `j` so a groove meets a belt tooth; `belt.mesh()`
+lists wrap and teeth in mesh.
+
+### Roller chain
+
+```python
+from cadbuildr.stdlib.power_transmission.drives import Sprocket, RollerChain, ChainDrive
+Sprocket(chain_number="40", teeth=15, hub_type="B", bore=15, bore_type="keyed+set_screw")
+Sprocket(chain_number="25", teeth=15, hub_type="A", bore=6, bore_type="pilot")  # plate
+RollerChain(chain_number="40", teeth_1=15, teeth_2=30, links=60)  # closes exactly; .center_distance
+ChainDrive(chain_number="08B", teeth_1=17, teeth_2=25, links=70, bore_1=16, bore_2=20)
+```
+
+Chains: `25`, `35`, `40`, `50`, `60` (ANSI) and `06B`, `08B`, `10B` (ISO 606).
+Odd `links` -> offset link + `drives.odd_pitches` warning.
+
+### V-belts, couplings, shafts
+
+```python
+from cadbuildr.stdlib.power_transmission.drives import VSheave, RigidCoupling, JawCoupling, BellowsCoupling, OldhamCoupling, DiscCoupling
+from cadbuildr.stdlib.power_transmission.drives import KeyedShaft, ParallelKey, ClampCollar
+VSheave(section="SPA", datum_diameter=160, grooves=2, bore=28)    # 34 / 38 deg by diameter
+JawCoupling(size="L070", bore_a=12, bore_b=14)                     # .misalignment, .rated_torque
+RigidCoupling(size="20", bore_a=5, bore_b=8, style="clamp")
+KeyedShaft(diameter=20, length=120, keyseats="20,100", grooves="40,80")
+ParallelKey(shaft_diameter=20, length=30); ClampCollar(bore="10", pieces="two-piece")
+```
+
+### Mating (connect, never transforms)
+
+```python
+a.ground(shaft)
+a.connect(pulley.interface("axis"), shaft.interface("axis"), offset=30, angle=0.0)   # Bore on Shaft
+a.connect(key.interface("bottom"), shaft.interface("keyseat_0"))                     # KeyFace on Keyseat
+a.connect(belt.interface("datum"), pulley.interface("pitch_plane"))                  # BeltDatum on PitchPlane
+a.connect(coupling.interface("bore_a"), motor.interface("shaft"), offset=2)
+```
+
+A GT2 belt does not mate an HTD pulley (`IncompatibleInterfaces`).
+
+### Calculators (`cadbuildr.stdlib.power_transmission.drives.calc`)
+
+`belt_length(d1, d2, C)`, `center_distance_for_belt(L, d1, d2)`,
+`wrap_angle(d_small, d_large, C)`, `teeth_in_mesh(z, wrap_deg)`,
+`sync_pitch_diameter(profile, z)`, `sprocket_pitch_diameter(p, z)`,
+`chain_length_pitches(z1, z2, C, p)`, `chain_center_distance(Lp, z1, z2, p)`,
+`vbelt_datum_length(d, D, C)`, `vbelt_center_distance(Ld, d, D)`,
+`drive_report(z_driver, z_driven, speed_rpm=, torque_nm=, efficiency=)`.
+
+### Checks
+
+`check()` / `show_dag(...)["checks"]`: `drives.teeth_in_mesh` (< 6 on a
+driving pulley), `drives.min_teeth` (per profile / sprocket < 9),
+`drives.odd_pitches`, `drives.wrap` (chain < 120 deg), `drives.min_diameter`
+(V-belt sheave), `drives.report` (info: the drive's numbers).
+
+Errors (all `ValueError`): `UnknownSizeError`, `BoreError`,
+`BeltLengthError`, `CenterDistanceError`, `DrivesError`.
+
+## Vendor catalogs: `cadbuildr.stdlib.catalogs`
+
+Vendor parts **by part number**. Each product family is ONE parametric
+`@part` taking `sku=` (the vendor part number); the SKU table gives the
+family parameters, so a part number is enough. Parts carry typed interfaces
+on named anchors: join them with `assembly.ground` + `assembly.connect`,
+**never** position them with coordinates, and finish with `assembly.check()`
+(it must return `[]`).
+
+```python
+from cadbuildr.foundation import Assembly, show
+from cadbuildr.stdlib.catalogs import (
+    from_sku, lookup, vendor_manifest,
+    GoBildaChannel, GoBildaGridPlate, GoBildaSonicHub, GoBildaNemaMount,
+)
+from cadbuildr.stdlib.actuators.stepper_motors.nema_stepper_part import StepperMotor
+```
+
+### Find a part
+
+- `from_sku("1120-0005-0144")` builds the part a vendor number stands for.
+- `lookup(sku)` -> row: `.params`, `.url` (product page), `.title`, `.mass_g`.
+- Prefix the vendor if two vendors share a number: `"gobilda:1309-0016-4008"`.
+- Unknown numbers raise `UnknownSku`; do not invent SKUs. List what exists:
+  `vendor_manifest("gobilda")["vendors"]["gobilda"]["families"]` or
+  `python -m cadbuildr.stdlib.catalogs manifest gobilda`.
+
+### goBILDA families
+
+| Class | SKUs (examples) | Anchors / interfaces |
+|---|---|---|
+| `GoBildaChannel(sku)` | `1120-NNNN-LLLL` U-channel 48x48, `1121-…` low-side 48x12, `1143-…` mini 32x12; N holes, length `24*(N+1)` | `web_<i>` (-Z), `web_<i>_r90` (same, clocked 90 deg), `side_l_<i>` / `side_r_<i>` (1120 only), `end_a`/`end_b`; all `GoBildaPatternThru` except the ends |
+| `GoBildaGridPlate(sku)` | `1116-0040-0056` (5x7 holes), `1117-…`/`1127-…` polycarbonate | `top_<ix>_<iy>`, `bottom_<ix>_<iy>` (`GoBildaPatternThru`) |
+| `GoBildaSonicHub(sku)` | `1309-0016-4008` 8mm REX, `-0008` 8mm round, `-1006` 6mm D | `face` (`GoBildaPatternTapped("16")`), `bore` (`Bore(d)`) |
+| `GoBildaNemaMount(sku)` | `1700-0016-0008/0011/0014/0017` (NEMA 8/11/14/17) | `mount` (`GoBildaPatternTapped("32")`), `motor` (`NemaFace(frame)`) |
+| `GoBildaYellowJacket(sku)` | `5203-2402-0019` (19.2:1) ... `-0188` | `face` (`GoBildaPatternTapped("16")`), `shaft` (`Shaft(8)`), `shaft_tip` |
+| `GoBildaRexShaft(sku)` | `2106-4008-0960` (96 mm), `2106-4008-<length x10>` | `axis` (`Shaft(8)`), `end_a`, `end_b` |
+| `GoBildaFlangedBearing(sku)` | `1611-0514-4008` (REX), `1611-0514-0008` (round) | `flange` (`BearingFace`, into a channel `seat_web_<i>` / `seat_side_l_<i>` / `seat_side_r_<i>`), `bore` (`Bore(8)`) |
+| `GoBildaSquareBeam(sku)` | `1106-0005-0040` ... `1106-0041-0328` | `top_<i>`/`bottom_<i>`/`left_<i>`/`right_<i>` (thru `"1"`), `end_a`/`end_b` (tapped `"1"`) |
+
+Other vendors (part numbers are parsed, any valid one works):
+
+| Class | Part numbers | Anchors / interfaces |
+|---|---|---|
+| `HiwinMgnRail(model_code)` | `MGNR<7/9/12/15>R<length>` | `track` (`HiwinRailTrack`, slider), `bottom` |
+| `HiwinMgnBlock(model_code)` | `MGN12H`, `MGN9C`, options `Z1P M` ignored | `seat` (`HiwinBlockSeat`), `top` (`PlaneFace`) |
+| `HiwinLinearGuide(model_code, travel)` | `MGN12H2R400` (2 blocks, 400 mm rail) | rail + blocks, sliders |
+| `MisumiLinearShaft(part_number)` | `[E-]<SFJ/SSFJ/PSFJ/PSSFJ/PSFG><D>-<L>` | `axis` (`RodAxis`: stdlib `LinearBearing` slides), `end_a`/`end_b` (`RodEnd`) |
+| `CatalogItem(part_number)` | any of the above | the part's interfaces, same names |
+
+Channel stations: index `i` is the i-th 14 mm hole from `end_a`, 24 mm apart.
+Pattern rule: a tapped face mates a thru face only if its pattern is listed
+there (48 mm faces carry `"16,32"`, the 32 mm mini channel web only `"16"`);
+thru-on-thru (channel on channel, plate on channel) needs one pattern in common.
+
+### Recipes
+
+Motor on a channel (shaft up through the first 14 mm hole):
+
+```python
+asm = Assembly()
+beam = GoBildaChannel(sku="1120-0005-0144"); asm.ground(beam)
+mount = GoBildaNemaMount(sku="1700-0016-0017")
+asm.connect(mount.interface("mount"), beam.interface("web_0"))
+motor = StepperMotor(frame=mount.nema_frame)          # stdlib, NemaBody
+asm.connect(motor.interface("mount_face"), mount.interface("motor"))
+```
+
+Channel across another (a leg) and a hub on a side wall:
+
+```python
+leg = GoBildaChannel(sku="1120-0003-0096")
+asm.connect(leg.interface("web_0_r90"), beam.interface("side_l_2"))
+hub = GoBildaSonicHub(sku="1309-0016-4008")
+asm.connect(hub.interface("face"), beam.interface("side_r_4"))
+assert asm.check() == []
+```
+
+Plate under a channel: `asm.connect(plate.interface("bottom_2_2"), beam.interface("web_0"))`.
+
+Motor + axle (cylindrical joints: `check()` reports their offsets as `info`):
+
+```python
+m = GoBildaYellowJacket(sku="5203-2402-0019")
+asm.connect(m.interface("face"), beam.interface("side_l_0"))
+asm.connect(GoBildaSonicHub().interface("bore"), m.interface("shaft"), offset=12)
+b = GoBildaFlangedBearing(); asm.connect(b.interface("flange"), beam.interface("seat_side_l_4"))
+axle = GoBildaRexShaft(sku="2106-4008-0640")
+asm.connect(axle.interface("axis"), b.interface("bore"), offset=-8)
+```
+
+Linear guide: `HiwinLinearGuide(model_code="MGN12H2R400", travel=40)`, or
+`asm.connect(block.interface("seat"), rail.interface("track"), offset=x)`.
+Misumi shaft + stdlib bearing:
+`asm.connect(LinearBearing(model="LM8UU").interface("end_a"), shaft.interface("axis"), offset=50)`.
+
+Whole demo, every input a part number: `GoBildaMotorFrame(channel=, leg=, motor_mount=, hub=)`.
+
+### BOM
+
+Every catalog part has `__bom__()` (cadbuildr-bom contract): `part_number`
+= SKU, `vendors=[{vendor, sku, url}]`, material/finish, mass only where the
+vendor publishes it, source pages in `extra`. No prices (vendor data we do
+not store). `cadbuildr.bom.build_bom(asm)` picks it up automatically.
+
+### Vendor STEP (only when the user asks)
+
+The parametric template is the default and is safe to share. If the user
+wants the vendor's exact model: they download it from `lookup(sku).url`
+themselves, then `cadbuildr.stdlib.catalogs.store_step(sku, "<file>")`, and build
+with `use_vendor_step=True` (anchors/interfaces unchanged). Never commit,
+upload or publish vendor STEP files; never fetch them without the user's
+explicit request (`download_step(..., accept_vendor_terms=True)`).
+`StepNotCached` says where to get and put the file.
+
+### Rules
+
+- Model only from a SKU in the table; a missing SKU is a catalog row to add
+  (with its public source page), not a hand-modelled part.
+- The models approximate unpublished values (wall thickness, hub length,
+  mount outline, hub clamp shape, MGN groove size): each class
+  docstring has an `Estimated:` list, and `Family.approximated` the same;
+  check them before machining against a model.
+- Do not copy vendor descriptions, images or prices into code or docs.
+
+## Process piping components: `cadbuildr.stdlib.piping`
+
+Standard piping parts as real hollow geometry, each end a `PipeEnd`
+interface (`assembly.connect` refuses ends that do not match in size,
+schedule, end type or class):
+
+```python
+from cadbuildr.stdlib.piping import Pipe, Elbow, WeldNeckFlange, FlangedJoint
+
+pipe = Pipe("4", "40", 600)          # NPS 4 Sch 40, 600 mm, bevelled ends
+elbow = Elbow("4", 90, "LR")         # ASME B16.9 long-radius elbow
+flange = WeldNeckFlange("4", 150)    # ASME B16.5 class 150
+joint = FlangedJoint("4", 150)       # two flanges, gasket, studs and nuts
+```
+
+To route pipe along a polyline with elbows, cut list and support-span
+checks, use `cadbuildr.mep.piping.PipeRun` (the `cadbuildr-mep` library).

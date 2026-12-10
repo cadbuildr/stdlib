@@ -24,6 +24,7 @@ from ._common import StandardsError, UnknownSize, lookup
 
 __all__ = [
     "BSP",
+    "BSP_R_TAP_DRILL",
     "NPT",
     "PipeThread",
     "TRAPEZOIDAL",
@@ -45,11 +46,18 @@ TRAPEZOIDAL: Dict[str, Tuple[float, float]] = {
 }
 
 # BSP (ISO 228-1 / ISO 7-1): size -> (major diameter mm, TPI, parallel tap drill mm).
+# Tap drills: the "G 80 %" column of the Wikipedia BSP table (fetched
+# 2026-12-02; fluids-aero map [S80], §7.3 #11). Its "R 95 %" column is BSP_R_TAP_DRILL.
 BSP: Dict[str, Tuple[float, int, float]] = {
     "1/16": (7.723, 28, 6.8), "1/8": (9.728, 28, 8.8), "1/4": (13.157, 19, 11.8),
-    "3/8": (16.662, 19, 15.25), "1/2": (20.955, 14, 19.0), "3/4": (26.441, 14, 24.5),
-    "1": (33.249, 11, 30.5), "1-1/4": (41.910, 11, 39.0), "1-1/2": (47.803, 11, 45.0),
-    "2": (59.614, 11, 57.0),
+    "3/8": (16.662, 19, 15.3), "1/2": (20.955, 14, 19.1), "3/4": (26.441, 14, 24.6),
+    "1": (33.249, 11, 30.9), "1-1/4": (41.910, 11, 39.5), "1-1/2": (47.803, 11, 45.4),
+    "2": (59.614, 11, 57.2),
+}
+# Tap drill for 95 % thread engagement (R / Rc taper ports before reaming) [S80].
+BSP_R_TAP_DRILL: Dict[str, float] = {
+    "1/16": 6.6, "1/8": 8.6, "1/4": 11.5, "3/8": 15.0, "1/2": 18.7, "3/4": 24.2,
+    "1": 30.4, "1-1/4": 39.1, "1-1/2": 45.0, "2": 56.8,
 }
 
 # NPT (ASME B1.20.1): size -> (pipe OD in, TPI, tap drill (name, in)).
@@ -155,8 +163,9 @@ def trapezoidal(designation: str) -> TrapezoidalThread:
 class PipeThread:
     """A pipe thread (55 degree BSP or 60 degree NPT); lengths in mm.
 
-    BSP ``tap_drill`` is the parallel (G / Rp) drill; a tapered Rc port is
-    drilled the same and then taper-reamed. NPT ``tap_drill`` is for tapping
+    BSP ``tap_drill`` is the parallel (G / Rp, 80 % engagement) drill; a
+    tapered R / Rc thread uses the 95 % drill (:data:`BSP_R_TAP_DRILL`)
+    before taper-reaming [S80]. NPT ``tap_drill`` is for tapping
     without reaming."""
 
     designation: str
@@ -206,6 +215,8 @@ def pipe_thread(designation: str) -> PipeThread:
         )
     major, tpi, drill = lookup(BSP, size, "BSP size")
     tapered = prefix in ("R", "RC", "BSPT") or suffix == "BSPT"
+    if tapered:
+        drill = BSP_R_TAP_DRILL[size]
     label = {"": "G", "BSPP": "G", "BSPT": "R"}.get(prefix, m.group(1))
     if suffix == "BSPT":
         label = "R"

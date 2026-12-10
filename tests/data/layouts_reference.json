@@ -1,5 +1,5 @@
 {
-"_source": "coordinate tables of git 9466104 (motion_kits/demos.py, gearbox/demos.py); boxes in the grounded part's frame",
+"_source": "the original coordinate tables of motion_kits/demos.py and gearbox/demos.py; boxes in the grounded part's frame",
 "linear_stage": {
 "bearing_0a": [
 [

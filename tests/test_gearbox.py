@@ -138,7 +138,7 @@ LAYOUTS = {
     "two_live": two_stage_layout(stage2_as_assembly=True),
 }
 REFERENCE = json.load(
-    open(os.path.join(os.path.dirname(__file__), "data", "layouts_at_9466104.json"))
+    open(os.path.join(os.path.dirname(__file__), "data", "layouts_reference.json"))
 )
 
 
@@ -246,7 +246,7 @@ def _boxes(asm, ref):
     ],
 )
 def test_solved_positions_match_the_old_coordinate_tables(values, ref_key):
-    """Boxes relative to plate A equal the coordinate tables of git 9466104,
+    """Boxes relative to plate A equal the original coordinate tables,
     also with another module / tooth split / bearing (the joints re-space)."""
     got = _boxes(build_single_stage(**values), "plate_a")
     want = REFERENCE[ref_key]

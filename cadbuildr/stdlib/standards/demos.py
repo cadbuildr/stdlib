@@ -65,8 +65,7 @@ BOLT_SIZES = ["M3", "M4", "M5", "M6", "M8"]
 
 # Library declarations, applied by :func:`register` (not at import): stdlib's
 # catalog-wide tests (tests/test_anchors.py EXPECTED table, catalog ==
-# manifest) would otherwise have to list these demo items first. TODO(stdlib):
-# once those tests accept the Standards section, decorate at import.
+# manifest) would otherwise have to list these demo items first.
 _DECLARED: list = []
 
 

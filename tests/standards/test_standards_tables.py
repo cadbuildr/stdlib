@@ -38,9 +38,43 @@ def test_heat_set_inserts():
     assert m3.boss > m3.outer
     assert heat_set_insert("M3", "short").length == 3.0
     with pytest.raises(UnknownSize):
-        heat_set_insert("M6", "short")
+        heat_set_insert("M10", "short")
     with pytest.raises(UnknownSize):
         heat_set_insert("M7")
+
+
+def test_heat_set_inserts_by_vendor():
+    # print-at-home map 4.2: CNC Kitchen chart [S42], Ruthex via reseller [S43]
+    m25 = heat_set_insert("M2.5")
+    assert (m25.outer, m25.hole, m25.length) == (4.6, 4.0, 4.0)  # discrepancy #1
+    assert heat_set_insert("M2").length == 3.0
+    assert heat_set_insert("M2", vendor="ruthex").length == 4.0
+    assert (
+        heat_set_insert("M4").hole == 5.7
+        and heat_set_insert("M4", vendor="ruthex").hole == 5.6
+    )
+    assert (
+        heat_set_insert("M5").hole == 6.5
+        and heat_set_insert("M5", vendor="ruthex").hole == 6.4
+    )
+    assert heat_set_insert("M6").hole == 8.1  # discrepancy #2
+    assert (heat_set_insert("M4").min_wall, heat_set_insert("M5").min_wall) == (
+        2.1,
+        2.6,
+    )  # #3
+    m3 = heat_set_insert("M3")
+    assert m3.min_wall == 1.6 and m3.boss == pytest.approx(4.6 + 3.2)  # #4 (was 3.45)
+    cam = heat_set_insert('1/4"-20')
+    assert (cam.size, cam.hole, cam.length, cam.thread_diameter) == (
+        "1/4-20",
+        8.1,
+        12.7,
+        6.35,
+    )
+    assert heat_set_insert("3/8-16").hole == 12.0
+    assert heat_set_insert("M3", "voron").hole == 4.45
+    with pytest.raises(UnknownSize, match="cnckitchen"):
+        heat_set_insert("M6", vendor="ruthex")  # unknown in the Ruthex table
 
 
 def test_self_tap_into_plastic():

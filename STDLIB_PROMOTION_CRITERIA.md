@@ -57,7 +57,7 @@ project, and the bar an item must clear to graduate.
 
 ## Promotion path from a domain library or project
 
-1. Open a funnel feature item naming the hand-rolled copies.
+1. Open an issue naming the hand-rolled copies.
 2. Move the class into stdlib meeting the bar above; leave a re-export (or a
    deprecated alias with `DeprecationWarning`) at the old path for one
    release.

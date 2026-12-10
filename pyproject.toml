@@ -1,18 +1,22 @@
 [project]
 name = "cadbuildr-stdlib"
-version = "0.5.0"
+version = "0.6.0"
 description = "Standard library for cadbuildr with tools, parts, assemblies built on top of foundation"
+license = "MIT"
 requires-python = ">=3.10.0,<4.0.0"
 authors = [
     {name = "Cadbuildr Team"},
 ]
 dependencies = [
-    "cadbuildr-foundation>=0.3.0,<0.4.0",
+    "cadbuildr-foundation>=0.3.0,<0.5.0",
 ]
 
 # Library discovery (cadbuildr.foundation.library): id = import root.
 [project.entry-points."cadbuildr.libraries"]
 stdlib = "cadbuildr.stdlib"
+"stdlib.catalogs" = "cadbuildr.stdlib.catalogs"
+"stdlib.drives" = "cadbuildr.stdlib.power_transmission.drives"
+"stdlib.piping" = "cadbuildr.stdlib.piping"
 
 [tool.cadbuildr.dependencies]
 cadbuildr-foundation = "^0.3.0"
@@ -21,7 +25,7 @@ cadbuildr-foundation = "^0.3.0"
 dev = [
     "pytest>=8",
     # check_interference(exact=True) in tests/test_exact_interference.py
-    "cadbuildr-foundation[exact]",
+    "cadbuildr-foundation[exact]>=0.4.0,<0.5.0",
 ]
 
 [tool.pytest.ini_options]
@@ -39,3 +43,4 @@ requires = [
     "hatchling>=1.27.0",
 ]
 build-backend = "hatchling.build"
+

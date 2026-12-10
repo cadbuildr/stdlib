@@ -25,10 +25,6 @@ from cadbuildr.foundation.library import cli
 from cadbuildr.foundation.library.evaluate import resolve_item
 from cadbuildr.foundation.library.registry import call_configurable
 
-try:  # demo_skate is optional; skip its checks when it is not installed
-    from cadbuildr.demo_skate import skateboard_layout
-except ImportError:  # pragma: no cover
-    skateboard_layout = None
 from cadbuildr.stdlib.gearbox import single_stage_layout, two_stage_layout
 from cadbuildr.stdlib.motion_kits import demos
 
@@ -76,7 +72,6 @@ def _pool():
         demos.xy_gantry_layout(),
         single_stage_layout(),
         two_stage_layout(stage2_as_assembly=True),
-        *([skateboard_layout()] if skateboard_layout else []),
     ]
     seen = {}
     for layout in layouts:
@@ -186,8 +181,6 @@ def test_cli_rules(monkeypatch):
     assert doc["format"] == "cadbuildr.mate-rules/1"
     names = {r["name"] for r in doc["rules"]}
     assert {"screw_in_hole", "bearing_on_rod", "rod_in_hole"} <= names
-    if skateboard_layout:  # demo_skate registers its own rules
-        assert "wheel_on_axle" in names
     rule = next(r for r in doc["rules"] if r["name"] == "bearing_on_rod")
     assert (rule["a"], rule["b"], rule["joint"], rule["jointType"]) == (
         "BearingFace",
@@ -201,6 +194,7 @@ def test_cli_rules(monkeypatch):
         "axisymmetric": True,
         "reversible": True,
         "doc": "Rod axis (+Z along the rod): linear bearings slide on it.",
+        "module": "cadbuildr.foundation.interfaces",
     }
 
 
