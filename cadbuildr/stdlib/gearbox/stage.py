@@ -12,13 +12,18 @@ from cadbuildr.stdlib.bearings.ball_bearings.deep_groove_part import (
 from cadbuildr.stdlib.fasteners.nuts.hex_din934_part import HexNut
 from cadbuildr.stdlib.fasteners.screws_and_bolts.din912_part import DIN912Screw
 from cadbuildr.stdlib.fasteners.washers.din125_part import DIN125Washer
-from cadbuildr.stdlib.gearbox.geometry import StageGeometry, stage_items, stage_loops
+from cadbuildr.stdlib.gearbox.geometry import (
+    STAGE_BEARINGS,
+    StageGeometry,
+    stage_items,
+    stage_loops,
+)
 from cadbuildr.stdlib.gearbox.plate_part import GearboxPlate
 from cadbuildr.stdlib.gearbox.spacer_part import Spacer
 from cadbuildr.stdlib.power_transmission.gears.spur_gear_part import SpurGear
 from cadbuildr.stdlib.power_transmission.shafts.base_part import Shaft
 
-BEARINGS: dict = DeepGrooveBearing.TABLE
+BEARINGS: dict = STAGE_BEARINGS
 
 
 @assembly(

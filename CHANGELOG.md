@@ -5,6 +5,40 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [0.6.1] - 2026-12-10
+
+Typed catalog specs, `select()` and vendor packages. The vendor catalog
+packages (`cadbuildr-vendor-*`) need 0.6.1.
+
+### Added
+
+- Vendor packages: a separate distribution registers its vendor through the
+  `cadbuildr.catalogs` entry point (`load_vendor_packages`; import errors
+  are reported in the manifest, never fatal).
+- Typed specs per SKU (`SkuRow.specs`, keys from `SPEC_FIELDS`: torque,
+  speed, gear ratio / type, voltage, currents, mass, bus, encoder, backlash,
+  brake...), `SkuRow.datasheet` / `cad_url`, `Family.last_verified`,
+  `bom_only` families (purchased lines without geometry) and `item_id`,
+  `Vendor.package` / `catalog_version`.
+- `select(...)` over specs (`"peak_torque_nm>=40"`, `mass_kg__le=1`,
+  `sort="-peak_torque_nm"`) and `python -m cadbuildr.stdlib.catalogs select`.
+  `bom_for` carries the datasheet, catalog package + version and
+  `last_verified`; `download_step` defaults to the row's `cad_url`.
+- Canonical spec values: `BUSES` and `GEAR_TYPES` (`SpecField.values`); a
+  vendor's own wording ("CAN BUS", "Harmonic Drive") is mapped onto them in
+  the vendor package, so `select(bus="CAN")` works across catalogs.
+- `cadbuildr.stdlib.standards.BoltCircle`: `count` holes on a pitch circle
+  (`.key` like `6xM3@PCD26`, `.points()`, tap drill / clearance from the
+  thread tables), shared by actuator flanges, hubs and motor faces.
+- `DeepGrooveBearing`: thin-section 6802, 6803, 6804 and 6805 rows; 6804
+  carries a catalogue mass and a US vendor in `__bom__`.
+
+### Changed
+
+- `gearbox`: the spur gear stage takes bearings with bores up to 12 mm
+  (`STAGE_BEARINGS`) and sizes its plates from them, so larger rows in the
+  bearing table do not resize existing stages.
+
 ## [0.6.0] - 2026-12-09
 
 Standard and vendor parts live in stdlib. Works with

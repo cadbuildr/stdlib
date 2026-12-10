@@ -66,8 +66,7 @@ usage: [`SKILL.md`](SKILL.md).
 
 ## Vendor catalogs (`cadbuildr.stdlib.catalogs`)
 
-Was `cadbuildr-catalogs` (library id `catalogs`, never on PyPI); now the
-sub-library `stdlib.catalogs`.
+The sub-library `stdlib.catalogs`.
 
 Third-party vendor catalogs for CADbuildr, **data-driven**: one parametric
 `@part` per product family (with interfaces and anchors, so parts join with
@@ -123,8 +122,7 @@ and build with `use_vendor_step=True`. The file lives in
 
 ## Drives (`cadbuildr.stdlib.power_transmission.drives`)
 
-Was the open `cadbuildr-drives` repository; now the sub-library
-`stdlib.drives`, installed with `cadbuildr-stdlib`.
+The sub-library `stdlib.drives`, installed with `cadbuildr-stdlib`.
 
 Power transmission (`import cadbuildr.stdlib.power_transmission.drives`,
 library id `stdlib.drives`): timing belts and pulleys,

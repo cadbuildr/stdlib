@@ -28,6 +28,23 @@ class DeepGrooveBearing(Part):
         "608": {"d": 8.0, "D": 22.0, "B": 7.0},
         "6800": {"d": 10.0, "D": 19.0, "B": 5.0},
         "6801": {"d": 12.0, "D": 21.0, "B": 5.0},
+        "6802": {"d": 15.0, "D": 24.0, "B": 5.0},
+        "6803": {"d": 17.0, "D": 26.0, "B": 5.0},
+        "6804": {"d": 20.0, "D": 32.0, "B": 7.0},
+        "6805": {"d": 25.0, "D": 37.0, "B": 7.0},
+    }
+    # Catalogue mass (g) of the shielded bearing, ISO 15 thin-section 68xx
+    # (SKF / INA tables): 6804 18 g (INA 6804-2RS).
+    MASS_G: ClassVar[dict[str, float]] = {"6804": 18.0}
+    # A US vendor per model (list price for one, 2026-12-09).
+    VENDORS: ClassVar[dict[str, dict]] = {
+        "6804": {
+            "vendor": "VXB",
+            "sku": "6804-2RS",
+            "url": "https://vxb.com/products/6804-2rs-sealed-bearing-20x32x7",
+            "unit_cost": 9.99,
+            "currency": "USD",
+        },
     }
 
     def __init__(self, model: OneOf[TABLE] = "608"):
@@ -82,3 +99,15 @@ class DeepGrooveBearing(Part):
         self.paint(STEEL)
         self.shield_color = BLACK_OXIDE
         self.model = model
+
+    def __bom__(self) -> dict:
+        """Catalogue mass when :attr:`MASS_G` lists the model (the part
+        number and designation come from the cadbuildr-bom stdlib producer)."""
+        out: dict = {}
+        mass = self.MASS_G.get(self.model)
+        if mass is not None:
+            out.update(mass_kg=mass / 1000.0, mass_source="catalog")
+        vendor = self.VENDORS.get(self.model)
+        if vendor is not None:
+            out.update(vendors=[vendor], unit_cost=vendor["unit_cost"], currency="USD")
+        return out

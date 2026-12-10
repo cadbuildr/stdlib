@@ -53,7 +53,11 @@ GEAR_GAP = 4.0  # axial clearance between a gear face and a plate's inner face
 PLATE_THICKNESS = 8.0
 SHAFT_EXTENSION = 20.0  # input / output shaft beyond the plates
 SHOULDER = 1.0  # minimum plate material behind a bearing seat
-MAX_BEARING_OD = max(b["D"] for b in DeepGrooveBearing.TABLE.values())
+# Bearings a stage can take: bores up to 12 mm (the pinion root must clear
+# the shaft). The plate outline is sized for the largest of them, so adding
+# a bigger row to the bearing table does not resize every stage.
+STAGE_BEARINGS = {k: v for k, v in DeepGrooveBearing.TABLE.items() if v["d"] <= 12.0}
+MAX_BEARING_OD = max(b["D"] for b in STAGE_BEARINGS.values())
 
 
 def gear_mesh_phase_deg(z_gear: int) -> float:

@@ -301,6 +301,16 @@ from cadbuildr.stdlib.actuators.stepper_motors.nema_stepper_part import StepperM
 - Unknown numbers raise `UnknownSku`; do not invent SKUs. List what exists:
   `vendor_manifest("gobilda")["vendors"]["gobilda"]["families"]` or
   `python -m cadbuildr.stdlib.catalogs manifest gobilda`.
+- **Pick by spec**: `select("peak_torque_nm>=40", mass_kg__le=1.5,
+  bus="EtherCAT", sort="mass_kg")` returns rows whose published specs
+  (`row.specs`, keys in `SPEC_FIELDS`) match; rows missing a spec never
+  match. CLI: `python -m cadbuildr.stdlib.catalogs select "torque_nm>=10"`.
+- **Vendor packages** (`pip install cadbuildr-vendor-<vendor>`, e.g.
+  `cadbuildr-vendor-myactuator`) register themselves: `lookup`, `from_sku`,
+  `select` and `vendor_manifest` see them with no import. Each has its own
+  SKILL.md.
+- A `bom_only` family has no geometry (no published dimensions):
+  `cadbuildr.bom.add_bom_line(asm, **bom_for(lookup(sku)))`.
 
 ### goBILDA families
 

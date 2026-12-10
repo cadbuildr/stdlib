@@ -17,6 +17,7 @@ counterbores, countersinks, screw lengths), :mod:`.inserts` (heat-set inserts,
 self-tapping into plastic), :mod:`.shaft_features` (DIN 6885 keys, DIN 471 /
 472 circlips), :mod:`.seals` (AS568 / ISO 3601 O-rings, gland design, Parker 5-2
 dynamic and rod glands, DIN 3760 lip-seal housings, EN 12756 mechanical seals),
+:mod:`.bolt_circle` (bolt circles shared by flanges, hubs and actuators),
 :mod:`.flanges` (EN 1092-1 PN10 / PN16 and ASME B16.5 Class 150 flanges),
 :mod:`.pipes` (ASME B36.10M schedules, EN metric pipe ODs),
 :mod:`.preferred` (Renard / E series, sheet gauges, stock sizes),
@@ -99,6 +100,7 @@ from .surface import (
     radius_tolerance,
 )
 from .wood import WoodPilot, wood_pilot
+from .bolt_circle import BoltCircle
 from .threads import (
     Counterbore,
     Countersink,
@@ -113,6 +115,7 @@ from .threads import (
 )
 
 __all__ = [
+    "BoltCircle",
     "FlangeMismatch",
     "FlangeSpec",
     "LipSealHousing",

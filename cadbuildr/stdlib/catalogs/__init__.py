@@ -9,6 +9,11 @@ what is approximated), BOM data through the cadbuildr-bom contract
     channel = from_sku("1120-0005-0144")        # goBILDA U-channel, 5 hole
     lookup("1309-0016-4008").url                 # its product page
     vendor_manifest()["vendors"]["gobilda"]      # families, SKUs, sources, policy
+    select("peak_torque_nm>=40", "mass_kg<=1.5")  # spec query, every vendor
+
+Vendors outside stdlib ship as their own package (one per vendor, e.g.
+``cadbuildr-vendor-myactuator``) and register through the ``cadbuildr.catalogs``
+entry point; installed, they show up in lookup / select / the manifest.
 
 Data stance (every vendor): dimensions come from published pages and
 drawings, or are measured from the vendor's STEP files; the source is cited
@@ -19,19 +24,26 @@ images or prices are stored. Per-vendor rules: ``<vendor>/LICENSING.md``.
 """
 
 from .core import (
+    BUSES,
+    ENTRY_POINT_GROUP,
+    GEAR_TYPES,
+    SPEC_FIELDS,
     AmbiguousSku,
     CatalogError,
     Family,
     SkuRow,
+    SpecField,
     UnknownSku,
     Vendor,
     bom_for,
     families,
     family,
     from_sku,
+    load_vendor_packages,
     lookup,
     register_family,
     register_vendor,
+    select,
     sku_table,
     vendor,
     vendors,
@@ -108,6 +120,13 @@ TOOLBAR = {
 __all__ = [
     "AmbiguousSku",
     "CatalogError",
+    "ENTRY_POINT_GROUP",
+    "BUSES",
+    "GEAR_TYPES",
+    "SPEC_FIELDS",
+    "SpecField",
+    "load_vendor_packages",
+    "select",
     "CatalogItem",
     "GoBildaDriveModule",
     "GoBildaFlangedBearing",

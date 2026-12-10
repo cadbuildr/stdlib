@@ -26,7 +26,7 @@ import sys
 import tempfile
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from .core import CatalogError, lookup, vendor
 
@@ -114,15 +114,27 @@ def store_step(sku: str, source: Any) -> Path:
 
 
 def download_step(
-    sku: str, url: str, *, accept_vendor_terms: bool = False, timeout: float = 30.0
+    sku: str,
+    url: Optional[str] = None,
+    *,
+    accept_vendor_terms: bool = False,
+    timeout: float = 30.0,
 ) -> Path:
     """Download a vendor STEP into the user cache, on the user's request.
 
     ``url`` is the file link the user copied from the vendor's product page;
-    nothing here knows or guesses vendor file URLs. ``accept_vendor_terms``
+    when omitted, the row's published ``cad_url`` (the link printed on that
+    page) is used. Nothing here guesses vendor file URLs. ``accept_vendor_terms``
     must be ``True``: the caller confirms the user accepted the vendor's
     terms for their own use of the file."""
     row = lookup(sku)
+    if url is None:
+        url = row.cad_url
+        if not url:
+            raise StepPolicyError(
+                f"download_step({sku!r}): the catalog has no published CAD link for "
+                f"this part; copy it from {row.url} and pass url=..."
+            )
     _check_policy(row.vendor)
     if not accept_vendor_terms:
         v = vendor(row.vendor)
