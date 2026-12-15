@@ -8,6 +8,7 @@ import { type PyodideLike } from "@cadbuildr/cad-pyodide-runtime";
 import { CadbuildrProvider, CadbuildrViewer } from "@cadbuildr/sdk-react";
 
 import { resolveKernelApiBaseUrl } from "./kernelApiEnv";
+import { KEYLESS_TOKEN, ON_CADBUILDR_SITE, keylessFetch, siteUrl } from "./site";
 import {
   bootstrapRuntime,
   fetchManifest,
@@ -58,9 +59,7 @@ function scheduleRender<T>(task: () => Promise<T>): Promise<T> {
 
 /** URL of the pre-rendered thumbnail committed under public/thumbnails/. */
 function thumbUrl(id: string): string {
-  const base = import.meta.env.BASE_URL ?? "/";
-  const normalized = base.endsWith("/") ? base : `${base}/`;
-  return `${normalized}thumbnails/${id}.png`;
+  return siteUrl(`thumbnails/${id}.png`);
 }
 
 // ---- the 3D thumbnail / viewer for a single configured part ----
@@ -299,8 +298,7 @@ function App(): React.ReactElement {
     let cancelled = false;
     // Fast path: static manifest → the grid (static thumbnails) paints instantly,
     // no need to wait for Pyodide.
-    const base = import.meta.env.BASE_URL ?? "/";
-    fetch(`${base.endsWith("/") ? base : base + "/"}catalog.json`)
+    fetch(siteUrl("catalog.json"))
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!cancelled && j) setEntries((cur) => cur ?? j);
@@ -421,7 +419,7 @@ function App(): React.ReactElement {
     </div>
   );
 
-  if (!sdkKeyId && !sessionToken) {
+  if (!sdkKeyId && !sessionToken && !ON_CADBUILDR_SITE) {
     return (
       <div className="page">
         <div className="viewer-status error big" style={{ flexDirection: "column", gap: 8 }}>
@@ -443,7 +441,9 @@ function App(): React.ReactElement {
   // use the publishable keyId browser flow.
   const providerAuth = sessionToken
     ? { sessionToken }
-    : { keyId: sdkKeyId, projectKey };
+    : ON_CADBUILDR_SITE
+      ? { sessionToken: KEYLESS_TOKEN, fetchImpl: keylessFetch }
+      : { keyId: sdkKeyId, projectKey };
 
   return (
     <CadbuildrProvider baseUrl={kernelApiBaseUrl} hubBaseUrl={hubBaseUrl} {...providerAuth}>

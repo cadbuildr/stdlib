@@ -10,12 +10,11 @@ import {
 } from "@cadbuildr/cad-pyodide-runtime";
 import { type KernelDag } from "@cadbuildr/cad-kernel-r3f";
 
+import { FOUNDATION_WHEEL_URL, siteUrl } from "./site";
 import { LOCAL_STDLIB_URL_SEGMENT, LOCAL_STDLIB_WHEEL_FILE } from "./stdlibLocal";
 
 const FOUNDATION_IMPORT_PATH = "cadbuildr.foundation";
 const FOUNDATION_DAG_UTILS_PATH = "cadbuildr.foundation.dag_utils";
-const FOUNDATION_PACKAGE_NAME = "cadbuildr-foundation";
-const FOUNDATION_VERSION = "^0.2.12";
 const STDLIB_IMPORT_PATH = "cadbuildr.stdlib";
 
 export type ParamSpec = {
@@ -49,9 +48,7 @@ export type PartConfig = Record<string, string | number | boolean>;
 function resolveStdlibWheelUrl(): string {
   const explicit = (import.meta.env.VITE_STDLIB_PACKAGE_WHEEL_URL as string | undefined)?.trim();
   if (explicit) return explicit;
-  const base = import.meta.env.BASE_URL ?? "/";
-  const normalized = base.endsWith("/") ? base : `${base}/`;
-  return `${normalized}${LOCAL_STDLIB_URL_SEGMENT}/${LOCAL_STDLIB_WHEEL_FILE}`;
+  return siteUrl(`${LOCAL_STDLIB_URL_SEGMENT}/${LOCAL_STDLIB_WHEEL_FILE}`);
 }
 
 function foundationCompatibilityScript(): string {
@@ -115,9 +112,10 @@ importlib.import_module(${JSON.stringify(STDLIB_IMPORT_PATH)})
 /** Boot Pyodide, install foundation + the stdlib wheel, and rebind show(). */
 export async function bootstrapRuntime(): Promise<PyodideLike> {
   const pyodide = await initializeCadPyodideRuntime({
+    // The runtime installs `<name><version>`; a wheel URL with "*" installs that wheel.
     packages: {
-      foundation: FOUNDATION_VERSION,
-      foundationPackageName: FOUNDATION_PACKAGE_NAME,
+      foundation: "*",
+      foundationPackageName: FOUNDATION_WHEEL_URL,
     },
     foundationImportPath: FOUNDATION_IMPORT_PATH,
     foundationDagUtilsPath: FOUNDATION_DAG_UTILS_PATH,
