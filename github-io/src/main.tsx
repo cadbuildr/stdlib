@@ -265,7 +265,8 @@ function Configurator({
                 cameraPosition={[160, 120, 200]}
                 fov={45}
                 meshPosition={[0, 0, 0]}
-                meshRotation={[0, 0, 0]}
+                // The built mesh is Z up, like kernel-api's: stand it up for the Y-up scene.
+                meshRotation={[-Math.PI / 2, 0, 0]}
               />
               <nav className="built-downloads" aria-label="Download this part">
                 {built.artifacts.step ? (
