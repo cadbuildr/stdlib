@@ -183,6 +183,13 @@ function controlValue(spec: ParamSpec, raw: string): string | number | boolean {
   return raw;
 }
 
+/** A configuration value as Python source: "M8", True, 12.5. */
+function pythonLiteral(value: string | number | boolean): string {
+  if (typeof value === "string") return JSON.stringify(value);
+  if (typeof value === "boolean") return value ? "True" : "False";
+  return String(value);
+}
+
 function Configurator({
   pyodide,
   entry,
@@ -335,10 +342,12 @@ function Configurator({
         <div className="snippet">
           <span className="snippet-label">Python</span>
           <code>
+            from cadbuildr.foundation import show
+            <br />
             from {entry.module} import {entry.cls}
             <br />
             show({entry.cls}({Object.entries(config)
-              .map(([k, v]) => `${k}=${typeof v === "string" ? `"${v}"` : v}`)
+              .map(([k, v]) => `${k}=${pythonLiteral(v)}`)
               .join(", ")}))
           </code>
         </div>
