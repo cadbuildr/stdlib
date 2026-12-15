@@ -45,6 +45,22 @@ jobs:
         working-directory: github-io
         run: npm install --no-audit --no-fund
 
+      # The grid's catalogue and thumbnails, and each part's mesh, GLB and
+      # STEP at its default configuration (github-io/README.md). A visitor
+      # needs no Python download and no kernel call to browse them.
+      - name: Build the parts the page shows (mesh, GLB, STEP, thumbnail)
+        run: |
+          uv venv --python 3.12 .site-venv
+          uv pip install --python .site-venv/bin/python .
+          uv tool install --python 3.12 "cadbuildr-cli[mcp] @ git+https://github.com/cadbuildr/cli@v0.2.0"
+          cadbuildr mcp --install-browser
+          .site-venv/bin/python github-io/scripts/examples.py
+          cadbuildr artifact build github-io/.examples/*.py \
+            -o "$RUNNER_TEMP/cadbuildr" --python .site-venv/bin/python
+          python github-io/scripts/site_files.py "$RUNNER_TEMP/cadbuildr" \
+            github-io/public/cadbuildr --budget-mb 36 \
+            --thumbnails github-io/public/thumbnails
+
       - name: Build the site (Vite)
         working-directory: github-io
         env:

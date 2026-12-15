@@ -5,10 +5,25 @@ import { Boxes, Github, ExternalLink, X } from "lucide-react";
 
 import { type KernelDag } from "@cadbuildr/cad-kernel-r3f";
 import { type PyodideLike } from "@cadbuildr/cad-pyodide-runtime";
-import { CadbuildrProvider, CadbuildrViewer } from "@cadbuildr/sdk-react";
+import {
+  CadbuildrProvider,
+  CadbuildrViewer,
+  type SerializedMeshPayload,
+} from "@cadbuildr/sdk-react";
 
+import { BuiltViewer } from "./BuiltViewer";
 import { resolveKernelApiBaseUrl } from "./kernelApiEnv";
-import { KEYLESS_TOKEN, ON_CADBUILDR_SITE, keylessFetch, siteUrl } from "./site";
+import {
+  KEYLESS_TOKEN,
+  ON_CADBUILDR_SITE,
+  builtFileUrl,
+  keylessFetch,
+  loadBuiltManifest,
+  loadBuiltMesh,
+  siteUrl,
+  type BuiltEntry,
+  type BuiltManifest,
+} from "./site";
 import {
   bootstrapRuntime,
   fetchManifest,
@@ -57,7 +72,7 @@ function scheduleRender<T>(task: () => Promise<T>): Promise<T> {
   });
 }
 
-/** URL of the pre-rendered thumbnail committed under public/thumbnails/. */
+/** URL of the part's thumbnail, written by the site build (scripts/site_files.py). */
 function thumbUrl(id: string): string {
   return siteUrl(`thumbnails/${id}.png`);
 }
@@ -107,6 +122,7 @@ function PartViewer({
       dag={dag}
       background={SCENE_BG}
       cameraPosition={camera}
+      autoFit
       meshPosition={[0, 0, 0]}
       showHelpers={false}
       onError={(e) => setError(e.message)}
@@ -122,8 +138,8 @@ function PartCard({
   entry: CatalogEntry;
   onOpen: (e: CatalogEntry) => void;
 }): React.ReactElement {
-  // New parts ship before their pre-rendered PNG (capture.html needs a local
-  // kernel-api): show a placeholder instead of a broken image.
+  // A copy of the site without built files has no thumbnails: show a
+  // placeholder instead of a broken image.
   const [thumbMissing, setThumbMissing] = React.useState(false);
   return (
     <motion.button
@@ -170,15 +186,48 @@ function controlValue(spec: ParamSpec, raw: string): string | number | boolean {
 function Configurator({
   pyodide,
   entry,
+  built,
+  onNeedRuntime,
   onClose,
 }: {
   pyodide: PyodideLike | null;
   entry: CatalogEntry;
+  /** The part as built with the site, at its default configuration; null when it was not built. */
+  built: BuiltEntry | null;
+  /** Called when the part has to be built in the browser. */
+  onNeedRuntime: () => void;
   onClose: () => void;
 }): React.ReactElement {
-  const [config, setConfig] = React.useState<PartConfig>(() => defaultConfig(entry));
+  const initial = React.useMemo(() => defaultConfig(entry), [entry]);
+  const [config, setConfig] = React.useState<PartConfig>(initial);
   const set = (name: string, value: string | number | boolean) =>
     setConfig((c) => ({ ...c, [name]: value }));
+
+  // The built mesh is the default configuration. Any other one, or a part
+  // without a built mesh, is built in the browser.
+  const [builtMesh, setBuiltMesh] = React.useState<SerializedMeshPayload | null>(null);
+  const [builtFailed, setBuiltFailed] = React.useState(false);
+  const isDefault = JSON.stringify(config) === JSON.stringify(initial);
+  const live = !built || builtFailed || !isDefault;
+
+  React.useEffect(() => {
+    if (!built) return;
+    let cancelled = false;
+    loadBuiltMesh(built)
+      .then((mesh) => {
+        if (!cancelled) setBuiltMesh(mesh);
+      })
+      .catch(() => {
+        if (!cancelled) setBuiltFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [built]);
+
+  React.useEffect(() => {
+    if (live) onNeedRuntime();
+  }, [live, onNeedRuntime]);
 
   return (
     <motion.aside
@@ -199,7 +248,37 @@ function Configurator({
       </div>
 
       <div className="drawer-canvas">
-        {pyodide ? (
+        {!live && built ? (
+          builtMesh ? (
+            <div className="built-stage">
+              <BuiltViewer
+                modelKey={entry.id}
+                meshPayload={builtMesh}
+                background={SCENE_BG}
+                cameraPosition={[160, 120, 200]}
+                fov={45}
+                meshPosition={[0, 0, 0]}
+                meshRotation={[0, 0, 0]}
+              />
+              <nav className="built-downloads" aria-label="Download this part">
+                {built.artifacts.step ? (
+                  <a href={builtFileUrl(built.artifacts.step)} download>
+                    STEP
+                  </a>
+                ) : null}
+                {built.artifacts.glb ? (
+                  <a href={builtFileUrl(built.artifacts.glb)} download>
+                    GLB
+                  </a>
+                ) : null}
+              </nav>
+            </div>
+          ) : (
+            <div className="viewer-status">
+              <span className="spinner" />
+            </div>
+          )
+        ) : pyodide ? (
           <PartViewer pyodide={pyodide} entry={entry} config={config} camera={[160, 120, 200]} />
         ) : (
           <div className="viewer-status">
@@ -273,6 +352,12 @@ function App(): React.ReactElement {
   const [entries, setEntries] = React.useState<CatalogEntry[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [open, setOpen] = React.useState<CatalogEntry | null>(null);
+  // The parts built with the site: undefined until the page knows, null when
+  // this copy of the site has none.
+  const [built, setBuilt] = React.useState<BuiltManifest | null | undefined>(undefined);
+  // Python is only downloaded once a part has to be built in the browser.
+  const [runtimeWanted, setRuntimeWanted] = React.useState(false);
+  const needRuntime = React.useCallback(() => setRuntimeWanted(true), []);
 
   const kernelApiBaseUrl = React.useMemo(() => resolveKernelApiBaseUrl(), []);
   const sdkKeyId = React.useMemo(
@@ -296,15 +381,28 @@ function App(): React.ReactElement {
 
   React.useEffect(() => {
     let cancelled = false;
-    // Fast path: static manifest → the grid (static thumbnails) paints instantly,
-    // no need to wait for Pyodide.
+    // The catalogue and the built parts are files of the site: the grid and a
+    // part at its default configuration need nothing else.
     fetch(siteUrl("catalog.json"))
       .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
       .then((j) => {
-        if (!cancelled && j) setEntries((cur) => cur ?? j);
-      })
-      .catch(() => {});
-    // Pyodide boots in the background — only needed to render parts in the drawer.
+        if (cancelled) return;
+        if (j) setEntries((cur) => cur ?? j);
+        // Without the file, the catalogue is read from the installed package.
+        else setRuntimeWanted(true);
+      });
+    void loadBuiltManifest().then((manifest) => {
+      if (!cancelled) setBuilt(manifest);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!runtimeWanted) return;
+    let cancelled = false;
     (async () => {
       try {
         const py = await bootstrapRuntime();
@@ -321,7 +419,7 @@ function App(): React.ReactElement {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [runtimeWanted]);
 
   const byCategory = React.useMemo(() => {
     const map = new Map<string, CatalogEntry[]>();
@@ -359,9 +457,10 @@ function App(): React.ReactElement {
           The standard library, <span className="emph">part by part.</span>
         </h1>
         <p className="lead">
-          Every part below is parametric Python built on <code>cadbuildr-foundation</code>,
-          rendered live in your browser. Browse by category, open a part, and dial in its
-          size — the exact <code>import</code> + call is shown for you to paste.
+          Every part below is parametric Python built on <code>cadbuildr-foundation</code>.
+          Browse by category, open a part, download it as STEP, or dial in its size and
+          rebuild it in your browser — the exact <code>import</code> + call is shown for
+          you to paste.
         </p>
         <div className="badges">
           <span className="badge">{partCount} parts</span>
@@ -375,7 +474,7 @@ function App(): React.ReactElement {
       ) : !entries ? (
         <div className="viewer-status big">
           <span className="spinner" />
-          Booting in-browser Python &amp; loading the catalogue…
+          Loading the catalogue…
         </div>
       ) : (
         byCategory.map(([cat, items]) => (
@@ -412,7 +511,16 @@ function App(): React.ReactElement {
               exit={{ opacity: 0 }}
               onClick={() => setOpen(null)}
             />
-            <Configurator pyodide={pyodide} entry={open} onClose={() => setOpen(null)} />
+            {built === undefined ? null : (
+              <Configurator
+                key={open.id}
+                pyodide={pyodide}
+                entry={open}
+                built={built?.entries.find((b) => b.id === open.id) ?? null}
+                onNeedRuntime={needRuntime}
+                onClose={() => setOpen(null)}
+              />
+            )}
           </>
         ) : null}
       </AnimatePresence>
