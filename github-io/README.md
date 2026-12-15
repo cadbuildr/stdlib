@@ -46,9 +46,21 @@ VITE_CADBUILDR_SDK_KEY_ID=<publishable keyId>
 # VITE_CADBUILDR_PROJECT_KEY=<project>
 ```
 
-## Deploy (GitHub Pages)
+## Deploy
 
-`.github/workflows/deploy-pages.yml` builds the wheel, stages it, builds the Vite
-site with `VITE_APP_BASE_PATH=/stdlib/`, and publishes to Pages. Set the repo
-secret `CADBUILDR_SDK_KEY_ID` to a key whose allowed origin is
-`https://cadbuildr.github.io` and whose allowed projects include `stdlib`.
+`.github/workflows/deploy-pages.yml` builds the wheel, stages it and builds the
+Vite site with relative URLs, so the same files work under `/stdlib/` on
+GitHub Pages and at the root of <https://cadbuildr--stdlib.cadbuildr.io>.
+
+- GitHub Pages gets the build as a Pages artifact.
+- The build is also pushed to the `gh-pages` branch. `pyproject.toml` names
+  that branch in `[tool.cadbuildr.project.site]`, and the CADbuildr site host
+  publishes it on `cadbuildr.io`.
+
+The page installs Foundation 0.4.2 from its wasm wheel (Foundation 0.4+ has a
+compiled core, so PyPI has no wheel a browser can install); see `src/site.ts`.
+
+SDK key: set the repo secret `CADBUILDR_SDK_KEY_ID` to a key whose allowed
+origin is `https://cadbuildr.github.io` and whose allowed projects include
+`stdlib`. The key is used on GitHub Pages only: kernel-api serves the
+`cadbuildr.io` site without one.

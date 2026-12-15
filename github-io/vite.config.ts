@@ -69,9 +69,24 @@ function saveThumbnailEndpoint(): Plugin {
   };
 }
 
+/** Build: stop when the wheel the page will ask for is not in `public/` (a stale name in `src/stdlibLocal.ts`). */
+function requireStdlibWheelInPublic(): Plugin {
+  return {
+    name: "require-stdlib-wheel-in-public",
+    apply: "build",
+    buildStart() {
+      const wheelPath = path.resolve(__dirname, "public", LOCAL_STDLIB_URL_SEGMENT, LOCAL_STDLIB_WHEEL_FILE);
+      if (!fs.existsSync(wheelPath) && !process.env.VITE_STDLIB_PACKAGE_WHEEL_URL) {
+        this.error(`Missing ${wheelPath}. Run: npm run sync-stdlib-wheel (and keep src/stdlibLocal.ts on the package version).`);
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  base: (process.env.VITE_APP_BASE_PATH as string | undefined) ?? "/",
-  plugins: [react(), serveLocalStdlibWheelFromDist(), saveThumbnailEndpoint()],
+  // Relative, so one build is served at a domain root (cadbuildr.io) or under a path (GitHub Pages).
+  base: (process.env.VITE_APP_BASE_PATH as string | undefined) ?? "./",
+  plugins: [react(), serveLocalStdlibWheelFromDist(), saveThumbnailEndpoint(), requireStdlibWheelInPublic()],
   server: {
     host: "0.0.0.0",
     port: 3009,
