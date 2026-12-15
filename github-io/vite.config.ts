@@ -37,38 +37,6 @@ function serveLocalStdlibWheelFromDist(): Plugin {
   };
 }
 
-/** Dev-only: POST {id, dataUrl} to write a thumbnail PNG into public/thumbnails/. */
-function saveThumbnailEndpoint(): Plugin {
-  return {
-    name: "save-thumbnail-endpoint",
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        if (req.method !== "POST" || !(req.url ?? "").startsWith("/__save-thumb")) {
-          next();
-          return;
-        }
-        let body = "";
-        req.on("data", (c) => (body += c));
-        req.on("end", () => {
-          try {
-            const { id, dataUrl } = JSON.parse(body) as { id: string; dataUrl: string };
-            const b64 = dataUrl.replace(/^data:image\/png;base64,/, "");
-            const dir = path.resolve(__dirname, "public", "thumbnails");
-            fs.mkdirSync(dir, { recursive: true });
-            const safe = id.replace(/[^a-z0-9_-]/gi, "_");
-            fs.writeFileSync(path.join(dir, `${safe}.png`), Buffer.from(b64, "base64"));
-            res.statusCode = 200;
-            res.end("ok");
-          } catch (e) {
-            res.statusCode = 500;
-            res.end(String(e));
-          }
-        });
-      });
-    },
-  };
-}
-
 /** Build: stop when the wheel the page will ask for is not in `public/` (a stale name in `src/stdlibLocal.ts`). */
 function requireStdlibWheelInPublic(): Plugin {
   return {
@@ -86,7 +54,7 @@ function requireStdlibWheelInPublic(): Plugin {
 export default defineConfig({
   // Relative, so one build is served at a domain root (cadbuildr.io) or under a path (GitHub Pages).
   base: (process.env.VITE_APP_BASE_PATH as string | undefined) ?? "./",
-  plugins: [react(), serveLocalStdlibWheelFromDist(), saveThumbnailEndpoint(), requireStdlibWheelInPublic()],
+  plugins: [react(), serveLocalStdlibWheelFromDist(), requireStdlibWheelInPublic()],
   server: {
     host: "0.0.0.0",
     port: 3009,

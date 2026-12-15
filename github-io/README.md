@@ -4,27 +4,33 @@ A live, browsable catalogue of the CADbuildr standard library. The entire UI is
 generated from the Python catalogue manifest (`cadbuildr.stdlib.catalog`), so
 **adding a part needs no changes here** — it appears automatically.
 
-How it works: the grid is built from `public/catalog.json` (a static dump of
-`get_catalog_manifest()`) and shows a pre-rendered PNG per part from
-`public/thumbnails/` — so it paints instantly and uses **no WebGL contexts**.
-Clicking a part opens a configurator drawer with a single live R3F viewer that
-boots Pyodide, installs `cadbuildr-foundation` + the `cadbuildr-stdlib` wheel, and
-renders the configured part via kernel-api (`@cadbuildr/sdk-react`).
+How it works:
 
-## Regenerating thumbnails + catalog.json
+1. **Built when the site is published.** The site workflow reads the
+   catalogue, writes one Python file per part at its default configuration,
+   and the CADbuildr CLI turns each into a mesh, a GLB, a STEP zip and a
+   thumbnail. From the repository root, in an environment that has the
+   package installed:
 
-Thumbnails are committed (build artifacts checked in on purpose). To refresh them
-after adding/changing parts, run a kernel-api locally and use the capture page,
-which renders every part in one real R3F scene and writes the PNGs:
+   ```bash
+   python github-io/scripts/examples.py        # public/catalog.json + .examples/<id>.py
+   cadbuildr artifact build github-io/.examples/*.py -o /tmp/stdlib-built
+   python github-io/scripts/site_files.py /tmp/stdlib-built github-io/public/cadbuildr \
+     --budget-mb 36 --thumbnails github-io/public/thumbnails
+   ```
 
-```bash
-# 1. run a local CADbuildr kernel API (no auth)
-# 2. dump the static manifest:
-python -c "import json; from cadbuildr.stdlib.catalog import get_catalog_manifest; \
-  open('public/catalog.json','w').write(json.dumps(get_catalog_manifest()))"
-# 3. dev server with a dummy session token + local kernel (see .env.local), then
-#    open /capture.html and run  window.__captureAll()  in the console.
-```
+   The grid is drawn from `catalog.json` and `thumbnails/<id>.png`. Opening a
+   part draws its built `mesh.json` and offers the STEP and GLB files. Nothing
+   else is downloaded, and none of these files is committed.
+
+   A CADbuildr project site holds 50 MB (10 MB a file), so the last step
+   copies the parts smallest first until the budget is used. Every part keeps
+   its thumbnail; the largest ones (long threads, springs) have no built mesh.
+
+2. **In the browser, for any other configuration.** Changing a parameter, or
+   opening a part without a built mesh, starts Pyodide, installs
+   `cadbuildr-foundation` and the `cadbuildr-stdlib` wheel, and renders the
+   configured part via kernel-api (`@cadbuildr/sdk-react`).
 
 ## Local dev
 
