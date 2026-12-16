@@ -46,6 +46,8 @@ testpaths = [
 packages = [
     "cadbuildr",
 ]
+# cadbuildr/story.yaml is the Hub project tour, not package data.
+exclude = ["cadbuildr/story.yaml"]
 
 [build-system]
 requires = [

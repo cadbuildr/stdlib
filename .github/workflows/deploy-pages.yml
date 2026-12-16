@@ -55,7 +55,7 @@ jobs:
           uv tool install --python 3.12 "cadbuildr-cli[mcp]==0.3.1"
           cadbuildr mcp --install-browser
           .site-venv/bin/python github-io/scripts/examples.py
-          cadbuildr artifact build github-io/.examples/*.py \
+          cadbuildr artifact build examples/showcase.py github-io/.examples/*.py \
             -o "$RUNNER_TEMP/cadbuildr" --python .site-venv/bin/python
           python github-io/scripts/site_files.py "$RUNNER_TEMP/cadbuildr" \
             github-io/public/cadbuildr --budget-mb 36 \
