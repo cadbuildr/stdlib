@@ -5,6 +5,7 @@
 # calling show(). Ids match the site's manifest entries. The full catalogue, every part at its default
 # configuration, is on https://cadbuildr--stdlib.cadbuildr.io.
 models:
+  showcase: { title: Showcase, file: examples/showcase.py, description: "A NEMA 17 lead-screw stack, a gantry carriage, a gear pair and a 608 bearing" }
   nema-stepper-motor: { title: NEMA 17 stepper, file: examples/nema-stepper-motor.py }
   spur-gear: { title: Spur gear, file: examples/spur-gear.py, description: "Module 1, 20 teeth, 5 mm bore" }
   deep-groove-ball-bearing: { title: 608 bearing, file: examples/deep-groove-ball-bearing.py }

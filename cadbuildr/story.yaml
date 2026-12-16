@@ -1,0 +1,23 @@
+# Scroll tour of the stdlib showcase (examples/showcase.py) on the Hub and cadbuildr.io.
+# Beats name parts, never coordinates: see the Hub's project-story docs.
+version: 1
+entry: showcase
+title: CADbuildr stdlib
+beats:
+  - orbit: { turns: 0.4, from: iso }
+    title: Standard parts, as code
+    caption: Every part is a Python class sized from a published standard or catalogue, with anchors to mate it.
+  - focus: { parts: [stepper_motor, clamp_coupling, lead_screw_t8, lead_screw_nut_t8], from: iso, zoom: 1.3 }
+    title: A NEMA 17 lead-screw stack
+    caption: Stepper, 5-to-8 mm clamp coupling, T8 lead screw and its brass nut, joined on their anchors.
+  - focus: { parts: [spur_gear_*], from: top, zoom: 1.6 }
+    title: Gears that mesh
+    caption: A 12-tooth pinion and a 30-tooth wheel, module 1, placed at their pitch distance by mesh_gears.
+  - focus: { parts: [deep_groove_bearing], from: iso, zoom: 1.8 }
+    title: A 608 bearing
+    caption: Deep-groove ball bearings by ISO model number, 8 x 22 x 7 mm here.
+  - focus: { parts: [gantry_carriage], from: iso-back, zoom: 1.3 }
+    title: A gantry carriage
+    caption: Bored for two 8 mm rods each way and a T8 lead-screw nut.
+  - explode: { distance: 1.2, from: iso }
+    title: Take it apart
