@@ -1,8 +1,9 @@
 """Copy the built examples a project site can hold into the site.
 
 A CADbuildr project site holds 50 MB in all and 10 MB a file. `cadbuildr
-artifact build` writes every example; this copies them into the site smallest
-first until the budget is used, and writes a manifest of the ones it copied.
+artifact build` writes every example; this copies the build's default entry
+(the project page's hero and story) first, then the rest smallest first until
+the budget is used, and writes a manifest of the ones it copied.
 An example left out is still on the page: it is built in the visitor's
 browser instead, as it was before.
 
@@ -54,7 +55,12 @@ def main() -> None:
     budget = args.budget_mb * 1024 * 1024
     kept: set[str] = set()
     used = 0
-    for entry in sorted(entries, key=lambda e: sum(files(e))):
+    # The default entry first: the project page and its story play it.
+    order = sorted(
+        entries,
+        key=lambda e: (e["id"] != manifest.get("default"), sum(files(e))),
+    )
+    for entry in order:
         sizes = files(entry)
         if max(sizes) > FILE_LIMIT or used + sum(sizes) > budget:
             continue
