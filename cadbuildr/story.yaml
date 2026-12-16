@@ -21,3 +21,4 @@ beats:
     caption: Bored for two 8 mm rods each way and a T8 lead-screw nut.
   - explode: { distance: 1.2, from: iso }
     title: Take it apart
+    caption: "Each part is its own class, so the stack comes apart into the pieces you would buy."
