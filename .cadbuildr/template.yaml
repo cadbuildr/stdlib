@@ -2,13 +2,13 @@
 # The template is picked in pyproject.toml: library.
 
 # A few parts for the 3D tab; examples/ holds one file per model, each
-# calling show(). The full catalogue, every part at its default
+# calling show(). Ids match the site's manifest entries. The full catalogue, every part at its default
 # configuration, is on https://cadbuildr--stdlib.cadbuildr.io.
 models:
-  nema17-stepper: { title: NEMA 17 stepper, file: examples/nema17_stepper.py }
-  spur-gear: { title: Spur gear, file: examples/spur_gear.py, description: "Module 1, 20 teeth, 5 mm bore" }
-  bearing-608: { title: 608 bearing, file: examples/bearing_608.py }
-  gantry-carriage: { title: Gantry carriage block, file: examples/gantry_carriage.py, description: "Carriage block bored for 8 mm Y and X rods and a T8 lead-screw nut" }
+  nema-stepper-motor: { title: NEMA 17 stepper, file: examples/nema-stepper-motor.py }
+  spur-gear: { title: Spur gear, file: examples/spur-gear.py, description: "Module 1, 20 teeth, 5 mm bore" }
+  deep-groove-ball-bearing: { title: 608 bearing, file: examples/deep-groove-ball-bearing.py }
+  gantry-carriage: { title: Gantry carriage block, file: examples/gantry-carriage.py, description: "Carriage block bored for 8 mm Y and X rods and a T8 lead-screw nut" }
 
 guidance: |
   cadbuildr.stdlib is grouped by domain (fasteners, bearings,
