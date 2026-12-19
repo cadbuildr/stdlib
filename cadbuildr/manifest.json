@@ -1,0 +1,3077 @@
+{
+  "version": 1,
+  "project": "cadbuildr/stdlib",
+  "commit": "6fcfc190c5df5b13eb567f79698daa2458a20e39",
+  "builtAt": "2026-12-19T02:15:35Z",
+  "foundation": "0.4.2",
+  "renderer": "d41db9e1cc78",
+  "default": "showcase",
+  "entries": [
+    {
+      "id": "showcase",
+      "title": "Showcase",
+      "source": "examples/showcase.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:d543137555a5cc9a220a35543b2022fd37363e7e88806fe85f1428eae0790c7f",
+      "parts": 8,
+      "triangles": 17568,
+      "artifacts": {
+        "mesh": {
+          "url": "showcase/mesh.json",
+          "format": "kernel-json",
+          "bytes": 1300452,
+          "sha256": "760f3c0275769556a710ddd32c5e8df7dff6413d84c2b4c72ed80bae16deff35"
+        },
+        "glb": {
+          "url": "showcase/model.glb",
+          "bytes": 848836,
+          "sha256": "39e49f198933932351025993832daa345d59ad7d9e55056024bb6467817e5e67"
+        },
+        "dag": {
+          "url": "showcase/dag.json",
+          "bytes": 1119044,
+          "sha256": "5631e39c157fcec27958099aff69d743404b4f0ec96c681d3aa31e9e3425b0af"
+        },
+        "thumbnail": {
+          "url": "showcase/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 26866,
+          "sha256": "52b68d9beeb244327e8d9b49fa0279f2efee5593396ab8a79a96b32793650638"
+        },
+        "step": {
+          "url": "showcase/step.zip",
+          "files": 8,
+          "bytes": 620526,
+          "sha256": "57729332a33d2f21e831202ddc0e643f7fe5c6faaf96c7ce460d01f4c623996f"
+        }
+      }
+    },
+    {
+      "id": "alu-extrusion-tslot",
+      "title": "Alu extrusion tslot",
+      "source": "github-io/.examples/alu-extrusion-tslot.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:10f66ad4e1238b750c9320f91b7bd5e580982bb8111a0693287bd7fe189c307a",
+      "parts": 1,
+      "triangles": 336,
+      "artifacts": {
+        "mesh": {
+          "url": "alu-extrusion-tslot/mesh.json",
+          "format": "kernel-json",
+          "bytes": 22128,
+          "sha256": "f7c3b7819413644f47449fac13dc54a13005a7b456155815a68256f4bafd345f"
+        },
+        "glb": {
+          "url": "alu-extrusion-tslot/model.glb",
+          "bytes": 16996,
+          "sha256": "4108f6ff7465ec4a7f96bb21fde7a811ac61fac78235ec85c52b41bc6a1f41db"
+        },
+        "dag": {
+          "url": "alu-extrusion-tslot/dag.json",
+          "bytes": 27909,
+          "sha256": "7bbc3761f76c49e4b7dc932eb1b1743c65948aa29301ad1aac56c202007f4d63"
+        },
+        "thumbnail": {
+          "url": "alu-extrusion-tslot/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 15972,
+          "sha256": "b8a735da6a4a9ae764260ada396999e7581a1cb92fa454975467d2ae97039a9f"
+        },
+        "step": {
+          "url": "alu-extrusion-tslot/step.zip",
+          "files": 1,
+          "bytes": 6743,
+          "sha256": "ea585fa5ffc208fc06d7462e7d671f309f8c81b20797c3747917bf5271513648"
+        }
+      }
+    },
+    {
+      "id": "clamp-shaft-coupling",
+      "title": "Clamp shaft coupling",
+      "source": "github-io/.examples/clamp-shaft-coupling.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:984ecd0ef90ec86d0e59a8111df728cdc5ec50224849aa7854e70c2bea2fc01c",
+      "parts": 1,
+      "triangles": 1984,
+      "artifacts": {
+        "mesh": {
+          "url": "clamp-shaft-coupling/mesh.json",
+          "format": "kernel-json",
+          "bytes": 150695,
+          "sha256": "8a3d5b3b8d8b195f48af77586d0a4aa46483cfd4eda9084f934f0130bd5fbbf4"
+        },
+        "glb": {
+          "url": "clamp-shaft-coupling/model.glb",
+          "bytes": 96156,
+          "sha256": "dd0c923a1355d5722e5337c30cc07c764aaf5c54fa312c0b436908e23adacb09"
+        },
+        "dag": {
+          "url": "clamp-shaft-coupling/dag.json",
+          "bytes": 17018,
+          "sha256": "d755a163b692acbdae7cd6ef27c19c80c7c226a243b0c2a9c5a4175ae85745b4"
+        },
+        "thumbnail": {
+          "url": "clamp-shaft-coupling/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 26088,
+          "sha256": "b52be79536432ec2455d943016202c432b865fd3bcdfd16415f368d16afe099e"
+        },
+        "step": {
+          "url": "clamp-shaft-coupling/step.zip",
+          "files": 1,
+          "bytes": 47685,
+          "sha256": "4b24a72c1fe804f0280a41f929fbbfd81506524bfe94a84596382bf58cdfbbe2"
+        }
+      }
+    },
+    {
+      "id": "deep-groove-ball-bearing",
+      "title": "Deep groove ball bearing",
+      "source": "github-io/.examples/deep-groove-ball-bearing.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:88e4321312385677ab32a1d9746cbd778331e4a796d887ac15105aa2a4226961",
+      "parts": 1,
+      "triangles": 1536,
+      "artifacts": {
+        "mesh": {
+          "url": "deep-groove-ball-bearing/mesh.json",
+          "format": "kernel-json",
+          "bytes": 105750,
+          "sha256": "4bd4f525791c1a81db81afa845b15a43a7950e0bd8b69592003c903b1fd5d0f0"
+        },
+        "glb": {
+          "url": "deep-groove-ball-bearing/model.glb",
+          "bytes": 74616,
+          "sha256": "cfa6435ae852e302527bd1e866aa2052fb1263238c8c1f39dda74332fa16d70b"
+        },
+        "dag": {
+          "url": "deep-groove-ball-bearing/dag.json",
+          "bytes": 13790,
+          "sha256": "879fc53eadb04849402d86f2198150392445c6c6b11dd1284d7400c78e0b4a48"
+        },
+        "thumbnail": {
+          "url": "deep-groove-ball-bearing/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 37821,
+          "sha256": "7af63289f2747a1d8647a7befa888423c439cc7da1a8408a4449911a3e6721f8"
+        },
+        "step": {
+          "url": "deep-groove-ball-bearing/step.zip",
+          "files": 1,
+          "bytes": 3841,
+          "sha256": "64e6ba5b7f71e71a2277410eaadd356b71093bda0f4786148abd1b2f4f79500c"
+        }
+      }
+    },
+    {
+      "id": "din125-flat-washer",
+      "title": "Din125 flat washer",
+      "source": "github-io/.examples/din125-flat-washer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:10b175c5e2a709e4f5f268342690065c254d7725849bc96107c3c4e7a004c7f8",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "din125-flat-washer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 34208,
+          "sha256": "d86ca3a65120feaec21c9d42a6dabab5c957500bc29c6f1ea223b0522b6af603"
+        },
+        "glb": {
+          "url": "din125-flat-washer/model.glb",
+          "bytes": 25424,
+          "sha256": "c219b0915c6969cdcbd753116c7f0521bf32e296f0f1c2b60df93dcb09a9334b"
+        },
+        "dag": {
+          "url": "din125-flat-washer/dag.json",
+          "bytes": 9553,
+          "sha256": "6aa68149d0652fc9f8add272aa6cd369d230b11f31e0e283b134bc1fb8e962f4"
+        },
+        "thumbnail": {
+          "url": "din125-flat-washer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 31035,
+          "sha256": "a3d147fa987a611aa4d9dd98557dcc6af91f002a347e2a79f5301a545ef5b844"
+        },
+        "step": {
+          "url": "din125-flat-washer/step.zip",
+          "files": 1,
+          "bytes": 1842,
+          "sha256": "7c1f6435f0a18769757a6e47f8a0217cde365b0e13ec66cf4cce8e6cc92d49e5"
+        }
+      }
+    },
+    {
+      "id": "din127-split-lock-washer",
+      "title": "Din127 split lock washer",
+      "source": "github-io/.examples/din127-split-lock-washer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:e6278465a833a5deda255c78e2a5c38d0ce198b7fd78ddb792e96d8b79a539df",
+      "parts": 1,
+      "triangles": 508,
+      "artifacts": {
+        "mesh": {
+          "url": "din127-split-lock-washer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 34392,
+          "sha256": "419fc200d1f587f2730cda923920fc8fb317acd582ef3b644200a7cbc0699c7c"
+        },
+        "glb": {
+          "url": "din127-split-lock-washer/model.glb",
+          "bytes": 25288,
+          "sha256": "26e13ffb6a8b731111207f124dbfb505833143ca1a2103636234405280f10835"
+        },
+        "dag": {
+          "url": "din127-split-lock-washer/dag.json",
+          "bytes": 15409,
+          "sha256": "8423224d1dea26c59423a6739e6e672bb1183f1a639fcb634d7ba55d0a87b192"
+        },
+        "thumbnail": {
+          "url": "din127-split-lock-washer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 30198,
+          "sha256": "668bd139cfe0f2dbf21e6212a76208157225efaf03765e05fe8b51ce556f70ca"
+        },
+        "step": {
+          "url": "din127-split-lock-washer/step.zip",
+          "files": 1,
+          "bytes": 2245,
+          "sha256": "726db847b45e792245a270212581f2f99663d5ef9a06624f2c5672ef465ab720"
+        }
+      }
+    },
+    {
+      "id": "din1587-cap-nut",
+      "title": "Din1587 cap nut",
+      "source": "github-io/.examples/din1587-cap-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:04684a16ce1ec733a1f6080b7b3b401dd48383ee3180586870008bc6a2b22457",
+      "parts": 1,
+      "triangles": 5286,
+      "artifacts": {
+        "mesh": {
+          "url": "din1587-cap-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 420158,
+          "sha256": "c541e9904adbd75801f15d9fa35ef2b2f45b38ba00f207f8f3c303b0c1037537"
+        },
+        "glb": {
+          "url": "din1587-cap-nut/model.glb",
+          "bytes": 254632,
+          "sha256": "0618c099c476c55badb9ab3eaafb84395f1ad24fa1ecf91be6fdb8d4ec126692"
+        },
+        "dag": {
+          "url": "din1587-cap-nut/dag.json",
+          "bytes": 21768,
+          "sha256": "5863c01e88aa3ce7287574793ff29367a0b1d258a2eb953e3efed08c3e883df6"
+        },
+        "thumbnail": {
+          "url": "din1587-cap-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 47107,
+          "sha256": "1b6bd469282938512f5880905883be2f72757a622ae918c8a27d563ec6528d97"
+        },
+        "step": {
+          "url": "din1587-cap-nut/step.zip",
+          "files": 1,
+          "bytes": 289213,
+          "sha256": "9154d146c5b9bc436fc26804ce931afa27ab34e7fd12a5773e9c6f7e621475a6"
+        }
+      }
+    },
+    {
+      "id": "din315-wing-nut",
+      "title": "Din315 wing nut",
+      "source": "github-io/.examples/din315-wing-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:c6ec2998a5cc8fad8f25aaa3c4a92b943f694ae6a0085d21baec55a847fed4b6",
+      "parts": 1,
+      "triangles": 2404,
+      "artifacts": {
+        "mesh": {
+          "url": "din315-wing-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 183249,
+          "sha256": "6791d8287810828e527aedfd77ffe493b2bb090597c9e3c14a260c2c8f243912"
+        },
+        "glb": {
+          "url": "din315-wing-nut/model.glb",
+          "bytes": 116224,
+          "sha256": "84f4a42a7f74b40b32b2ee109fce43df3078d7d25e9f73f70a517be82d6c6ab3"
+        },
+        "dag": {
+          "url": "din315-wing-nut/dag.json",
+          "bytes": 19664,
+          "sha256": "a633e13f00d1a58b51c433bd6ee662171ffded40d4f2fc062045af5efa6b94ab"
+        },
+        "thumbnail": {
+          "url": "din315-wing-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 28476,
+          "sha256": "5ee0340ab1d6b04330288564671e71b32a813fa1c910ad24e7f0ddd6fc0ff9ec"
+        },
+        "step": {
+          "url": "din315-wing-nut/step.zip",
+          "files": 1,
+          "bytes": 206498,
+          "sha256": "bdca1f93bde45828eae040c304a671e7665430c0fb491f807abc14dd42adb8d5"
+        }
+      }
+    },
+    {
+      "id": "din319-ball-knob",
+      "title": "Din319 ball knob",
+      "source": "github-io/.examples/din319-ball-knob.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:b25d921cf5192068c4f7faaddac5fd5f52df681b1c82252b84e795e54fc264b4",
+      "parts": 1,
+      "triangles": 7290,
+      "artifacts": {
+        "mesh": {
+          "url": "din319-ball-knob/mesh.json",
+          "format": "kernel-json",
+          "bytes": 593759,
+          "sha256": "ca39f683ff84097791dca947655928166523bac6e1ce72c3d906691a68bf3181"
+        },
+        "glb": {
+          "url": "din319-ball-knob/model.glb",
+          "bytes": 350804,
+          "sha256": "b00d5f6d7089879566234cf4b2fdf537e53f2126dca507837fc64c0f00c1d023"
+        },
+        "dag": {
+          "url": "din319-ball-knob/dag.json",
+          "bytes": 16006,
+          "sha256": "70a91bd322c1d6ee3e017e9e454a9ff79933cea0deee5aa18edbbfb2f61c5f41"
+        },
+        "thumbnail": {
+          "url": "din319-ball-knob/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 35753,
+          "sha256": "7b0fe06450cd56db274197ae553bc958faf7d2d3d05f215e129b2ee25b254574"
+        },
+        "step": {
+          "url": "din319-ball-knob/step.zip",
+          "files": 1,
+          "bytes": 369548,
+          "sha256": "5f69ff2ca6ec36d2344149b18e62866657077b2056f54ae4dac6e8ed4fa178b1"
+        }
+      }
+    },
+    {
+      "id": "din39-fixed-handle",
+      "title": "Din39 fixed handle",
+      "source": "github-io/.examples/din39-fixed-handle.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:5ce890e262e7620e980e8cf540670d690d1c862a920614f0d7b6d87422829399",
+      "parts": 1,
+      "triangles": 8490,
+      "artifacts": {
+        "mesh": {
+          "url": "din39-fixed-handle/mesh.json",
+          "format": "kernel-json",
+          "bytes": 712316,
+          "sha256": "5991c7a5dfffd978ec7aeffb944712747ac377ebf46cda450ef35f33946d9309"
+        },
+        "glb": {
+          "url": "din39-fixed-handle/model.glb",
+          "bytes": 408456,
+          "sha256": "96919485e0fcc5e3e5e71d15626a94004f9f6df0b9217940e71c7f9cb8a40b71"
+        },
+        "dag": {
+          "url": "din39-fixed-handle/dag.json",
+          "bytes": 25295,
+          "sha256": "c5ace3465eeff762a62e9b530e4d34eec525fe95e18d7dfc6a1419d4cff2bfaf"
+        },
+        "thumbnail": {
+          "url": "din39-fixed-handle/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 32915,
+          "sha256": "e05583c2963623c1f7f8bf1369070a4dd333e48402dc1f45bdbf4735ec5646bf"
+        },
+        "step": {
+          "url": "din39-fixed-handle/step.zip",
+          "files": 1,
+          "bytes": 679257,
+          "sha256": "328c9b9db645b64d3cda617307708c60b6d42946f5c90afb9ffa471b84305143"
+        }
+      }
+    },
+    {
+      "id": "din433-small-washer",
+      "title": "Din433 small washer",
+      "source": "github-io/.examples/din433-small-washer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:23d4c8f76b0be2d9b36436cbc81767fe3738fba953ec831b2e26b675a69a5a7f",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "din433-small-washer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 35728,
+          "sha256": "5a2ad0ebfdcf5624206ed7e582329043b4b1213f9f166c21dd0560f7c2b05be6"
+        },
+        "glb": {
+          "url": "din433-small-washer/model.glb",
+          "bytes": 25452,
+          "sha256": "d8151c528d02f33aa69357c285a3e49aac098dce7e0ad9d234eded304440f475"
+        },
+        "dag": {
+          "url": "din433-small-washer/dag.json",
+          "bytes": 11541,
+          "sha256": "b4fccde1b0d54f345fb4e07813b43b348407f68d80d8f248a906f55c06d81ff5"
+        },
+        "thumbnail": {
+          "url": "din433-small-washer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 31593,
+          "sha256": "d4a088bae26b6297270c41de9263d375d1c14135389d362fd02d05660683ce4b"
+        },
+        "step": {
+          "url": "din433-small-washer/step.zip",
+          "files": 1,
+          "bytes": 1836,
+          "sha256": "b74eb833a8e6674652dc681e4208efa8e085dc6f356265dfbea747af1775e652"
+        }
+      }
+    },
+    {
+      "id": "din439-thin-hex-nut",
+      "title": "Din439 thin hex nut",
+      "source": "github-io/.examples/din439-thin-hex-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:89818614fbf418de4dd6a00e6de66b2445d1639fe4eb3ea679d63773a3aeb7bd",
+      "parts": 1,
+      "triangles": 1060,
+      "artifacts": {
+        "mesh": {
+          "url": "din439-thin-hex-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 80000,
+          "sha256": "72c3ba53fff0a9d32167956f1ad280af178f1e6490f78540ca36d31565785dbd"
+        },
+        "glb": {
+          "url": "din439-thin-hex-nut/model.glb",
+          "bytes": 51736,
+          "sha256": "3edc5c50d560a18dfd280ff1aee446844c48501c3c4c4ecae6c127a42e045471"
+        },
+        "dag": {
+          "url": "din439-thin-hex-nut/dag.json",
+          "bytes": 17573,
+          "sha256": "fd30ad0e723bb5bf5a844a4c483d6f42bd2b413b7a0e81227836e4dc682db35f"
+        },
+        "thumbnail": {
+          "url": "din439-thin-hex-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 39655,
+          "sha256": "688f5511f67268216b5c913e0393ce762ab2f08a51d4efa6c5387a55efa08e62"
+        },
+        "step": {
+          "url": "din439-thin-hex-nut/step.zip",
+          "files": 1,
+          "bytes": 104263,
+          "sha256": "aaaf1c99d6c5303ee2345103c18a162ea2565beb0b53e211e0736f5433a236c3"
+        }
+      }
+    },
+    {
+      "id": "din471-circlip",
+      "title": "Din471 circlip",
+      "source": "github-io/.examples/din471-circlip.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:44aff1765d26ded60f25b5502b87062ed087e815a1ebb2afe5ef0843ae7ec64f",
+      "parts": 1,
+      "triangles": 1236,
+      "artifacts": {
+        "mesh": {
+          "url": "din471-circlip/mesh.json",
+          "format": "kernel-json",
+          "bytes": 85249,
+          "sha256": "f6780aa22a675c9459c2023af259cc0d373af77732b9b4e9ef9fa4c8e1cf4836"
+        },
+        "glb": {
+          "url": "din471-circlip/model.glb",
+          "bytes": 60280,
+          "sha256": "e76474d4434bae0f51225c97823602e7b0bf6df3d2e7794de2ffb6b667ffb8d2"
+        },
+        "dag": {
+          "url": "din471-circlip/dag.json",
+          "bytes": 15672,
+          "sha256": "702b49bfb9f5bea409248a369432f97748d2d6f22fe368c9bed3934844b6dfef"
+        },
+        "thumbnail": {
+          "url": "din471-circlip/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 35548,
+          "sha256": "5b04fd40a0f0c8742769ba5477ec27542ab5d2b9f6756d48b72af8af1f3f89ed"
+        },
+        "step": {
+          "url": "din471-circlip/step.zip",
+          "files": 1,
+          "bytes": 4359,
+          "sha256": "14f0ef91e46c5e1270e294c05829d98cf9967555b77139ee1133a40131811fae"
+        }
+      }
+    },
+    {
+      "id": "din472-circlip",
+      "title": "Din472 circlip",
+      "source": "github-io/.examples/din472-circlip.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:c5430ca38d5ff87bb2ea38c485eeeb8a2e51d042581c80276796c72c481d824c",
+      "parts": 1,
+      "triangles": 1324,
+      "artifacts": {
+        "mesh": {
+          "url": "din472-circlip/mesh.json",
+          "format": "kernel-json",
+          "bytes": 92073,
+          "sha256": "a3c81beff35b782b5d0b14f9f1d706b4dfd86fa7e6d7d47876bdcaa181f179e3"
+        },
+        "glb": {
+          "url": "din472-circlip/model.glb",
+          "bytes": 64452,
+          "sha256": "ac339ade392b43584f62769e9f32aa518299ec640b9a90658c7d2924da050085"
+        },
+        "dag": {
+          "url": "din472-circlip/dag.json",
+          "bytes": 15684,
+          "sha256": "4eeffd28c20165e3977bcfed91b2324cf6d19fc75bc93b748d235d6d0c0cfc5c"
+        },
+        "thumbnail": {
+          "url": "din472-circlip/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 36154,
+          "sha256": "316bade539a4de6694fd3cb640ea010feeed77b6504df853c80627870272e697"
+        },
+        "step": {
+          "url": "din472-circlip/step.zip",
+          "files": 1,
+          "bytes": 4217,
+          "sha256": "afc54134817b5ea15f9cb42fbb7ea960daad0daa0a68b832dd29d839766a05fd"
+        }
+      }
+    },
+    {
+      "id": "din557-square-nut",
+      "title": "Din557 square nut",
+      "source": "github-io/.examples/din557-square-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:4126071792acabc1b6e18e5c01513c0fa8ab4499da31d3cd78a842877b0a1607",
+      "parts": 1,
+      "triangles": 1728,
+      "artifacts": {
+        "mesh": {
+          "url": "din557-square-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 132591,
+          "sha256": "f3d5fc8e48adf3888ffeefa480face44551aeb178af044ed42eed17b33847c54"
+        },
+        "glb": {
+          "url": "din557-square-nut/model.glb",
+          "bytes": 83772,
+          "sha256": "6aed7dd143df4242cc35d8fbe960dd53f30042ac98f9dff63c19280987d476c5"
+        },
+        "dag": {
+          "url": "din557-square-nut/dag.json",
+          "bytes": 16343,
+          "sha256": "393416202aad59309db6f67982ae86553c6ba8e90188784da10a64b3133567af"
+        },
+        "thumbnail": {
+          "url": "din557-square-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 39644,
+          "sha256": "13fe6e356b9dfab721b536f677a09aae3bd1d875fe47a83c800b9a2d61c1c5b5"
+        },
+        "step": {
+          "url": "din557-square-nut/step.zip",
+          "files": 1,
+          "bytes": 167635,
+          "sha256": "88b4cf990e21aa3289a475ff76966eb2c5ad4be0c6e4d64e57e1459782ff657e"
+        }
+      }
+    },
+    {
+      "id": "din660-solid-rivet",
+      "title": "Din660 solid rivet",
+      "source": "github-io/.examples/din660-solid-rivet.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:37cf314ffa0c2ad18d5e4bc429ae7514a9f9888d735b41bf4375dbcc1d2ac418",
+      "parts": 1,
+      "triangles": 1280,
+      "artifacts": {
+        "mesh": {
+          "url": "din660-solid-rivet/mesh.json",
+          "format": "kernel-json",
+          "bytes": 99646,
+          "sha256": "870c3628683eb27afa82b7d7b3b2087f7cac87d794083cff79666038455da272"
+        },
+        "glb": {
+          "url": "din660-solid-rivet/model.glb",
+          "bytes": 62328,
+          "sha256": "6d5335bac9a2e9ffc2e73b7469f431c114ac1f4143f7552c7a9ad6e4c4928bdd"
+        },
+        "dag": {
+          "url": "din660-solid-rivet/dag.json",
+          "bytes": 16668,
+          "sha256": "eaa7ce6baf181691eca09dad494564b840fd644aab0c45de6a0282cd6cb60b7a"
+        },
+        "thumbnail": {
+          "url": "din660-solid-rivet/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 34661,
+          "sha256": "0bb20425b1f9329db52bb7869d90471eb0a34ced78e6c9b16567530fab4bfd20"
+        },
+        "step": {
+          "url": "din660-solid-rivet/step.zip",
+          "files": 1,
+          "bytes": 1674,
+          "sha256": "dd84122ec78eb213bc2766e9c2265f8e737900742e79c845f6eb9ad551257936"
+        }
+      }
+    },
+    {
+      "id": "din6798-serrated-lock-washer",
+      "title": "Din6798 serrated lock washer",
+      "source": "github-io/.examples/din6798-serrated-lock-washer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:67fc29b227f8c8bebc3f05b05b3566bed2b09983fbad4dcc9422374ade42f9c1",
+      "parts": 1,
+      "triangles": 528,
+      "artifacts": {
+        "mesh": {
+          "url": "din6798-serrated-lock-washer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 36968,
+          "sha256": "ed759aa026ecd6abc1162c2acd443ae26059828a623e565cc7c923e102202710"
+        },
+        "glb": {
+          "url": "din6798-serrated-lock-washer/model.glb",
+          "bytes": 26252,
+          "sha256": "dd89b8d9d5843fdc4da857f65114bdba3a2f6a80ff136dca066338581587375b"
+        },
+        "dag": {
+          "url": "din6798-serrated-lock-washer/dag.json",
+          "bytes": 36182,
+          "sha256": "ed89614c495352888f53b6b29498c0260d6bf72d208e4d66217260bc72570331"
+        },
+        "thumbnail": {
+          "url": "din6798-serrated-lock-washer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 33996,
+          "sha256": "660f749fc93e30802d39094b56657837b7d92d667293801f41d1f89ed05e3343"
+        },
+        "step": {
+          "url": "din6798-serrated-lock-washer/step.zip",
+          "files": 1,
+          "bytes": 9818,
+          "sha256": "6e53aa376f0bde5530a86449ea4f003c79b0ddb02d6b720a9959ad6d23600954"
+        }
+      }
+    },
+    {
+      "id": "din6923-flange-nut",
+      "title": "Din6923 flange nut",
+      "source": "github-io/.examples/din6923-flange-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:a4caf7427160560270f60649d2b1cf4eedece832cfa11cad31c0cf3e6f501e95",
+      "parts": 1,
+      "triangles": 2926,
+      "artifacts": {
+        "mesh": {
+          "url": "din6923-flange-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 222749,
+          "sha256": "8b0eb6b094907519e755510f42e1c24972cbe023bc480f56c8c8e67e1d8f6c2e"
+        },
+        "glb": {
+          "url": "din6923-flange-nut/model.glb",
+          "bytes": 141380,
+          "sha256": "0f5e5661a7c7fc508b90ad2ff1ab67e902fbc87b93d462b67f73cb00a40bcff7"
+        },
+        "dag": {
+          "url": "din6923-flange-nut/dag.json",
+          "bytes": 24040,
+          "sha256": "23841839fe45c9a8a51124283db8f722f2b218ead8f156aa84dd1a6ec9dcf35f"
+        },
+        "thumbnail": {
+          "url": "din6923-flange-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 59610,
+          "sha256": "4e4ff03319dba57a9a19cbadce38c052afeb967cc8d02dc888f1bda5a67383c8"
+        },
+        "step": {
+          "url": "din6923-flange-nut/step.zip",
+          "files": 1,
+          "bytes": 242786,
+          "sha256": "6396f3a1b63290ddaf4feafbd476e0863db5d3386b2e8bbde44a23fa4f5c5693"
+        }
+      }
+    },
+    {
+      "id": "din7380-button-head-socket",
+      "title": "Din7380 button head socket",
+      "source": "github-io/.examples/din7380-button-head-socket.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:e18fe40af7b51aae4f05a9f8baeaf14e1b604fc7f1d8ab7eb664d7587dc544bd",
+      "parts": 1,
+      "triangles": 4480,
+      "artifacts": {
+        "mesh": {
+          "url": "din7380-button-head-socket/mesh.json",
+          "format": "kernel-json",
+          "bytes": 359370,
+          "sha256": "a3c7cb1a56d5928eedc1ba11b67740faa6a0d044b0f7dbf0098ba72b6f205255"
+        },
+        "glb": {
+          "url": "din7380-button-head-socket/model.glb",
+          "bytes": 215908,
+          "sha256": "b57c2aefefb0eb2facb9d268dc87024475a68aa93fd9ca9b82ab29d5245a0096"
+        },
+        "dag": {
+          "url": "din7380-button-head-socket/dag.json",
+          "bytes": 27381,
+          "sha256": "0d8367bbde92fa59435688d34251d25436a1e99e52947bd51d7c6ee2616d1d36"
+        },
+        "thumbnail": {
+          "url": "din7380-button-head-socket/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 51982,
+          "sha256": "a76d376c924ab1eacbd045d5d717d620fe7a1af21ba15cad250719010152d966"
+        },
+        "step": {
+          "url": "din7380-button-head-socket/step.zip",
+          "files": 1,
+          "bytes": 617715,
+          "sha256": "7568c2d2767b4fc9f1f6d33b7a483bce5c1ccb47eca3856b8c71a8f1d11c2d82"
+        }
+      }
+    },
+    {
+      "id": "din7991-countersunk-socket",
+      "title": "Din7991 countersunk socket",
+      "source": "github-io/.examples/din7991-countersunk-socket.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:c78d3100b30bec44d806785b25debe8a03c6e9c4314436c8cce38183e1bcf22a",
+      "parts": 1,
+      "triangles": 4252,
+      "artifacts": {
+        "mesh": {
+          "url": "din7991-countersunk-socket/mesh.json",
+          "format": "kernel-json",
+          "bytes": 339263,
+          "sha256": "9fad98fd98d7b2e0e2db9564d30a9306a4ad682e7e1137f1f38ac93955947dd8"
+        },
+        "glb": {
+          "url": "din7991-countersunk-socket/model.glb",
+          "bytes": 205000,
+          "sha256": "25fd3eb2e16d48ee53772617e12d16e89696410edfbdc2c3bcd5bbeb5e8f9fc7"
+        },
+        "dag": {
+          "url": "din7991-countersunk-socket/dag.json",
+          "bytes": 23910,
+          "sha256": "d1a857d2694778419debd27e8e735caaee62b68d8f6c3b8cc0013928d008308b"
+        },
+        "thumbnail": {
+          "url": "din7991-countersunk-socket/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 48063,
+          "sha256": "3e32f750a32a310d14320b0aead18c74647c04f14fc196e4ffe14bb3123f416c"
+        },
+        "step": {
+          "url": "din7991-countersunk-socket/step.zip",
+          "files": 1,
+          "bytes": 588715,
+          "sha256": "47db4e1c61968e99613d4b169462ceda2f51eda5929113ceff3a3fff7932c992"
+        }
+      }
+    },
+    {
+      "id": "din8140-wire-thread-insert",
+      "title": "Din8140 wire thread insert",
+      "source": "github-io/.examples/din8140-wire-thread-insert.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:7a63e0c8f25342a048352e4edc2bf3668cb2579b4400e435b46197c98613bfae",
+      "parts": 1,
+      "triangles": 2442,
+      "artifacts": {
+        "mesh": {
+          "url": "din8140-wire-thread-insert/mesh.json",
+          "format": "kernel-json",
+          "bytes": 192703,
+          "sha256": "bc6deca4aabdcc6421a3ebf513ab5d6ca8f693d6e00b059616960bf44f11520d"
+        },
+        "glb": {
+          "url": "din8140-wire-thread-insert/model.glb",
+          "bytes": 118188,
+          "sha256": "1f2d8d6ffbae37efa20261cfb918307765c1ad5611dba0f2815621d5d2395d92"
+        },
+        "dag": {
+          "url": "din8140-wire-thread-insert/dag.json",
+          "bytes": 16487,
+          "sha256": "ef8a2fa64b2a1c1cf60a3101dee1eab351501f1a5283e1960d5a08cd9134e558"
+        },
+        "thumbnail": {
+          "url": "din8140-wire-thread-insert/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 78731,
+          "sha256": "cb361a6321e602bb80c58f4a3cfae4015f815dcf4e1b8b44e4d97e735a57fd72"
+        },
+        "step": {
+          "url": "din8140-wire-thread-insert/step.zip",
+          "files": 1,
+          "bytes": 484230,
+          "sha256": "16b424356eb66d1abeca5be363a9ffbe060015f01f7869188598a2a92da8ad6d"
+        }
+      }
+    },
+    {
+      "id": "din9021-fender-washer",
+      "title": "Din9021 fender washer",
+      "source": "github-io/.examples/din9021-fender-washer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:59c84271a02c28571514a41b0b1706af531b0ca319142b8348f4c5ae95f7a689",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "din9021-fender-washer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 34188,
+          "sha256": "4f58adbdfe34a8af6c9adf17a0fc8743e2fddb383b1435e37108a448bc648b8e"
+        },
+        "glb": {
+          "url": "din9021-fender-washer/model.glb",
+          "bytes": 25420,
+          "sha256": "d90ab22f96e6f7d45432181edfca35b9f0029d9040e6e9cd566b25d3d7c70fb3"
+        },
+        "dag": {
+          "url": "din9021-fender-washer/dag.json",
+          "bytes": 9937,
+          "sha256": "623cb21e5c7aef01526ff7c2baf2201305996fc7a82fb26b267ddf6def7920f4"
+        },
+        "thumbnail": {
+          "url": "din9021-fender-washer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 28363,
+          "sha256": "aff9e3259f3189ac6bc8e2a04696474803128465d1ff356c652ff9fcf3bf1fcb"
+        },
+        "step": {
+          "url": "din9021-fender-washer/step.zip",
+          "files": 1,
+          "bytes": 1847,
+          "sha256": "fe6fe57e0d844ffa778c5f1474b1982aa9bd07cbe30cc233943051014b81bd27"
+        }
+      }
+    },
+    {
+      "id": "din934-hex-nut",
+      "title": "Din934 hex nut",
+      "source": "github-io/.examples/din934-hex-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:306634b016f7c34602551816255d3f83af2f4062ba20e4287aaf0a3e0070dbc6",
+      "parts": 1,
+      "triangles": 1812,
+      "artifacts": {
+        "mesh": {
+          "url": "din934-hex-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 139201,
+          "sha256": "57d6a0db9ddf05e62882c7d4e7059830830701a6c9c8fc90c774110685421f57"
+        },
+        "glb": {
+          "url": "din934-hex-nut/model.glb",
+          "bytes": 87832,
+          "sha256": "df0e14356a09264d6608123157d0d149130703c86299fe7af0ea55fed7d326b7"
+        },
+        "dag": {
+          "url": "din934-hex-nut/dag.json",
+          "bytes": 17196,
+          "sha256": "20cec073b11e779334cb80e3351a2176387378b7a294fa715a03ad10ccc64c33"
+        },
+        "thumbnail": {
+          "url": "din934-hex-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 42054,
+          "sha256": "a46cd185095136d3d2eb2f9a5281eba6e018d790395da12c096962699d726ae4"
+        },
+        "step": {
+          "url": "din934-hex-nut/step.zip",
+          "files": 1,
+          "bytes": 174010,
+          "sha256": "fa63ba10eb349fe7ea16191649d4c2afa7671cb785bae02d4217c3d5fd2c6897"
+        }
+      }
+    },
+    {
+      "id": "din963-countersunk-slotted",
+      "title": "Din963 countersunk slotted",
+      "source": "github-io/.examples/din963-countersunk-slotted.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:881ceb69a30dbaf233f2ab4f457e88e992cf5e4506c812f37ab7e8c8fc953806",
+      "parts": 1,
+      "triangles": 6314,
+      "artifacts": {
+        "mesh": {
+          "url": "din963-countersunk-slotted/mesh.json",
+          "format": "kernel-json",
+          "bytes": 512055,
+          "sha256": "9e9c3f88ab1c174a3d82a70bcc9054f126b34b4ee1f47d1ad4ff2025e31b73f0"
+        },
+        "glb": {
+          "url": "din963-countersunk-slotted/model.glb",
+          "bytes": 303980,
+          "sha256": "9d93d0d01ddba09e7f25550969efc52a9205477f1406d992f46ea4ee867b1a91"
+        },
+        "dag": {
+          "url": "din963-countersunk-slotted/dag.json",
+          "bytes": 22606,
+          "sha256": "05d96b18d115ab34d1f25935a842f6bb87317a37a7b34ffec6d8c2fa4db49f83"
+        },
+        "thumbnail": {
+          "url": "din963-countersunk-slotted/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 49150,
+          "sha256": "5c99a636c9beceab89c4afbc8c11e4165f95149c1ad1a217c8f31df0075ccbaf"
+        },
+        "step": {
+          "url": "din963-countersunk-slotted/step.zip",
+          "files": 1,
+          "bytes": 1032374,
+          "sha256": "a7f374e4712622e84327eca70a22085740fb2af6aa97a253409f80b28923405a"
+        }
+      }
+    },
+    {
+      "id": "din985-nylon-lock-nut",
+      "title": "Din985 nylon lock nut",
+      "source": "github-io/.examples/din985-nylon-lock-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:681aab0b03be1c42847abb20abcd84272c21543e78a91d814542a6bf8bea85d2",
+      "parts": 1,
+      "triangles": 2294,
+      "artifacts": {
+        "mesh": {
+          "url": "din985-nylon-lock-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 176743,
+          "sha256": "c8e5f4787e854928e9285ebf30432967eb053c241e3812e813f447aafc151dec"
+        },
+        "glb": {
+          "url": "din985-nylon-lock-nut/model.glb",
+          "bytes": 110976,
+          "sha256": "bb8b5ac5acc791746e16c86a3623c9338fdb39cb03bc5627282998d2a32d9db2"
+        },
+        "dag": {
+          "url": "din985-nylon-lock-nut/dag.json",
+          "bytes": 18074,
+          "sha256": "e90eaf8103a0cf2bed99c618a2716495eee378e0ec54bf2c0e46dac560967504"
+        },
+        "thumbnail": {
+          "url": "din985-nylon-lock-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 42270,
+          "sha256": "090bb63b2bc0cbb0920db539d83fb283957a4c36b7bc9bf6592600a21ba41221"
+        },
+        "step": {
+          "url": "din985-nylon-lock-nut/step.zip",
+          "files": 1,
+          "bytes": 220174,
+          "sha256": "3858167045ee1d2b5c2e15a3cc50a11dfce3a9f18a4c470675e7dc272b565b4e"
+        }
+      }
+    },
+    {
+      "id": "flanged-ball-bearing",
+      "title": "Flanged ball bearing",
+      "source": "github-io/.examples/flanged-ball-bearing.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:c20ab55c18b8d07ca4fd3c4798aa6fd2c4dc4c3459f42e687686b27817da7a33",
+      "parts": 1,
+      "triangles": 1280,
+      "artifacts": {
+        "mesh": {
+          "url": "flanged-ball-bearing/mesh.json",
+          "format": "kernel-json",
+          "bytes": 88596,
+          "sha256": "cd7c4c9a76e9ec666ffa7292bb44e09c19a04cc933e6411d0aa0db2783ae8ee1"
+        },
+        "glb": {
+          "url": "flanged-ball-bearing/model.glb",
+          "bytes": 62324,
+          "sha256": "cf4471ce152358c424673305fc3070398542041b1c1a72dd99c2dbbf73420689"
+        },
+        "dag": {
+          "url": "flanged-ball-bearing/dag.json",
+          "bytes": 14558,
+          "sha256": "2c1f995584025f918eb05a9496a029e1b5cec1f06163763066fd43d78fbd1d84"
+        },
+        "thumbnail": {
+          "url": "flanged-ball-bearing/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 29134,
+          "sha256": "e3d239f1aba7f70efc5a6317e8118f7c70e4343e9f730b8eb57280b5098d4ff9"
+        },
+        "step": {
+          "url": "flanged-ball-bearing/step.zip",
+          "files": 1,
+          "bytes": 3329,
+          "sha256": "5896ff6193286cea0a4bb530a74f8d5e5fcf539cde30f4dfcccbb4e25c80e21f"
+        }
+      }
+    },
+    {
+      "id": "g-port-boss",
+      "title": "G port boss",
+      "source": "github-io/.examples/g-port-boss.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:5d954c4d4751e3f1c599e7e1d4415ef31a699b91d6fff1865bf1cc5267567756",
+      "parts": 1,
+      "triangles": 768,
+      "artifacts": {
+        "mesh": {
+          "url": "g-port-boss/mesh.json",
+          "format": "kernel-json",
+          "bytes": 54575,
+          "sha256": "36cf89af345cb224ad9f836043d09d61e7e52d6aea6df5a046103e3081527074"
+        },
+        "glb": {
+          "url": "g-port-boss/model.glb",
+          "bytes": 37792,
+          "sha256": "3da782e3012e3d5e88dc00f99b19f7d81116f9d1816c0693fdd89f1f09b9efe6"
+        },
+        "dag": {
+          "url": "g-port-boss/dag.json",
+          "bytes": 13057,
+          "sha256": "d502c0b22e8c2525da0e069369310c13add32a0a7268bac2428bd0cfae54a2a8"
+        },
+        "thumbnail": {
+          "url": "g-port-boss/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 26575,
+          "sha256": "56a63318fe2f937a89de5c586c461b9004361065d559ed5b78f86e84d61a1ff8"
+        },
+        "step": {
+          "url": "g-port-boss/step.zip",
+          "files": 1,
+          "bytes": 2336,
+          "sha256": "2d5b0a2cf7b7c05695abaf82055d8d26a8e327a6d8a8f27ae3d804ff92b528b4"
+        }
+      }
+    },
+    {
+      "id": "g14-stop-plug",
+      "title": "G14 stop plug",
+      "source": "github-io/.examples/g14-stop-plug.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:0f8470b968f5f6c666d196513569d84a8a24f5df9ce06b19ea0144692cc65322",
+      "parts": 1,
+      "triangles": 788,
+      "artifacts": {
+        "mesh": {
+          "url": "g14-stop-plug/mesh.json",
+          "format": "kernel-json",
+          "bytes": 56038,
+          "sha256": "985533de6ee61e388178dd20d1535e3a4b1b714d7c17b172048d0ba2220e5c84"
+        },
+        "glb": {
+          "url": "g14-stop-plug/model.glb",
+          "bytes": 38680,
+          "sha256": "a69e66beee2c7fa9642de5178a8174d0dd48e7a3253ff8f5653f9aeaddc6f063"
+        },
+        "dag": {
+          "url": "g14-stop-plug/dag.json",
+          "bytes": 17016,
+          "sha256": "a6ba90cab588d242f0989e4bae3c6e21ac158aa67ee5fdc1af57e5e0790208f8"
+        },
+        "thumbnail": {
+          "url": "g14-stop-plug/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 34339,
+          "sha256": "44b83e02555c1d219600c26d9267918a271b2ea802352fb514313f7efa968914"
+        },
+        "step": {
+          "url": "g14-stop-plug/step.zip",
+          "files": 1,
+          "bytes": 4198,
+          "sha256": "94b29fd9902fdda7e9b9edbf9cb0752ce9136de60664afd86f64af21364fe6e2"
+        }
+      }
+    },
+    {
+      "id": "gantry-carriage",
+      "title": "Gantry carriage",
+      "source": "github-io/.examples/gantry-carriage.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:c50cda78e6c6ccae31067340493051dd46e0936dad8b2c4fe20220308f19a4d4",
+      "parts": 1,
+      "triangles": 3360,
+      "artifacts": {
+        "mesh": {
+          "url": "gantry-carriage/mesh.json",
+          "format": "kernel-json",
+          "bytes": 259033,
+          "sha256": "85d31c14b4915a92c4a05ef1552074d001368949dcb7a997c6e56df88eb3ac2a"
+        },
+        "glb": {
+          "url": "gantry-carriage/model.glb",
+          "bytes": 162172,
+          "sha256": "131a3286b487d647552736880238b3183399af58ab4d38d1586b01154fbf01b7"
+        },
+        "dag": {
+          "url": "gantry-carriage/dag.json",
+          "bytes": 64110,
+          "sha256": "1904b1646549000794807ba3e1330191d2b5904b2833d64d5b147c0c41045735"
+        },
+        "thumbnail": {
+          "url": "gantry-carriage/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 26720,
+          "sha256": "805c0981519e64316f0157ce4b3b93862e7f7fb1a3d47f515272785d1c840f66"
+        },
+        "step": {
+          "url": "gantry-carriage/step.zip",
+          "files": 1,
+          "bytes": 8146,
+          "sha256": "a1b79cdc23b278db43d423d087b1b6bacbb901f3720d24b16bd089286db67704"
+        }
+      }
+    },
+    {
+      "id": "gear-rack",
+      "title": "Gear rack",
+      "source": "github-io/.examples/gear-rack.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:183dc80e807788f1aa2243369d94a0ae74be556cba1ecf3dbf2f3ef2517c519e",
+      "parts": 1,
+      "triangles": 2988,
+      "artifacts": {
+        "mesh": {
+          "url": "gear-rack/mesh.json",
+          "format": "kernel-json",
+          "bytes": 211418,
+          "sha256": "4b49bc73bcf79c09abfc3e990c4b688abe4d11c8bf2b6256f63eae998b99af65"
+        },
+        "glb": {
+          "url": "gear-rack/model.glb",
+          "bytes": 144328,
+          "sha256": "8125fa4fb79ea683020c9fab33d48da645c0cfb7da034465a052f4bcdaa9835d"
+        },
+        "dag": {
+          "url": "gear-rack/dag.json",
+          "bytes": 529684,
+          "sha256": "6439b6c12a94d04ecffa02ad13083e339798d07541690cb87074ea9555de537c"
+        },
+        "thumbnail": {
+          "url": "gear-rack/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 21676,
+          "sha256": "88965655a23aca8ffbcb7f99811da975a77fb8c139eae414c606a03e8bc10021"
+        },
+        "step": {
+          "url": "gear-rack/step.zip",
+          "files": 1,
+          "bytes": 211656,
+          "sha256": "01f68a83030cd48d9f32608e93bdd14e4119a88d07d5f4e19d9a9c3aee8ae07b"
+        }
+      }
+    },
+    {
+      "id": "gearbox-plate",
+      "title": "Gearbox plate",
+      "source": "github-io/.examples/gearbox-plate.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:9592c4ffb43ab05b0c675d9ccdb93477f0fb9af88f0f8733783f1f62f9ffe410",
+      "parts": 1,
+      "triangles": 3380,
+      "artifacts": {
+        "mesh": {
+          "url": "gearbox-plate/mesh.json",
+          "format": "kernel-json",
+          "bytes": 248939,
+          "sha256": "034a063f3911637105163c41d3a31bce2b03ede10b14998923c35eafe6b6ae71"
+        },
+        "glb": {
+          "url": "gearbox-plate/model.glb",
+          "bytes": 163112,
+          "sha256": "9b5f7755a6f2f5627b65e973a49470a26dbc8bb4e5a5f780de41ca3e70dfdde4"
+        },
+        "dag": {
+          "url": "gearbox-plate/dag.json",
+          "bytes": 58285,
+          "sha256": "681a87ea8a7a2ea27511029b8c16bbc4254ae813a40a7eed936920d103b00e9b"
+        },
+        "thumbnail": {
+          "url": "gearbox-plate/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 31916,
+          "sha256": "3a37a3aaa88a7c34d00d18b5ed46d774294bc41f37144b74193f6d4680508361"
+        },
+        "step": {
+          "url": "gearbox-plate/step.zip",
+          "files": 1,
+          "bytes": 8491,
+          "sha256": "5de143eec43b9459024585828a6bf7c787f0950145db53f45e9ccd1931b59da8"
+        }
+      }
+    },
+    {
+      "id": "gt2-belt-loop",
+      "title": "Gt2 belt loop",
+      "source": "github-io/.examples/gt2-belt-loop.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:95ae666a5d7a5318280b99be60b4154bf09ded2b76a36767e5c7facf5a61cd04",
+      "parts": 1,
+      "triangles": 3408,
+      "artifacts": {
+        "mesh": {
+          "url": "gt2-belt-loop/mesh.json",
+          "format": "kernel-json",
+          "bytes": 253821,
+          "sha256": "e275bb5eab547877f0879e7d9bff4dd66484996b2343c5c5ce2368cc9f916e97"
+        },
+        "glb": {
+          "url": "gt2-belt-loop/model.glb",
+          "bytes": 164520,
+          "sha256": "947079b3b4e48eb4b3e2eecc1ef4e9be5372a7e917cbd423298df5786af310cf"
+        },
+        "dag": {
+          "url": "gt2-belt-loop/dag.json",
+          "bytes": 873624,
+          "sha256": "b646a130e7bc6bdc46517f9dfb5e2fa5cbd8d35a3f9565fff9456702f0c9820c"
+        },
+        "thumbnail": {
+          "url": "gt2-belt-loop/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 31814,
+          "sha256": "f2e540ded1c142acfcefb1e53b1e6dbe5efb31150de07d113f907fd4817b7d22"
+        },
+        "step": {
+          "url": "gt2-belt-loop/step.zip",
+          "files": 1,
+          "bytes": 268700,
+          "sha256": "a2d397f92c5f8c5645e4ea5f58950ade7bf6f744abad4373cd29a55494ef2bf5"
+        }
+      }
+    },
+    {
+      "id": "gt2-idler",
+      "title": "Gt2 idler",
+      "source": "github-io/.examples/gt2-idler.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:17b01b1440e4baa9d87b725d898ab939cd9a05c223cd71248782f0ca783ddfd5",
+      "parts": 1,
+      "triangles": 3136,
+      "artifacts": {
+        "mesh": {
+          "url": "gt2-idler/mesh.json",
+          "format": "kernel-json",
+          "bytes": 220720,
+          "sha256": "290ebf8d7d524806f78a1f4347554e9b74946d9cbcd828ce87ded20d3222393b"
+        },
+        "glb": {
+          "url": "gt2-idler/model.glb",
+          "bytes": 151440,
+          "sha256": "bcda611a3bf01afd4efee04bd66d128cdc48face335a9a859a2d3254213f5efb"
+        },
+        "dag": {
+          "url": "gt2-idler/dag.json",
+          "bytes": 35566,
+          "sha256": "d3bae5aef8ca80f622d8f8c35d1313b0eea933549e681ac229f2da1faf440686"
+        },
+        "thumbnail": {
+          "url": "gt2-idler/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 33053,
+          "sha256": "020be22f1c64505e9c68a878017d4cf7b1357ffd05f69c3c7a53295a477dc375"
+        },
+        "step": {
+          "url": "gt2-idler/step.zip",
+          "files": 1,
+          "bytes": 14269,
+          "sha256": "6bd77f61df243dda4dd4bed05bb88c1956e735aea721e70202303a71121e996f"
+        }
+      }
+    },
+    {
+      "id": "gt2-pulley",
+      "title": "Gt2 pulley",
+      "source": "github-io/.examples/gt2-pulley.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:65d9d2d2ba5246a5acb548d8bb35204a8143379bb2fae72742423ed9bc996303",
+      "parts": 1,
+      "triangles": 4034,
+      "artifacts": {
+        "mesh": {
+          "url": "gt2-pulley/mesh.json",
+          "format": "kernel-json",
+          "bytes": 290451,
+          "sha256": "374af96df580775c231d8d6e8eb9c3ff0ab3b8bc8b9010f77e984ed324acac2e"
+        },
+        "glb": {
+          "url": "gt2-pulley/model.glb",
+          "bytes": 194548,
+          "sha256": "2f6e1eb2353c4027cf51205860749b6c9f6de5f7ce857453563108b985223b09"
+        },
+        "dag": {
+          "url": "gt2-pulley/dag.json",
+          "bytes": 45244,
+          "sha256": "2e40f3d299d0c907a404f841b2f69d0d787f5781ed8603f9fa836d045d88b631"
+        },
+        "thumbnail": {
+          "url": "gt2-pulley/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 35394,
+          "sha256": "44521ef6b085438a592e1061aafe3ef13922e842d8e5ac187c2866ac4f9e6962"
+        },
+        "step": {
+          "url": "gt2-pulley/step.zip",
+          "files": 1,
+          "bytes": 27356,
+          "sha256": "55878197b68b2d26124da0a950979500e58e0463ba7971d6f67421d3dcec5776"
+        }
+      }
+    },
+    {
+      "id": "heat-set-insert",
+      "title": "Heat set insert",
+      "source": "github-io/.examples/heat-set-insert.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:aaaf2aaf563207e4becdc1dc00be26039183b00d72573227d361283d2c9f7691",
+      "parts": 1,
+      "triangles": 1792,
+      "artifacts": {
+        "mesh": {
+          "url": "heat-set-insert/mesh.json",
+          "format": "kernel-json",
+          "bytes": 131001,
+          "sha256": "fe47f817ef4d188775dc66a0cd2eff5aa9f9bfdabc2cfacbbf077bc172ab674c"
+        },
+        "glb": {
+          "url": "heat-set-insert/model.glb",
+          "bytes": 86964,
+          "sha256": "417a0b35e0c6dbff7c8c9500f59772c9286299cae8fded84877d4c0db56fd993"
+        },
+        "dag": {
+          "url": "heat-set-insert/dag.json",
+          "bytes": 18270,
+          "sha256": "da1097f23ac0255140106ed85a902993b39d0be4a35081938456545c7cb651a2"
+        },
+        "thumbnail": {
+          "url": "heat-set-insert/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 34192,
+          "sha256": "bf917dcdb6f3234783c554ea873fa4ab116ed1bc0a284fd98de0fc538a605670"
+        },
+        "step": {
+          "url": "heat-set-insert/step.zip",
+          "files": 1,
+          "bytes": 4210,
+          "sha256": "90cb19e47c94bb514230fe23048edade32a1b86a9c0c3a91b4508aa312537f00"
+        }
+      }
+    },
+    {
+      "id": "hex-bolt",
+      "title": "Hex bolt",
+      "source": "github-io/.examples/hex-bolt.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:0e83d99138a047661afb1ce09c6453689cf15b0b70551e30870b2316c3981a06",
+      "parts": 1,
+      "triangles": 4724,
+      "artifacts": {
+        "mesh": {
+          "url": "hex-bolt/mesh.json",
+          "format": "kernel-json",
+          "bytes": 378762,
+          "sha256": "b0b8211200d2e8cae8b0cb7df7e5485120f245cd3620e737645fe75e23545076"
+        },
+        "glb": {
+          "url": "hex-bolt/model.glb",
+          "bytes": 227628,
+          "sha256": "1c4d769b79da505309eab84fce777d2550545f1b2d717436df25c2aa23769a8b"
+        },
+        "dag": {
+          "url": "hex-bolt/dag.json",
+          "bytes": 22271,
+          "sha256": "00d75ac31c644ac961c453b22407090bf6812c8366e95cd0e763d2a8ad3b4072"
+        },
+        "thumbnail": {
+          "url": "hex-bolt/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 41208,
+          "sha256": "4be2eb59c015cd9c1fd612748ca06617743b25610c3c3842107e9dec0a6b4af5"
+        },
+        "step": {
+          "url": "hex-bolt/step.zip",
+          "files": 1,
+          "bytes": 655695,
+          "sha256": "df7977e429ea2704f2b54c62164c56ea85ae19de036b30c15e5be332a74879ac"
+        }
+      }
+    },
+    {
+      "id": "hex-standoff",
+      "title": "Hex standoff",
+      "source": "github-io/.examples/hex-standoff.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:b6f3b308cf0fb629c790b11e9613324b0368c86f61d96c3d91e892d877d7987f",
+      "parts": 1,
+      "triangles": 532,
+      "artifacts": {
+        "mesh": {
+          "url": "hex-standoff/mesh.json",
+          "format": "kernel-json",
+          "bytes": 36993,
+          "sha256": "ddd5778f47f83d847d4519d64b26a2d1ac3c02f5433dc6cc8ce80d9bc4d92573"
+        },
+        "glb": {
+          "url": "hex-standoff/model.glb",
+          "bytes": 26444,
+          "sha256": "cf6191b1e97f29abc13c2931e4aaffb77bfd31ecf53dbbdfaf25605815780233"
+        },
+        "dag": {
+          "url": "hex-standoff/dag.json",
+          "bytes": 17599,
+          "sha256": "e86c685cc5ac62c810657bcd4f4e28b96c3f15a23721e5bf30311868ed1280bc"
+        },
+        "thumbnail": {
+          "url": "hex-standoff/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 18142,
+          "sha256": "9b44a6a19e58dd27d6ddc69674fa2718c1d74b87dac4dac89245d5e709bba638"
+        },
+        "step": {
+          "url": "hex-standoff/step.zip",
+          "files": 1,
+          "bytes": 3581,
+          "sha256": "5851ec8f9c12785a3d55bcf0831e924697509a74ac0f54c8a0bcad2629089162"
+        }
+      }
+    },
+    {
+      "id": "hose-barb",
+      "title": "Hose barb",
+      "source": "github-io/.examples/hose-barb.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:b5c70d4e24dab7b205c4bc8d82bcf1981faad336a052d7882ec1973968309c29",
+      "parts": 1,
+      "triangles": 2304,
+      "artifacts": {
+        "mesh": {
+          "url": "hose-barb/mesh.json",
+          "format": "kernel-json",
+          "bytes": 176395,
+          "sha256": "226532092abc2f2aa5a007139ea34551234342b1446381690d5dadfbc74c1e60"
+        },
+        "glb": {
+          "url": "hose-barb/model.glb",
+          "bytes": 111536,
+          "sha256": "a45d04ca32aec584ed6af23c6791685d1ec096e48c139fff44a2133ad2ccd113"
+        },
+        "dag": {
+          "url": "hose-barb/dag.json",
+          "bytes": 22172,
+          "sha256": "e76ca80ba6f39d4ef8cbbb347d1b397b54afc85f1bafc6a0c24ba84e81962711"
+        },
+        "thumbnail": {
+          "url": "hose-barb/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 36298,
+          "sha256": "ae16aba2a688ad4d57efb58840c1543d7171aae9c02037c71569b229e80a4451"
+        },
+        "step": {
+          "url": "hose-barb/step.zip",
+          "files": 1,
+          "bytes": 23361,
+          "sha256": "7d9255ca96c572f7d75e9aa5a5f3cbecdfa928eee59b952656e04fd29ff61b5d"
+        }
+      }
+    },
+    {
+      "id": "iso1234-split-pin",
+      "title": "Iso1234 split pin",
+      "source": "github-io/.examples/iso1234-split-pin.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:e1ef05bea51a45aba5339191544f2cd59e4bed6e96433c6d7f9cbdb0ff9c365b",
+      "parts": 1,
+      "triangles": 1660,
+      "artifacts": {
+        "mesh": {
+          "url": "iso1234-split-pin/mesh.json",
+          "format": "kernel-json",
+          "bytes": 132281,
+          "sha256": "fdd4c7ce831653d4392671e84441d520dadf42a944fa9807f0bf325651e539a4"
+        },
+        "glb": {
+          "url": "iso1234-split-pin/model.glb",
+          "bytes": 80644,
+          "sha256": "bb818ad9f91896e0c648527ccdef19386695e8f28db1f896632df59ae9e1acd9"
+        },
+        "dag": {
+          "url": "iso1234-split-pin/dag.json",
+          "bytes": 30096,
+          "sha256": "e57c26cfdbb5a5581d99f4389f2e625b9f573d3def6ffd9de1041de78e68f17f"
+        },
+        "thumbnail": {
+          "url": "iso1234-split-pin/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 19032,
+          "sha256": "3a86e48d1bb66b7ae3af7e7d2dfe800e86f76e433a869012a37175fb677a3562"
+        },
+        "step": {
+          "url": "iso1234-split-pin/step.zip",
+          "files": 1,
+          "bytes": 16707,
+          "sha256": "6f5be92a1ca010b6382c54556d46bbef9c6cf9ef9e619e0400722f0c3383978c"
+        }
+      }
+    },
+    {
+      "id": "iso15977-blind-rivet",
+      "title": "Iso15977 blind rivet",
+      "source": "github-io/.examples/iso15977-blind-rivet.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:3ea48ea235b17cfe0fbc510ab81112e18f42c9524ccbf08554a1e2551aadf129",
+      "parts": 1,
+      "triangles": 2048,
+      "artifacts": {
+        "mesh": {
+          "url": "iso15977-blind-rivet/mesh.json",
+          "format": "kernel-json",
+          "bytes": 155966,
+          "sha256": "2b55330ea1d8824cf80529dbdfef4cb46433bf247c2fbf7136fceb22863349c5"
+        },
+        "glb": {
+          "url": "iso15977-blind-rivet/model.glb",
+          "bytes": 99248,
+          "sha256": "e84365d597040e72a92172e1770d073b8a7ae6669d396a0ed4fb30134e90fc91"
+        },
+        "dag": {
+          "url": "iso15977-blind-rivet/dag.json",
+          "bytes": 22161,
+          "sha256": "8fcca5d316616348a7e5497bd31beb5bb4b7e163c0789a604ced96b2525231a9"
+        },
+        "thumbnail": {
+          "url": "iso15977-blind-rivet/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 23568,
+          "sha256": "d4ce6cbdfe92d8d7a5ab436d04ee3b25ce57487407676859ceaab3d567a0bdd7"
+        },
+        "step": {
+          "url": "iso15977-blind-rivet/step.zip",
+          "files": 1,
+          "bytes": 38158,
+          "sha256": "5015b2b4caa0b19439c08c6c2c68c8d4e8c229996986d16ae5fc7d78ec297144"
+        }
+      }
+    },
+    {
+      "id": "iso2338-parallel-pin",
+      "title": "Iso2338 parallel pin",
+      "source": "github-io/.examples/iso2338-parallel-pin.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:142155bccb20e0fb8e5683791f5069837835eb84dcd2442f7eb7ee31fb483b0d",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "iso2338-parallel-pin/mesh.json",
+          "format": "kernel-json",
+          "bytes": 35328,
+          "sha256": "cf24cc944da45005e5cab06c19d374b23b42f0d849e323827608943138c4b6b5"
+        },
+        "glb": {
+          "url": "iso2338-parallel-pin/model.glb",
+          "bytes": 25508,
+          "sha256": "45e1422eac91bf4fe288a6ba91c830fad8f7039a8b45cf0d1885fdaae19593a8"
+        },
+        "dag": {
+          "url": "iso2338-parallel-pin/dag.json",
+          "bytes": 13624,
+          "sha256": "9e0693422dceced53a38443ead07498a927c9ff2591931408f9c5c98bab52070"
+        },
+        "thumbnail": {
+          "url": "iso2338-parallel-pin/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 22095,
+          "sha256": "77da6b689f9c70df9b2fb797e4ceb6a15ae52dbb184d762695cc58e49ea582b1"
+        },
+        "step": {
+          "url": "iso2338-parallel-pin/step.zip",
+          "files": 1,
+          "bytes": 1900,
+          "sha256": "3d6cf21d19a7db9d6ebe459a261b81e91809a2c19c4be50956e214c80efc037f"
+        }
+      }
+    },
+    {
+      "id": "iso2341-clevis-pin",
+      "title": "Iso2341 clevis pin",
+      "source": "github-io/.examples/iso2341-clevis-pin.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:ff145763075232911e056f5d69fcc000e5186c7380db54e4b3119f1ef4214453",
+      "parts": 1,
+      "triangles": 1056,
+      "artifacts": {
+        "mesh": {
+          "url": "iso2341-clevis-pin/mesh.json",
+          "format": "kernel-json",
+          "bytes": 76783,
+          "sha256": "e8fcffa6b86b2bfde222e0884cc860a8c828d3dd6917d8bdeec1743b73a82174"
+        },
+        "glb": {
+          "url": "iso2341-clevis-pin/model.glb",
+          "bytes": 51564,
+          "sha256": "e9e4da61e2b0d8969cad3505842d8476c425e83157fadaeb8796f07961d57feb"
+        },
+        "dag": {
+          "url": "iso2341-clevis-pin/dag.json",
+          "bytes": 17118,
+          "sha256": "20ece31dd1f5135366215d09cfef866db1e1220b53c059ed062f7839e851f145"
+        },
+        "thumbnail": {
+          "url": "iso2341-clevis-pin/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 22435,
+          "sha256": "57a534f15c05366d8956a1a5c65215042eb7336e6c13c53f4235dde7ad721f89"
+        },
+        "step": {
+          "url": "iso2341-clevis-pin/step.zip",
+          "files": 1,
+          "bytes": 34998,
+          "sha256": "013193404febed8ca812b1c3dd0a13c26735a90ff57362fb171556502300daf8"
+        }
+      }
+    },
+    {
+      "id": "iso4032-hex-nut",
+      "title": "Iso4032 hex nut",
+      "source": "github-io/.examples/iso4032-hex-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:264333d659e7e4b111fb46b7a6cd840a2dfb3d20e0a0ed9c7905db305e6e2727",
+      "parts": 1,
+      "triangles": 2444,
+      "artifacts": {
+        "mesh": {
+          "url": "iso4032-hex-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 186313,
+          "sha256": "2e20cd1ce851e9154c9e596768e6c528d6236a0db971d070e826a0b821b34192"
+        },
+        "glb": {
+          "url": "iso4032-hex-nut/model.glb",
+          "bytes": 118188,
+          "sha256": "3bd47f76916b5e075d308194b49afe4ce7e6805c08e2d6545b316165d72c0320"
+        },
+        "dag": {
+          "url": "iso4032-hex-nut/dag.json",
+          "bytes": 22637,
+          "sha256": "1a0a876da87e19b5bc05df6aa5fa48c330fd5c2d57497ac89834f31f877c2d9f"
+        },
+        "thumbnail": {
+          "url": "iso4032-hex-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 47739,
+          "sha256": "4bf8d31d2c762fed77952bdf82285825d1eb7323fc1ee5b158d2e819c3f1da42"
+        },
+        "step": {
+          "url": "iso4032-hex-nut/step.zip",
+          "files": 1,
+          "bytes": 226111,
+          "sha256": "e670205a37fc2f6923885711430de2938f302275416bc2278595885966ee7fab"
+        }
+      }
+    },
+    {
+      "id": "iso4035-thin-nut",
+      "title": "Iso4035 thin nut",
+      "source": "github-io/.examples/iso4035-thin-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:10d83e2309b260abfc21bb122cf6bc59f070f7b2bf367d1fc33a2f595f27395f",
+      "parts": 1,
+      "triangles": 1568,
+      "artifacts": {
+        "mesh": {
+          "url": "iso4035-thin-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 117156,
+          "sha256": "bb37b9c14371915375d1a7be907691df9f9eefde12c75900498ba3f491f2b0a4"
+        },
+        "glb": {
+          "url": "iso4035-thin-nut/model.glb",
+          "bytes": 76124,
+          "sha256": "2c7256b73c7fa5df4b6d76affe47a0d19a8eb91baa0d07dfd0e143dfdd2eaa04"
+        },
+        "dag": {
+          "url": "iso4035-thin-nut/dag.json",
+          "bytes": 22671,
+          "sha256": "b6926027b2dfc553520e08d69d35db1b8242831cab9752479c9c3efd5e435753"
+        },
+        "thumbnail": {
+          "url": "iso4035-thin-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 45038,
+          "sha256": "1a3fd2085e87a12f20be876aee525ac931e1c4edfe288d6f8f14405b353430f3"
+        },
+        "step": {
+          "url": "iso4035-thin-nut/step.zip",
+          "files": 1,
+          "bytes": 141926,
+          "sha256": "24b623aba59c901905cf24174b6d65979896186163611bb3a5425f8106220406"
+        }
+      }
+    },
+    {
+      "id": "iso7040-nylon-insert-nut",
+      "title": "Iso7040 nylon insert nut",
+      "source": "github-io/.examples/iso7040-nylon-insert-nut.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:15c25232019bcaae6a247680d795d66c0dfc20ee51350a8ca0ea71ced77da182",
+      "parts": 1,
+      "triangles": 1044,
+      "artifacts": {
+        "mesh": {
+          "url": "iso7040-nylon-insert-nut/mesh.json",
+          "format": "kernel-json",
+          "bytes": 72588,
+          "sha256": "d6646b270ab9996ac3c7027de969919ab125ef3b588e36ad0716e524115f107d"
+        },
+        "glb": {
+          "url": "iso7040-nylon-insert-nut/model.glb",
+          "bytes": 51020,
+          "sha256": "2f727d7c466c22510ee06e11ade998b0063bb986cb423ca7251c3dd498311e77"
+        },
+        "dag": {
+          "url": "iso7040-nylon-insert-nut/dag.json",
+          "bytes": 28161,
+          "sha256": "a887f9820f1cd048ca7123f1782fff4b012dcff31499c8ee7529625599439f27"
+        },
+        "thumbnail": {
+          "url": "iso7040-nylon-insert-nut/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 44534,
+          "sha256": "ffd60c4fcac8452e95e9dbbe6ccad18aae054205ee599739c87e1c75b20c6eed"
+        },
+        "step": {
+          "url": "iso7040-nylon-insert-nut/step.zip",
+          "files": 1,
+          "bytes": 51523,
+          "sha256": "fd037edf980d7af1a4e8df1980827c75d36c0c844469d02607adb5c5dcf8ed80"
+        }
+      }
+    },
+    {
+      "id": "iso7090-chamfered-washer",
+      "title": "Iso7090 chamfered washer",
+      "source": "github-io/.examples/iso7090-chamfered-washer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:3abb24a792ed8d3afbdc9e2d9b44c90df0891dbb11534bc07b18fdeb57656c62",
+      "parts": 1,
+      "triangles": 640,
+      "artifacts": {
+        "mesh": {
+          "url": "iso7090-chamfered-washer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 44724,
+          "sha256": "198edb16f3072a145092c236a812d772ba4e772cd9ec37d45512d1be9efd1947"
+        },
+        "glb": {
+          "url": "iso7090-chamfered-washer/model.glb",
+          "bytes": 31612,
+          "sha256": "3b33ad809a3bb78701d9fdd226b4dc6e1d6b623d561091ded7d5e7cf7ec3b11b"
+        },
+        "dag": {
+          "url": "iso7090-chamfered-washer/dag.json",
+          "bytes": 12340,
+          "sha256": "f8539401e1984ecefbe0eab5ab8fbf74c82549f55374cda83add74be8fce5f45"
+        },
+        "thumbnail": {
+          "url": "iso7090-chamfered-washer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 44650,
+          "sha256": "01ab563e0cd75e85eed5267d5ffe7f957e75c57712f1afaa10573672f9134b0e"
+        },
+        "step": {
+          "url": "iso7090-chamfered-washer/step.zip",
+          "files": 1,
+          "bytes": 28126,
+          "sha256": "e005e1003783df88f161719d9dafe202961db9caf60fae6d19bc3bfa557a3822"
+        }
+      }
+    },
+    {
+      "id": "iso8734-dowel-pin",
+      "title": "Iso8734 dowel pin",
+      "source": "github-io/.examples/iso8734-dowel-pin.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:2cf0cd71d99b5a6c361dde54c473b1195e0406404cd9d0a11ec8409797e84bf1",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "iso8734-dowel-pin/mesh.json",
+          "format": "kernel-json",
+          "bytes": 35210,
+          "sha256": "471a314ff15fd6c37ab04eac302ad396aa49da377fb444ce738725104b4c4efe"
+        },
+        "glb": {
+          "url": "iso8734-dowel-pin/model.glb",
+          "bytes": 25448,
+          "sha256": "1a59b5936bca50e1cd0ad7d354e46eaab3f29c0f1fcfcc216569027a3bca9bad"
+        },
+        "dag": {
+          "url": "iso8734-dowel-pin/dag.json",
+          "bytes": 12456,
+          "sha256": "853abbc80e8c26ebda291da5f216ffdf85a1b149dc856b23ea05609aa657d349"
+        },
+        "thumbnail": {
+          "url": "iso8734-dowel-pin/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 19130,
+          "sha256": "828e18f6b22b34cbc34c5642438b268aa7e8b1345383bae52cd1a8f4ead09ca9"
+        },
+        "step": {
+          "url": "iso8734-dowel-pin/step.zip",
+          "files": 1,
+          "bytes": 1890,
+          "sha256": "348cd6afde322c60dab13e21afbc2841472a56edc13b622823664e95e8a7a999"
+        }
+      }
+    },
+    {
+      "id": "iso8750-coiled-pin",
+      "title": "Iso8750 coiled pin",
+      "source": "github-io/.examples/iso8750-coiled-pin.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:223efa469e50013a4e53fa0d1ae45070ea1646e382aaea49982272ae1da5776e",
+      "parts": 1,
+      "triangles": 436,
+      "artifacts": {
+        "mesh": {
+          "url": "iso8750-coiled-pin/mesh.json",
+          "format": "kernel-json",
+          "bytes": 29816,
+          "sha256": "933619762630725bb6aa24d7837cac6a753803b849b23437ec887c230328c5c2"
+        },
+        "glb": {
+          "url": "iso8750-coiled-pin/model.glb",
+          "bytes": 21848,
+          "sha256": "d96a5e2392748d6e98454d0a034376b47f39959859f044d0f15db5f384b146db"
+        },
+        "dag": {
+          "url": "iso8750-coiled-pin/dag.json",
+          "bytes": 70927,
+          "sha256": "c537f95386fd935591ff9f87a1b3e1d840dbaef24af2a18b067bdfc331b57f96"
+        },
+        "thumbnail": {
+          "url": "iso8750-coiled-pin/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 17985,
+          "sha256": "b9a64df77053794c95bf5b131a49abec3f486055e640ea33598f5467163aea30"
+        },
+        "step": {
+          "url": "iso8750-coiled-pin/step.zip",
+          "files": 1,
+          "bytes": 37088,
+          "sha256": "3cd269377b0a8103c684cd249f0e02df70c3f37c1a1141bba589ad0a777b5332"
+        }
+      }
+    },
+    {
+      "id": "iso8752-spring-pin",
+      "title": "Iso8752 spring pin",
+      "source": "github-io/.examples/iso8752-spring-pin.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:ae181cd77708c1bf1a993b818a999d91a340970e5bb797dd88d744bf81ce7e29",
+      "parts": 1,
+      "triangles": 704,
+      "artifacts": {
+        "mesh": {
+          "url": "iso8752-spring-pin/mesh.json",
+          "format": "kernel-json",
+          "bytes": 50503,
+          "sha256": "1b1a7a13e259da9197aaee489f001d7fef9345b32acedccce7fe5c3c10f09d0b"
+        },
+        "glb": {
+          "url": "iso8752-spring-pin/model.glb",
+          "bytes": 34684,
+          "sha256": "23b58a45ee6c5e43c1ad59828e3a901b546232d9f2ac3beecb3ea44b9782799a"
+        },
+        "dag": {
+          "url": "iso8752-spring-pin/dag.json",
+          "bytes": 16783,
+          "sha256": "95dadd413efb5727849768d8f248f587514840194bdc254e3e9324017af18bea"
+        },
+        "thumbnail": {
+          "url": "iso8752-spring-pin/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 18165,
+          "sha256": "471f138683448d7dfcd91114b4fbe3395b0224265394533e09f859598a4a6264"
+        },
+        "step": {
+          "url": "iso8752-spring-pin/step.zip",
+          "files": 1,
+          "bytes": 10831,
+          "sha256": "9e63d77bf0f8a7c6b03b0081b21892e45b94ca4af99d7d15bb9e4c32b9f7b603"
+        }
+      }
+    },
+    {
+      "id": "lead-screw-nut-t8",
+      "title": "Lead screw nut t8",
+      "source": "github-io/.examples/lead-screw-nut-t8.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:800c866a3e3196b984b06580027ea105dc48cd2ae9828f13b924f5e9df738425",
+      "parts": 1,
+      "triangles": 4700,
+      "artifacts": {
+        "mesh": {
+          "url": "lead-screw-nut-t8/mesh.json",
+          "format": "kernel-json",
+          "bytes": 364092,
+          "sha256": "734a95abda665cab53f534b53916e5b5c287937c8a5935e031f7ed253d793175"
+        },
+        "glb": {
+          "url": "lead-screw-nut-t8/model.glb",
+          "bytes": 226492,
+          "sha256": "572a16b7af62a00657f071abab4f4023e1f1c030127afc9fac493e5774f4d489"
+        },
+        "dag": {
+          "url": "lead-screw-nut-t8/dag.json",
+          "bytes": 34281,
+          "sha256": "7929eb282d2888d31802f60eb43fd527561c01d947fdb4e674c86d4ea6aaad1d"
+        },
+        "thumbnail": {
+          "url": "lead-screw-nut-t8/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 40977,
+          "sha256": "a236f4584ccf829f8090ba92a57e53383bfe5e2a5d7061bac9382e0c59fc479b"
+        },
+        "step": {
+          "url": "lead-screw-nut-t8/step.zip",
+          "files": 1,
+          "bytes": 362889,
+          "sha256": "a9eb06334cf536ed517f1998baa4653c16cf969c1dcd285887358e4b6398503e"
+        }
+      }
+    },
+    {
+      "id": "lm-uu-linear-bearing",
+      "title": "Lm uu linear bearing",
+      "source": "github-io/.examples/lm-uu-linear-bearing.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:1e09eb7604de3b1fe2c03daa1677d916a57d962ae829b6865db388bb630498a2",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "lm-uu-linear-bearing/mesh.json",
+          "format": "kernel-json",
+          "bytes": 34990,
+          "sha256": "79641def6b1316b77f55d57029e84ddc0c40e62a15f189ee089e89df5d64dacd"
+        },
+        "glb": {
+          "url": "lm-uu-linear-bearing/model.glb",
+          "bytes": 25456,
+          "sha256": "5386563fa1517b251cf4bd0ac743ba925debbca86dc40542e18429fd12604151"
+        },
+        "dag": {
+          "url": "lm-uu-linear-bearing/dag.json",
+          "bytes": 10771,
+          "sha256": "11bd52660ec5bfa3efab2ab5b8c096bd3df8d5428930374eb4a27317cbb2aba7"
+        },
+        "thumbnail": {
+          "url": "lm-uu-linear-bearing/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 20207,
+          "sha256": "6a9796799fb194e484290c4cf7f80b9376884a556e95f4a9168a103894882050"
+        },
+        "step": {
+          "url": "lm-uu-linear-bearing/step.zip",
+          "files": 1,
+          "bytes": 1826,
+          "sha256": "e75b5d15e8d406a15867ac99e02960ae47e6b207cd582167e3226f6775dd2ef7"
+        }
+      }
+    },
+    {
+      "id": "mgn-linear-rail",
+      "title": "Mgn linear rail",
+      "source": "github-io/.examples/mgn-linear-rail.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:23f571e49b878cc3798fe1b4aa4ac49f7e302366d9086412fc18567a353fb96f",
+      "parts": 1,
+      "triangles": 6236,
+      "artifacts": {
+        "mesh": {
+          "url": "mgn-linear-rail/mesh.json",
+          "format": "kernel-json",
+          "bytes": 457448,
+          "sha256": "ef09710fbe2fdbc341010b64c4515c7426c6ce2b94b87ae47497550c8e842b88"
+        },
+        "glb": {
+          "url": "mgn-linear-rail/model.glb",
+          "bytes": 300208,
+          "sha256": "d3f6d5453f5005bc04d640a25f2c28034cefd34e2178390ed38470a01a6bc667"
+        },
+        "dag": {
+          "url": "mgn-linear-rail/dag.json",
+          "bytes": 66910,
+          "sha256": "cc0fbf040f059a8d929676873907402a8369b10cd26d4adba56fc76c1ba5d19a"
+        },
+        "thumbnail": {
+          "url": "mgn-linear-rail/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 14622,
+          "sha256": "677b6ff788914d26c4cdedfd2e6a0740dd30a8d2848a85809090810ba4180b23"
+        },
+        "step": {
+          "url": "mgn-linear-rail/step.zip",
+          "files": 1,
+          "bytes": 15041,
+          "sha256": "6606919b3c62dfd6f90bad68e19d33a7c1ba20e74ca2028da2aab85d79a8f547"
+        }
+      }
+    },
+    {
+      "id": "mgn-rail-carriage",
+      "title": "Mgn rail carriage",
+      "source": "github-io/.examples/mgn-rail-carriage.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:2cbe7360b65af992ad6b397293e099d2e6ab5eb135a2b6f8976e3c0568f21cb0",
+      "parts": 1,
+      "triangles": 1052,
+      "artifacts": {
+        "mesh": {
+          "url": "mgn-rail-carriage/mesh.json",
+          "format": "kernel-json",
+          "bytes": 78102,
+          "sha256": "77ec5820ce4281cfcd13a3def4a1dd02856c3cec4b8c0da7d777854a892691af"
+        },
+        "glb": {
+          "url": "mgn-rail-carriage/model.glb",
+          "bytes": 51408,
+          "sha256": "52208bc1b58cbe3e9c012f1c2350176f596e7701d7cde3ccef0f00ede18e56ba"
+        },
+        "dag": {
+          "url": "mgn-rail-carriage/dag.json",
+          "bytes": 23150,
+          "sha256": "efe1f73795e8998167d77b1b41ef78aeb44fcfe8117a8e7ef1b27452c337e213"
+        },
+        "thumbnail": {
+          "url": "mgn-rail-carriage/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 17529,
+          "sha256": "41ae99226d9522932e8b0b1899e1c9f2f602dd0b3d1f82f80352bcfba699a162"
+        },
+        "step": {
+          "url": "mgn-rail-carriage/step.zip",
+          "files": 1,
+          "bytes": 5101,
+          "sha256": "47e4d419939bbc1d77aa6739e7baecd4e2083ff003680b75622b1f1070fdc5ec"
+        }
+      }
+    },
+    {
+      "id": "motion-carriage",
+      "title": "Motion carriage",
+      "source": "github-io/.examples/motion-carriage.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:a0dcd0fa8ed895ec619b4dde92fd8584052a628b15836403b9cc274519405683",
+      "parts": 1,
+      "triangles": 3348,
+      "artifacts": {
+        "mesh": {
+          "url": "motion-carriage/mesh.json",
+          "format": "kernel-json",
+          "bytes": 259260,
+          "sha256": "6685ce60f6366973f65c9fbb8306c3031cecd9a1c41e7e4379c9da364625a843"
+        },
+        "glb": {
+          "url": "motion-carriage/model.glb",
+          "bytes": 161588,
+          "sha256": "9c8d0e334be95a16e8cd9ca1cb94ca9d04f7ebc89f4b7e03f24eece8ffe756f7"
+        },
+        "dag": {
+          "url": "motion-carriage/dag.json",
+          "bytes": 50412,
+          "sha256": "ccd64c72e11d593b772df41299256e56385d1d9c8a6ea1cf6d9f7d2c5e27f899"
+        },
+        "thumbnail": {
+          "url": "motion-carriage/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 28237,
+          "sha256": "52b802edac4630503caa2986d77a1077178747a0dddfcb964a9f510d5525c647"
+        },
+        "step": {
+          "url": "motion-carriage/step.zip",
+          "files": 1,
+          "bytes": 9471,
+          "sha256": "b18f539df08b7149a3fc596c3773feaa601ef3d277187d770e1d2ca2285eba7c"
+        }
+      }
+    },
+    {
+      "id": "motor-mount-l-bracket",
+      "title": "Motor mount l bracket",
+      "source": "github-io/.examples/motor-mount-l-bracket.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:2aa1fa4b97850f023012bccff17b0dadfeda3c9f293edcefa8d164699def85d6",
+      "parts": 1,
+      "triangles": 1840,
+      "artifacts": {
+        "mesh": {
+          "url": "motor-mount-l-bracket/mesh.json",
+          "format": "kernel-json",
+          "bytes": 137750,
+          "sha256": "bd8d046872243bf62887e3e3b7a05a8b937040fd506e95fdf0d2c452e2888449"
+        },
+        "glb": {
+          "url": "motor-mount-l-bracket/model.glb",
+          "bytes": 89240,
+          "sha256": "f936cd607a025bc44d2bf6a34108429900ca4697da754e9374ecf4ee3f281dd9"
+        },
+        "dag": {
+          "url": "motor-mount-l-bracket/dag.json",
+          "bytes": 37407,
+          "sha256": "e4d4dc94465f0641186a53124dbc00c1a87e1a357ddcaeff7b30ae2c6af77d20"
+        },
+        "thumbnail": {
+          "url": "motor-mount-l-bracket/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 27839,
+          "sha256": "8b833977d73ec0cc3565ec5a771ddb6e23f4e0b1c8122a3c50f4430bb011afe8"
+        },
+        "step": {
+          "url": "motor-mount-l-bracket/step.zip",
+          "files": 1,
+          "bytes": 5643,
+          "sha256": "094ae7dfad68120377a6e2f00a9cf6903076db14c85a59e49b7c9d3839dd9783"
+        }
+      }
+    },
+    {
+      "id": "nema-stepper-motor",
+      "title": "Nema stepper motor",
+      "source": "github-io/.examples/nema-stepper-motor.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:530a1f0ab2ed7439e27b7717550c7fff669836ae55e41a29772c725c879ca342",
+      "parts": 1,
+      "triangles": 1564,
+      "artifacts": {
+        "mesh": {
+          "url": "nema-stepper-motor/mesh.json",
+          "format": "kernel-json",
+          "bytes": 118971,
+          "sha256": "344f9ddada8c5e10a71f5ab6db56cd2f0e801bbe84a86e630ddfd937df634132"
+        },
+        "glb": {
+          "url": "nema-stepper-motor/model.glb",
+          "bytes": 76012,
+          "sha256": "5d52ec12d6f6629a07fcbe42083ddbb2e8b1ea736dcdd38e770165ab6e7ff1d1"
+        },
+        "dag": {
+          "url": "nema-stepper-motor/dag.json",
+          "bytes": 29148,
+          "sha256": "84d64121f3c75413bd9f8a61205a97f1a95dbe3103c1ae6ad02d85bdc9197551"
+        },
+        "thumbnail": {
+          "url": "nema-stepper-motor/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 22473,
+          "sha256": "9622c7bc2d75498587a35887212d7c4b09b2b7fc88fe9de91816b99bcb4a7b27"
+        },
+        "step": {
+          "url": "nema-stepper-motor/step.zip",
+          "files": 1,
+          "bytes": 6064,
+          "sha256": "a92c0c305c3d7581718e10acf6dd039b228e57096e9b02dba0ae15835ef3d9aa"
+        }
+      }
+    },
+    {
+      "id": "pillow-block-kp",
+      "title": "Pillow block kp",
+      "source": "github-io/.examples/pillow-block-kp.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:67fe7a8affdc28e82296029176971581a8aaf503d2213472664260b590dcaddb",
+      "parts": 1,
+      "triangles": 932,
+      "artifacts": {
+        "mesh": {
+          "url": "pillow-block-kp/mesh.json",
+          "format": "kernel-json",
+          "bytes": 64965,
+          "sha256": "9a96339285acdc4fd8784e6cdb0663e20304fa233bcb6878788c575d17eb88db"
+        },
+        "glb": {
+          "url": "pillow-block-kp/model.glb",
+          "bytes": 45616,
+          "sha256": "e4eb91b5b85aa2690b409f4467a429b714a435a206e2d7e2b427b82e2252ffa2"
+        },
+        "dag": {
+          "url": "pillow-block-kp/dag.json",
+          "bytes": 21592,
+          "sha256": "086d3ff66214130c743c126550b7f018e95d30de222399114b55223bd35c5be7"
+        },
+        "thumbnail": {
+          "url": "pillow-block-kp/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 39623,
+          "sha256": "90634ffc088e442d3cb93c3ada4dc2a63d6f116cac17a32442c409e5a908cacb"
+        },
+        "step": {
+          "url": "pillow-block-kp/step.zip",
+          "files": 1,
+          "bytes": 4415,
+          "sha256": "7be8acf92628097fa36f423f767473442fbca3ad6a63ea054ef1621d784a6370"
+        }
+      }
+    },
+    {
+      "id": "pipe-flange",
+      "title": "Pipe flange",
+      "source": "github-io/.examples/pipe-flange.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:617a3bd2e10994d69c37c85e4f7d07c4125a57763423c790778de38c070540a4",
+      "parts": 1,
+      "triangles": 2192,
+      "artifacts": {
+        "mesh": {
+          "url": "pipe-flange/mesh.json",
+          "format": "kernel-json",
+          "bytes": 170223,
+          "sha256": "c021ffb367efbf34cab7f4a17b4fde30211238441ca3a43644c84e3c0e2d0d81"
+        },
+        "glb": {
+          "url": "pipe-flange/model.glb",
+          "bytes": 106092,
+          "sha256": "2110e8a81a7bd3a7f96520dd9dd95530ec43cb33223603d33c907afed5125364"
+        },
+        "dag": {
+          "url": "pipe-flange/dag.json",
+          "bytes": 25207,
+          "sha256": "c9e96f179c665a38bae726e980bbff21c00b24381b2149be99be781a1f116d3d"
+        },
+        "thumbnail": {
+          "url": "pipe-flange/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 33398,
+          "sha256": "fc8d29423a60fd4c3390fa7dd19aaec4a3dc3ad013c3ff3c3520bafc45a338d2"
+        },
+        "step": {
+          "url": "pipe-flange/step.zip",
+          "files": 1,
+          "bytes": 23046,
+          "sha256": "4bed3bc32f4b606c5e6a8bb02247446e8d812ff2cf9cd1414f1656c8db5a3878"
+        }
+      }
+    },
+    {
+      "id": "rc-servo",
+      "title": "Rc servo",
+      "source": "github-io/.examples/rc-servo.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:39c8f8b9a0dff55cc4d17df94099f0ea52bc3a21d28803d3fe9f4c4e1f80798f",
+      "parts": 1,
+      "triangles": 1090,
+      "artifacts": {
+        "mesh": {
+          "url": "rc-servo/mesh.json",
+          "format": "kernel-json",
+          "bytes": 77682,
+          "sha256": "fbedc0a887e303c667bc0921aadfebe2a8f7c7bb3d25fea9ab4d216cfb7e1cac"
+        },
+        "glb": {
+          "url": "rc-servo/model.glb",
+          "bytes": 53264,
+          "sha256": "24e7f1c06cc653c4364cbd4f1aff9206ba14fe8bebb74190abd848cf64b2c2c2"
+        },
+        "dag": {
+          "url": "rc-servo/dag.json",
+          "bytes": 20384,
+          "sha256": "ff8c0ff5235d7cd928aa9004baf3181e3a6de7c89b7bd68b982eb98decd38958"
+        },
+        "thumbnail": {
+          "url": "rc-servo/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 27134,
+          "sha256": "053d61f632ae844c38190010542f53994cf16dae6d33eaf779f4a663e95e3b4d"
+        },
+        "step": {
+          "url": "rc-servo/step.zip",
+          "files": 1,
+          "bytes": 7625,
+          "sha256": "526dc8d3acc4c4adcc153e1bc772f78a7a09363e108758bb8461aaca95b7180a"
+        }
+      }
+    },
+    {
+      "id": "rod-end-plate",
+      "title": "Rod end plate",
+      "source": "github-io/.examples/rod-end-plate.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:1a98001febfe8950d1871030282eaa6067d87960142f9600121948d52ad4bf37",
+      "parts": 1,
+      "triangles": 2400,
+      "artifacts": {
+        "mesh": {
+          "url": "rod-end-plate/mesh.json",
+          "format": "kernel-json",
+          "bytes": 176255,
+          "sha256": "b0caf7824109772a0f2f06c2943e3193cd81c88e1df9a393ab054bde8d248899"
+        },
+        "glb": {
+          "url": "rod-end-plate/model.glb",
+          "bytes": 116084,
+          "sha256": "ba61a4fb5cbf3f6dbd7b227305c1ada1a22eec4ad3f9fb49fa83accabad83bf2"
+        },
+        "dag": {
+          "url": "rod-end-plate/dag.json",
+          "bytes": 60115,
+          "sha256": "7022821d96a4249960b82892bfe7ef1d994e6d535651b0e8df150391c866ee66"
+        },
+        "thumbnail": {
+          "url": "rod-end-plate/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 25178,
+          "sha256": "1a98c3fbfbe5692febfd7cee0e4416649f30b0218243ef72f0bfa5afd5bfc349"
+        },
+        "step": {
+          "url": "rod-end-plate/step.zip",
+          "files": 1,
+          "bytes": 8762,
+          "sha256": "00f7e48cebe1be455a33a589361490488875d1704f56a10eb42780f735109cd2"
+        }
+      }
+    },
+    {
+      "id": "round-steel-tube",
+      "title": "Round steel tube",
+      "source": "github-io/.examples/round-steel-tube.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:ea1074b33a559c576431da6d40ee80031b535221fbd533f6e52d5d96d43c540a",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "round-steel-tube/mesh.json",
+          "format": "kernel-json",
+          "bytes": 37524,
+          "sha256": "7e009e25837d447dff160f550ba93c5cc57ceb69b01d1a8b299bc33fb5c789cf"
+        },
+        "glb": {
+          "url": "round-steel-tube/model.glb",
+          "bytes": 25512,
+          "sha256": "082596fac024beb9a85883bb51cf90b9ea40c87e413cd07e05d6791d7600409b"
+        },
+        "dag": {
+          "url": "round-steel-tube/dag.json",
+          "bytes": 11143,
+          "sha256": "594be3ef8307c961887a8918bf29776e83a1d2bd922c91222bdaaa1e9a087a37"
+        },
+        "thumbnail": {
+          "url": "round-steel-tube/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 13498,
+          "sha256": "079cfd4d1a04c2eda2d0ab08f2293bf428300e5f9294be64a6bbfbe22385bb16"
+        },
+        "step": {
+          "url": "round-steel-tube/step.zip",
+          "files": 1,
+          "bytes": 1895,
+          "sha256": "8d43f869ee5d9bbe58780cc4e53c7b5c5f8f730454a2643ba893303f3e07511d"
+        }
+      }
+    },
+    {
+      "id": "servo-horn",
+      "title": "Servo horn",
+      "source": "github-io/.examples/servo-horn.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:822039e7316869b04538c9365cab2bd3942b3e79ec9e77690c2d96ae9474329a",
+      "parts": 1,
+      "triangles": 1392,
+      "artifacts": {
+        "mesh": {
+          "url": "servo-horn/mesh.json",
+          "format": "kernel-json",
+          "bytes": 96020,
+          "sha256": "db7f3eaa2bbdcd24118f14e6b89b3761ba6950725107b0daa4c47d62e5175252"
+        },
+        "glb": {
+          "url": "servo-horn/model.glb",
+          "bytes": 67704,
+          "sha256": "ca606e4332af1f0c8177eb79588ce39665a1c643dd2a376f7fd491af41ecbfea"
+        },
+        "dag": {
+          "url": "servo-horn/dag.json",
+          "bytes": 24265,
+          "sha256": "9b21577a55a9f62d62891762c5e2656e5110c5fb2d6296cfef9e21b6225134b1"
+        },
+        "thumbnail": {
+          "url": "servo-horn/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 22452,
+          "sha256": "798844d9e32ea2cf1e4345074eb56ddf16ed39cafd92cb08e317f91435a6234f"
+        },
+        "step": {
+          "url": "servo-horn/step.zip",
+          "files": 1,
+          "bytes": 6419,
+          "sha256": "c0827f4be4ff40ed68a1bca58f2f6fcb617e5fac9d9aa86adcbb497f0c89226e"
+        }
+      }
+    },
+    {
+      "id": "shaft-collar",
+      "title": "Shaft collar",
+      "source": "github-io/.examples/shaft-collar.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:f0492919108c00ad895155f76b6091dc85b7abbc8dbd8d397e79cf46e7d23307",
+      "parts": 1,
+      "triangles": 812,
+      "artifacts": {
+        "mesh": {
+          "url": "shaft-collar/mesh.json",
+          "format": "kernel-json",
+          "bytes": 56469,
+          "sha256": "e3f1b678406b42b1c048910e2590806a37a412e3d66411fe569b512d5a70408e"
+        },
+        "glb": {
+          "url": "shaft-collar/model.glb",
+          "bytes": 39852,
+          "sha256": "a637bdbf6eb5fd5ba4873f6d514eee23729895518f802811750f7c8d2a8d41bc"
+        },
+        "dag": {
+          "url": "shaft-collar/dag.json",
+          "bytes": 13809,
+          "sha256": "73171270961b254ad90ee430b7ea8d7293aaa1e2d2339eeab0593f5a4cc047c9"
+        },
+        "thumbnail": {
+          "url": "shaft-collar/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 26756,
+          "sha256": "a7760fa4fe75292d58497d2533401d494d198b71552230481edc7292b3c194a2"
+        },
+        "step": {
+          "url": "shaft-collar/step.zip",
+          "files": 1,
+          "bytes": 11015,
+          "sha256": "a02d0a40590397504b7d7a10c982f7079b1c687ba7fa1770221ac2ed88f691c5"
+        }
+      }
+    },
+    {
+      "id": "shaft-plain",
+      "title": "Shaft plain",
+      "source": "github-io/.examples/shaft-plain.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:46f766c62e6a1d878d1d840e10191db307b047bf0ad170c9f7f2416434b1858b",
+      "parts": 1,
+      "triangles": 252,
+      "artifacts": {
+        "mesh": {
+          "url": "shaft-plain/mesh.json",
+          "format": "kernel-json",
+          "bytes": 17857,
+          "sha256": "bcd6165f8c5edac7467bed02d9ee2b2bf7e8d9748db546b2d55fc196a7130d46"
+        },
+        "glb": {
+          "url": "shaft-plain/model.glb",
+          "bytes": 12920,
+          "sha256": "7845edfb30f71b4dc0e7a1e2487800def1ff683750043c59c9c92a67430ae731"
+        },
+        "dag": {
+          "url": "shaft-plain/dag.json",
+          "bytes": 8820,
+          "sha256": "7e4425aa0c3a6982c4c25266b0f8e69244e468a0b1c16e3167bacf9cc82211f7"
+        },
+        "thumbnail": {
+          "url": "shaft-plain/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 13687,
+          "sha256": "f4199d093c28c06b86c22ebc7f7013702b820925dd04ef1b098d3c2928fa0e8e"
+        },
+        "step": {
+          "url": "shaft-plain/step.zip",
+          "files": 1,
+          "bytes": 1397,
+          "sha256": "5a0b6e4aaf49582c947878671d5fd6a841ea89f56b5335d39f0aa9a0a308a123"
+        }
+      }
+    },
+    {
+      "id": "sk-shaft-support",
+      "title": "Sk shaft support",
+      "source": "github-io/.examples/sk-shaft-support.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:d8baf8a209afe730201d11d3e2e02073e725be30b859f6f2af7d469c41555209",
+      "parts": 1,
+      "triangles": 808,
+      "artifacts": {
+        "mesh": {
+          "url": "sk-shaft-support/mesh.json",
+          "format": "kernel-json",
+          "bytes": 55245,
+          "sha256": "d66392a9c21bafe133a0f3314a9c0acc3cbd0279cb49d04d0b0cdd0e18f1a15e"
+        },
+        "glb": {
+          "url": "sk-shaft-support/model.glb",
+          "bytes": 39660,
+          "sha256": "c0c6026bca5d24f18a8f76224fdf9b2e94374c2a5b5973aa215e983ab79d73b4"
+        },
+        "dag": {
+          "url": "sk-shaft-support/dag.json",
+          "bytes": 23573,
+          "sha256": "b7de6b22644ae5e8393e059cee0b6084a3d8b0ece056caa63b23388b3ad2c089"
+        },
+        "thumbnail": {
+          "url": "sk-shaft-support/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 29459,
+          "sha256": "1f0ff48c0a04e510b653da0fcebfc016844bb13b179e5544441933d60c2fcb9a"
+        },
+        "step": {
+          "url": "sk-shaft-support/step.zip",
+          "files": 1,
+          "bytes": 5090,
+          "sha256": "6ce3e380336523359b6cf880bf8548d593dc9966ae8e8517128e941b5db35c46"
+        }
+      }
+    },
+    {
+      "id": "smooth-rod",
+      "title": "Smooth rod",
+      "source": "github-io/.examples/smooth-rod.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:73af8a5b59a7a56d082337a11340fe666766d959b95cebfebbe1a52b94c130c5",
+      "parts": 1,
+      "triangles": 252,
+      "artifacts": {
+        "mesh": {
+          "url": "smooth-rod/mesh.json",
+          "format": "kernel-json",
+          "bytes": 17998,
+          "sha256": "c37c97e6681fa92623bf49d8d18c92d0c509f2dec61d7b98f2d160e772aa14e9"
+        },
+        "glb": {
+          "url": "smooth-rod/model.glb",
+          "bytes": 12968,
+          "sha256": "01b81e9f9f44a9aa93253622ec4b880cabf05fef1eb9d5da2506975451ec73fe"
+        },
+        "dag": {
+          "url": "smooth-rod/dag.json",
+          "bytes": 9343,
+          "sha256": "9c308b3b4772faf824c0bd54094af02501eed09c54a526950710d2154e6b8a1a"
+        },
+        "thumbnail": {
+          "url": "smooth-rod/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 12711,
+          "sha256": "95d012dbb32d5664573434f99d2e6d4077a0751fa8703f425e52764286083d32"
+        },
+        "step": {
+          "url": "smooth-rod/step.zip",
+          "files": 1,
+          "bytes": 1421,
+          "sha256": "99d330f74efbeb00bcd6f17abab8bb942daefd532f5998b43f9627190d73ced1"
+        }
+      }
+    },
+    {
+      "id": "spacer",
+      "title": "Spacer",
+      "source": "github-io/.examples/spacer.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:4cfe0b95ee4626ae288638f5bf848446bde67687e43a5b15f4e17d5e929dc549",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "spacer/mesh.json",
+          "format": "kernel-json",
+          "bytes": 35188,
+          "sha256": "b4b0ab88ad5dc48610031ff3fa5f4eeb6764cf0ec9fb5ff269287507d268e955"
+        },
+        "glb": {
+          "url": "spacer/model.glb",
+          "bytes": 25448,
+          "sha256": "1aec99b29846487397109928fd0f088fa192c7ab6e6a7db35837d61440de9b3b"
+        },
+        "dag": {
+          "url": "spacer/dag.json",
+          "bytes": 10201,
+          "sha256": "9a03f9113b68dac69259374c100e666f9091da9a2cbe61b14b292b8c3dc64060"
+        },
+        "thumbnail": {
+          "url": "spacer/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 20140,
+          "sha256": "065891df380351846914dee7bf0780af675474398581e38e9561dee0a450c6c6"
+        },
+        "step": {
+          "url": "spacer/step.zip",
+          "files": 1,
+          "bytes": 1809,
+          "sha256": "8d34d7a01785593d1ee1bf505ed63779f685120d96ff101d7351df158d7c1416"
+        }
+      }
+    },
+    {
+      "id": "spur-gear",
+      "title": "Spur gear",
+      "source": "github-io/.examples/spur-gear.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:79f185d736b4517d85928aa0f0b4775dc91b0b46183d7970d0c6c3f36dd27727",
+      "parts": 1,
+      "triangles": 3376,
+      "artifacts": {
+        "mesh": {
+          "url": "spur-gear/mesh.json",
+          "format": "kernel-json",
+          "bytes": 240576,
+          "sha256": "5a751d142fd3b7a0258eeaa174011998454a76da8940bd881536184213741373"
+        },
+        "glb": {
+          "url": "spur-gear/model.glb",
+          "bytes": 162984,
+          "sha256": "dc7ad2af6b52781a1ccc9422194d8337eda98ce161dd5ed438d158ac1d232c6f"
+        },
+        "dag": {
+          "url": "spur-gear/dag.json",
+          "bytes": 648135,
+          "sha256": "2402c7c14b65f9a009c45003773d906961320b2fc4bf1aec7cfb40414fdcefba"
+        },
+        "thumbnail": {
+          "url": "spur-gear/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 31436,
+          "sha256": "e1e1366851f315a84524a950f17b3ec6d374d272546f099339b30857a622bd5d"
+        },
+        "step": {
+          "url": "spur-gear/step.zip",
+          "files": 1,
+          "bytes": 250865,
+          "sha256": "5618eb7a0356c8e178bb8227cac2b88a645dedd8192c8f1736c605349c6e8c0e"
+        }
+      }
+    },
+    {
+      "id": "steel-pipe-b36-10m",
+      "title": "Steel pipe b36 10m",
+      "source": "github-io/.examples/steel-pipe-b36-10m.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:36f3513d84eccb9b269ac92220ef51adcec068912f85119c2759213473f74ca7",
+      "parts": 1,
+      "triangles": 512,
+      "artifacts": {
+        "mesh": {
+          "url": "steel-pipe-b36-10m/mesh.json",
+          "format": "kernel-json",
+          "bytes": 38165,
+          "sha256": "2fc979f00ef4aaa712b1a3119c5d69eac2fa14a6a9b9ac6f4fc471d4aa321190"
+        },
+        "glb": {
+          "url": "steel-pipe-b36-10m/model.glb",
+          "bytes": 25508,
+          "sha256": "726f1af5345dd65c89241a890c3d3f8359c13a5c359c0f80aa0c5201a2be8099"
+        },
+        "dag": {
+          "url": "steel-pipe-b36-10m/dag.json",
+          "bytes": 13946,
+          "sha256": "36c433c1dd262801303fd2d7e7f64a461dfa641870f93394425751c134284480"
+        },
+        "thumbnail": {
+          "url": "steel-pipe-b36-10m/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 14808,
+          "sha256": "7c4e4c691fe85acc1f1584b41d318802c208c90879b4604236f2ebb688d38951"
+        },
+        "step": {
+          "url": "steel-pipe-b36-10m/step.zip",
+          "files": 1,
+          "bytes": 1902,
+          "sha256": "5760cc6e59436880ab47309725b4fd4fdb7a6811397a6a6504bdbb1f472d8c8d"
+        }
+      }
+    },
+    {
+      "id": "t-slot-nut-6mm",
+      "title": "T slot nut 6mm",
+      "source": "github-io/.examples/t-slot-nut-6mm.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:525d2a64bc6c7cd6fa66ffea3f4c657e91b98ac15fbb08463d55f08d096c6235",
+      "parts": 1,
+      "triangles": 1364,
+      "artifacts": {
+        "mesh": {
+          "url": "t-slot-nut-6mm/mesh.json",
+          "format": "kernel-json",
+          "bytes": 102859,
+          "sha256": "634330c92abba090ef06e8a64e66f5dac315e21abcafb29b32b6b2145315a84c"
+        },
+        "glb": {
+          "url": "t-slot-nut-6mm/model.glb",
+          "bytes": 66316,
+          "sha256": "5a7f1b9f41680f5c0b23a7abd5ea8bf9b1e94838fbe331db1c62e41406412afa"
+        },
+        "dag": {
+          "url": "t-slot-nut-6mm/dag.json",
+          "bytes": 21494,
+          "sha256": "0bad4ec0fa69491a68dc71b3211f4588c2a778544a3e430942d6efbe1561415a"
+        },
+        "thumbnail": {
+          "url": "t-slot-nut-6mm/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 46312,
+          "sha256": "71aa3f8b1b30f2269a8f15ef3667209507c21a412b6bffe676ba48ade04c9136"
+        },
+        "step": {
+          "url": "t-slot-nut-6mm/step.zip",
+          "files": 1,
+          "bytes": 136951,
+          "sha256": "d28a4a89380b228cf61f81ca095a5970b8ae806a8bf085fb7102d3dc0b35989e"
+        }
+      }
+    },
+    {
+      "id": "thrust-ball-bearing",
+      "title": "Thrust ball bearing",
+      "source": "github-io/.examples/thrust-ball-bearing.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:d628a70f1efef01bdfaf4c83bd5bee087d5ea7c6d8e34fb5d1f71dfa6e337b15",
+      "parts": 1,
+      "triangles": 1536,
+      "artifacts": {
+        "mesh": {
+          "url": "thrust-ball-bearing/mesh.json",
+          "format": "kernel-json",
+          "bytes": 107367,
+          "sha256": "f4051ac654d2733a79c34130a0f9c012718f02d0d8e4402548292cffc484cb4b"
+        },
+        "glb": {
+          "url": "thrust-ball-bearing/model.glb",
+          "bytes": 74608,
+          "sha256": "c9f47940dc637c913dff9dab1b83be5dbe75a5bdc0b8460afd030936090320cd"
+        },
+        "dag": {
+          "url": "thrust-ball-bearing/dag.json",
+          "bytes": 12606,
+          "sha256": "9662e837222072001ca9be44870ab81ff8d810cf3c8849d226f8cab78983d2b1"
+        },
+        "thumbnail": {
+          "url": "thrust-ball-bearing/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 37438,
+          "sha256": "97a49ca354a4a598b68a6426a97dd30de82d579d35d6f28808e1f505cbffc245"
+        },
+        "step": {
+          "url": "thrust-ball-bearing/step.zip",
+          "files": 1,
+          "bytes": 3844,
+          "sha256": "0308b630d85558764570106317c78231bfe85541054729e800eaeac4d7995de7"
+        }
+      }
+    },
+    {
+      "id": "v-wheel",
+      "title": "V wheel",
+      "source": "github-io/.examples/v-wheel.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:5bc26e5e882753909fc2add4c58b99a8ea41f45e9a4c70887beaa7a09107ad81",
+      "parts": 1,
+      "triangles": 896,
+      "artifacts": {
+        "mesh": {
+          "url": "v-wheel/mesh.json",
+          "format": "kernel-json",
+          "bytes": 66418,
+          "sha256": "ec42f55e82c07adf9046fc9f86a6987c293191447e6a4077364582f326cf16d6"
+        },
+        "glb": {
+          "url": "v-wheel/model.glb",
+          "bytes": 43952,
+          "sha256": "69e9e8d7cc33c3c1af5c4eb6f72341121ace8e745b58cdc0067fa226cbba0424"
+        },
+        "dag": {
+          "url": "v-wheel/dag.json",
+          "bytes": 13368,
+          "sha256": "7dae2077cc2836654652874eec9103c46335f261a49ddbd5cbb767aaf7135d35"
+        },
+        "thumbnail": {
+          "url": "v-wheel/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 39781,
+          "sha256": "b625e5a61c0269997d84d792a442b5f7a03e4de361a904a1a5597f0d1aa2c98d"
+        },
+        "step": {
+          "url": "v-wheel/step.zip",
+          "files": 1,
+          "bytes": 33846,
+          "sha256": "5bb1a83fc1c4b835d47431981f1c670adca8bf9988174610556364e34e315bbe"
+        }
+      }
+    },
+    {
+      "id": "wood-screw-countersunk",
+      "title": "Wood screw countersunk",
+      "source": "github-io/.examples/wood-screw-countersunk.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:d7cd8539ad08cfa31b04775a99a50e00c377402146be519b1341a71c163e395c",
+      "parts": 1,
+      "triangles": 398,
+      "artifacts": {
+        "mesh": {
+          "url": "wood-screw-countersunk/mesh.json",
+          "format": "kernel-json",
+          "bytes": 29188,
+          "sha256": "af5d19274c81877ce9445a0ae0cc506aabf91838110983c79333f3a6fb90dc8a"
+        },
+        "glb": {
+          "url": "wood-screw-countersunk/model.glb",
+          "bytes": 19988,
+          "sha256": "ae53cfe3256a8b15130930d4d211fbb2727a5d333d2dc09c8fdfd48c2567bc86"
+        },
+        "dag": {
+          "url": "wood-screw-countersunk/dag.json",
+          "bytes": 14927,
+          "sha256": "cbcea2372caa06ae3542b278c55ab6e56a7f58c3833f808bd45353c96a267931"
+        },
+        "thumbnail": {
+          "url": "wood-screw-countersunk/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 16973,
+          "sha256": "ca89bcc53866c6a12699a87caa643ce3fddc797a55ba66ee9ba5e7a0603495a3"
+        },
+        "step": {
+          "url": "wood-screw-countersunk/step.zip",
+          "files": 1,
+          "bytes": 20915,
+          "sha256": "e9e7fcf3e9abd92ac1e1fc25ff23c438a69f0150c1efa874314cbce56c66ad0f"
+        }
+      }
+    }
+  ]
+}
