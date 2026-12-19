@@ -173,7 +173,7 @@ class ValveEnvelope(PipingPart):
         rec = super().__bom__()
         rec["mass_source"] = "envelope (not a valve mass)"
         rec["mass_kg"] = None
-        rec["face_to_face_mm"] = self.face_to_face
+        rec["extra"] = {**rec.get("extra", {}), "face_to_face_mm": self.face_to_face}
         return rec
 
 

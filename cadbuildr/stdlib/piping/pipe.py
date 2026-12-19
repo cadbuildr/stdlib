@@ -126,6 +126,11 @@ class PipeBase(PipingPart):
             f"{self.spec.describe()} x {self.length:g} mm ({'/'.join(self.end_preps)})"
         )
 
+    def __bom__(self) -> Dict[str, Any]:
+        record = super().__bom__()
+        record.update(procurement="stock", stock=self.spec.describe(), cut_length=round(self.length, 1))
+        return record
+
     @property
     def plain_volume(self) -> float:
         """(OD^2 - ID^2) * pi / 4 * L: the volume before end preparation."""

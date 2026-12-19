@@ -5,6 +5,17 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [0.6.2] - 2026-12-19
+
+### Fixed
+
+- Piping parts' `__bom__()` records use only `cadbuildr-bom` contract
+  fields: `designation`, `notes` (from `estimated`) and `extra` (`kind`,
+  valve `face_to_face_mm`), so `cadbuildr.bom.build_bom` accepts any piped
+  assembly. `FlangedJoint.bom()` rows keep their `name`.
+- `Pipe` BOM records are stock lines: `procurement="stock"`, `stock` (size and
+  schedule) and `cut_length`.
+
 ## [0.6.1] - 2026-12-10
 
 Typed catalog specs, `select()` and vendor packages. The vendor catalog
