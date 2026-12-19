@@ -874,5 +874,5 @@ def bom_of(parts) -> List[Dict[str, Any]]:
             if rec.get("mass_kg") is not None:
                 rows[key]["mass_kg"] = round(rows[key]["mass_kg"] + rec["mass_kg"], 3)
         else:
-            rows[key] = dict(rec)
+            rows[key] = dict(rec, name=(rec.get("extra") or {}).get("kind", type(p).__name__))
     return list(rows.values())

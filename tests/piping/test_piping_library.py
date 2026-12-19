@@ -73,6 +73,24 @@ def test_every_part_reports_bom():
             assert rec["mass_kg"] > 0
 
 
+# Fields of the cadbuildr-bom contract (cadbuildr.bom.BomInfo).
+BOM_FIELDS = {
+    "part_number", "designation", "description", "category", "standard", "procurement",
+    "material", "finish", "stock", "cut_length", "cut_width", "grain", "process",
+    "process_time_h", "setup_time_h", "lead_time_days", "unit", "quantity", "mass_kg",
+    "volume_mm3", "mass_source", "unit_cost", "currency", "vendors", "ref", "notes",
+    "explode", "exclude", "extra",
+}  # fmt: skip
+
+
+def test_bom_records_use_the_bom_contract_fields():
+    for cls in PARTS:
+        rec = cls().__bom__()
+        assert set(rec) <= BOM_FIELDS, (cls.__name__, set(rec) - BOM_FIELDS)
+    pipe = P.Pipe("2", "40", 200).__bom__()
+    assert pipe["procurement"] == "stock" and pipe["cut_length"] == 200
+
+
 KERNEL = os.environ.get("CADBUILDR_PIPING_KERNEL")  # e.g. http://localhost:8091
 
 

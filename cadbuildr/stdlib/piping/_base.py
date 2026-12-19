@@ -68,16 +68,17 @@ class PipingPart(Part):
 
     def __bom__(self) -> Dict[str, Any]:
         record = {
-            "name": type(self).__name__,
+            "designation": self.describe(),
             "description": self.describe(),
             "standard": self.standard,
             "material": self.material_name,
             "quantity": 1,
             "mass_kg": round(self.mass_kg(), 3),
             "mass_source": "computed",
+            "extra": {"kind": type(self).__name__},
         }
         if self.estimated:
-            record["estimated"] = list(self.estimated)
+            record["notes"] = "; ".join(self.estimated)
         return record
 
     def describe(self) -> str:
