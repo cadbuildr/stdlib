@@ -1,39 +1,60 @@
 ---
 name: cadbuildr-stdlib
-description: The CADbuildr parts catalog — fasteners (screws, nuts, washers, set screws, heat-set inserts, dowel pins, standoffs), bearings (incl. flanged, thrust, pillow blocks), MGN rails, gears + racks, steppers, servos, profiles, pipe fittings (flanges, steel pipe, G ports, plugs, hose barbs) and seal tables, power-transmission drives (GT2 / HTD / T / MXL timing belts and pulleys, roller chain and sprockets, V-belt sheaves, jaw / bellows / Oldham / disc couplings, keyed shafts, whole belt and chain drives with ratio / torque checks) and vendor catalogs by part number (goBILDA, HIWIN MGN, MISUMI shafts, any SKU via CatalogItem) — every part carries anchors and typed interfaces; place hardware with assembly.connect / connect_with_screw / connect_with_bolt_and_nut / connect_heat_set_insert / mesh_gears / mesh_rack / mount_carriage instead of transform math.
+description: "Covers the cadbuildr.stdlib parts catalog: fasteners, bearings, rails, gears, motors, drives, pipe fittings, vendor SKUs. Read before placing standard hardware."
 ---
 
 # cadbuildr-stdlib
 
-The parts catalog every CADbuildr project stands on. **Never model
-standard hardware by hand — import it.** Needs
-`cadbuildr-foundation>=0.3.0,<0.5.0`.
+The parts catalog every project stands on. **Never model standard
+hardware by hand: import it.**
+
+## Quick start
+
+`pip install cadbuildr-stdlib` (pulls `cadbuildr-foundation`).
 
 ```python
 from cadbuildr.stdlib.fasteners import (
-    DIN912Screw, HexBolt, ButtonHeadSocketScrew, CountersunkSocketScrew,
-    PanHeadScrew, SetScrew, WoodScrew,           # screws
-    HexNut, NylonLockNut, TSlotNut, DIN125Washer, # nuts / washers
-    HeatSetInsert, DowelPin, HexStandoff,         # inserts, pins, standoffs
+    DIN912Screw, HexBolt, HexNut, DIN125Washer, HeatSetInsert,
     connect_with_screw, connect_with_bolt_and_nut, connect_heat_set_insert,
 )
-from cadbuildr.stdlib.bearings import DeepGrooveBearing, FlangedBearing, ThrustBearing, PillowBlock
+from cadbuildr.stdlib.bearings import DeepGrooveBearing
 from cadbuildr.stdlib.linear_motion.rails import LinearRail, RailCarriage, mount_carriage
-from cadbuildr.stdlib.power_transmission.gears import SpurGear, GearRack, mesh_gears, mesh_rack
-from cadbuildr.stdlib.actuators.servos import Servo, ServoHorn
-from cadbuildr.stdlib.power_transmission.pulleys import GT2Pulley, GT2Idler, GT2Belt, belt_drive, gt2_center_distance
-from cadbuildr.stdlib.power_transmission.shafts.shaft_collar_part import ShaftCollar
-from cadbuildr.stdlib.fasteners.retaining_rings import ExternalCirclip, InternalCirclip
-from cadbuildr.stdlib.linear_motion.rollers import VWheel
-from cadbuildr.stdlib.fittings import Flange, HoseBarb, PortPlug, ThreadedPortBoss
-from cadbuildr.stdlib.profiles.tubes import SteelPipe
+from cadbuildr.stdlib.power_transmission.gears import SpurGear, mesh_gears
+from cadbuildr.stdlib.actuators.stepper_motors.nema_stepper_part import StepperMotor
 ```
 
-Before building a substitute, list what exists:
-`python -m cadbuildr.foundation.library manifest cadbuildr.stdlib`
-(or `cadbuildr.stdlib.catalog.get_catalog_entries()`). Every item takes
-typed inputs (sizes are table keys: `"M3"`, `"608"`, `"MGN12"`, `"SG90"`);
-a wrong key raises `ValueError` listing the valid ones.
+An M8 bolt, two washers and a nut through an 8 mm plate:
+
+```python
+from cadbuildr.foundation import Assembly, Extrusion, Part, Sketch, make_anchor, show
+from cadbuildr.stdlib.common import rectangle_shape
+from cadbuildr.stdlib.fasteners import DIN125Washer, HexBolt, HexNut, connect_with_bolt_and_nut
+
+plate = Part()
+plate.add_operation(Extrusion(rectangle_shape(Sketch(plate.xy()), 40, 40), 8))
+plate.add_anchor(make_anchor("hole", (0.0, 0.0, 8.0)))  # top face, +Z out
+
+asm = Assembly()
+asm.add_component(plate)
+connect_with_bolt_and_nut(
+    asm, HexBolt("M8", 30), HexNut("M8"), plate.anchor("hole"),
+    grip=8, head_washer=DIN125Washer("M8"), nut_washer=DIN125Washer("M8"),
+)
+print(asm.check())
+show(asm)
+```
+
+Gotchas:
+
+- Sizes are table keys (`"M3"`, `"608"`, `"MGN12"`, `"SG90"`); a wrong
+  key's `ValueError` lists the valid ones.
+- Place with anchors, interfaces and the helpers below, never transforms.
+  One joint per component, after its parent; keep the part handles.
+- Before building a substitute, list what exists:
+  `python -m cadbuildr.foundation.library manifest cadbuildr.stdlib`.
+- Verify: run `assembly.check()`, then `show(...)` and look (a wood screw
+  has a point, a machine screw does not; a nut sits on the far face, not in
+  the plate; rack teeth sit in the pinion's gaps).
 
 ## Place parts with interfaces and anchors, not transforms
 
@@ -75,9 +96,6 @@ asm.connect(carriage.interface("datum"), rail.interface("datum"), offset=80)  # 
 | `ThreadedPortBoss` | `port` (Port thread, e.g. G1/4), `base` (PlaneFace) |
 | `HoseBarb`, `PortPlug` | `seat` (PortEnd thread, collar underside); barb `hose_end` (PortEnd barb = hose ID), plug `top` |
 
-A component is placed by one joint only and its parent must already be
-placed. Keep the part handles: anchors are queried on the part you built.
-
 ## Connection helpers
 
 - `connect_with_screw(asm, screw, hole_anchor, drill=True, into=None, into_depth=None)`
@@ -103,39 +121,6 @@ placed. Keep the part handles: anchors are queried on the part you built.
 - `mount_carriage(asm, rail, carriage, at=)` — `SliderJoint`, `at` = block
   centre along the rail; raises on series mismatch or overhang.
 - `tube_tee(asm, branch, main, at=)` — coped tube tee.
-
-## Pipes, ports and seals (fluids)
-
-Every fluid connection is a `Port(kind, size, rating)` (on the body: +Z out
-of the sealing face) or a `PortEnd` (on the fitting / plug / pipe end).
-`kind` is `thread` ("G1/4"), `flange` ("EN 1092-1 DN25" + rating "PN16",
-"ASME B16.5 NPS 1" + "Class 150"), `barb` (hose ID), `tube` or `weld`
-(pipe OD). `connect(PortEnd, Port)` seats a fitting; `connect(Port, Port)`
-bolts two flanges. Both refuse a size mismatch, EN with ASME (never
-interchangeable: DN15 PCD 65 vs NPS 1/2 BC 60.5), and PN10 with PN16
-above DN150. Fluid libraries put `Port` on their own inlets and outlets.
-
-```python
-from cadbuildr.stdlib.standards import flange, pipe, pipe_thread, gland, rod_groove, lip_seal_housing, mechanical_seal
-flange("EN 1092-1 DN25 PN16")     # OD 115, PCD 85, 4 x M12, K 18, neck to 33.7 pipe
-pipe("1", "40")                   # B36.10M: OD 33.401, wall 3.378 (OD fixed by NPS)
-pipe_thread("G1/4").tap_drill     # 11.8 (G 80 %); R / Rc use the 95 % drill
-gland(2.62, "dynamic_radial")     # Parker 5-2 row for THIS section: depth, width, squeeze
-gland(3.53, "dynamic_radial", backups=2)   # wider groove for two back-up rings, 63 RMS
-rod_groove(16, 2.62)              # rod gland: groove Ø = rod + 2 depth, AS568-114
-lip_seal_housing(30, 47, 7)       # DIN 3760: bore H8, shaft h11, Ra 0.2-0.8, >= 45 HRC
-mechanical_seal(20, "K")          # EN 12756: l1K 37.5 ± 1.5, rotating Ø da 37
-```
-
-- Never one squeeze for every cross-section: dynamic glands come from the
-  Parker 5-2 row (1.78: 15-25 %, 2.62: 10-17 %, 3.53: 9-16 %, 5.33: 8-14 %).
-- G threads seal on the face (O-ring / bonded washer); R and NPT seal on
-  the thread. Threads render as plain cylinders (a foundation `Thread` in a
-  boolean does not paint).
-- Unknown in the sources, so the API raises instead of guessing: the DIN
-  3760 size series (pass d, D, b from the seal catalogue), the ISO 3069
-  seal-chamber bore (`MechanicalSeal.chamber_bore`), ISO 5597 / 3601-2
-  metric housings, wiper grooves.
 
 ## Sizes and lengths
 
@@ -166,12 +151,23 @@ mechanical_seal(20, "K")          # EN 12756: l1K 37.5 ± 1.5, rotating Ø da 37
 handles and joints. For wood slat construction prefer
 `cadbuildr.woodworking.screwed_overlap`; for T-slot frames, `cadbuildr.tslot`.
 
-## Verify before you claim success
+## All part families: import paths
 
-Instantiate the part in Python first; run `assembly.check()`; then
-`show(...)` and confirm the render (a wood screw has a point, a machine
-screw does not; a placed nut sits on the far face, not in the plate; a
-rack's teeth sit in the pinion's gaps).
+```python
+from cadbuildr.stdlib.fasteners import (
+    ButtonHeadSocketScrew, CountersunkSocketScrew, PanHeadScrew, SetScrew, WoodScrew,
+    NylonLockNut, TSlotNut, DowelPin, HexStandoff,
+)
+from cadbuildr.stdlib.bearings import FlangedBearing, ThrustBearing, PillowBlock
+from cadbuildr.stdlib.power_transmission.gears import GearRack, mesh_rack
+from cadbuildr.stdlib.actuators.servos import Servo, ServoHorn
+from cadbuildr.stdlib.power_transmission.pulleys import GT2Pulley, GT2Idler, GT2Belt, belt_drive, gt2_center_distance
+from cadbuildr.stdlib.power_transmission.shafts.shaft_collar_part import ShaftCollar
+from cadbuildr.stdlib.fasteners.retaining_rings import ExternalCirclip, InternalCirclip
+from cadbuildr.stdlib.linear_motion.rollers import VWheel
+from cadbuildr.stdlib.fittings import Flange, HoseBarb, PortPlug, ThreadedPortBoss
+from cadbuildr.stdlib.profiles.tubes import SteelPipe
+```
 
 ## Drives: `cadbuildr.stdlib.power_transmission.drives`
 
@@ -179,7 +175,7 @@ Use it whenever something is **driven by a belt, a chain or a coupling**.
 Never draw a pulley as a cylinder, never hand-place a belt, never guess a
 centre distance: the library builds the standard's tooth forms, solves the
 centre distance (or tensioner) for an exact belt / chain, and checks teeth in
-mesh. Needs `cadbuildr-foundation`, `cadbuildr-stdlib`.
+mesh.
 
 ```python
 from cadbuildr.foundation import show
@@ -274,6 +270,39 @@ driving pulley), `drives.min_teeth` (per profile / sprocket < 9),
 
 Errors (all `ValueError`): `UnknownSizeError`, `BoreError`,
 `BeltLengthError`, `CenterDistanceError`, `DrivesError`.
+
+## Pipes, ports and seals (fluids)
+
+Every fluid connection is a `Port(kind, size, rating)` (on the body: +Z out
+of the sealing face) or a `PortEnd` (on the fitting / plug / pipe end).
+`kind` is `thread` ("G1/4"), `flange` ("EN 1092-1 DN25" + rating "PN16",
+"ASME B16.5 NPS 1" + "Class 150"), `barb` (hose ID), `tube` or `weld`
+(pipe OD). `connect(PortEnd, Port)` seats a fitting; `connect(Port, Port)`
+bolts two flanges. Both refuse a size mismatch, EN with ASME (never
+interchangeable: DN15 PCD 65 vs NPS 1/2 BC 60.5), and PN10 with PN16
+above DN150. Fluid libraries put `Port` on their own inlets and outlets.
+
+```python
+from cadbuildr.stdlib.standards import flange, pipe, pipe_thread, gland, rod_groove, lip_seal_housing, mechanical_seal
+flange("EN 1092-1 DN25 PN16")     # OD 115, PCD 85, 4 x M12, K 18, neck to 33.7 pipe
+pipe("1", "40")                   # B36.10M: OD 33.401, wall 3.378 (OD fixed by NPS)
+pipe_thread("G1/4").tap_drill     # 11.8 (G 80 %); R / Rc use the 95 % drill
+gland(2.62, "dynamic_radial")     # Parker 5-2 row for THIS section: depth, width, squeeze
+gland(3.53, "dynamic_radial", backups=2)   # wider groove for two back-up rings, 63 RMS
+rod_groove(16, 2.62)              # rod gland: groove Ø = rod + 2 depth, AS568-114
+lip_seal_housing(30, 47, 7)       # DIN 3760: bore H8, shaft h11, Ra 0.2-0.8, >= 45 HRC
+mechanical_seal(20, "K")          # EN 12756: l1K 37.5 ± 1.5, rotating Ø da 37
+```
+
+- Never one squeeze for every cross-section: dynamic glands come from the
+  Parker 5-2 row (1.78: 15-25 %, 2.62: 10-17 %, 3.53: 9-16 %, 5.33: 8-14 %).
+- G threads seal on the face (O-ring / bonded washer); R and NPT seal on
+  the thread. Threads render as plain cylinders (a foundation `Thread` in a
+  boolean does not paint).
+- Unknown in the sources, so the API raises instead of guessing: the DIN
+  3760 size series (pass d, D, b from the seal catalogue), the ISO 3069
+  seal-chamber bore (`MechanicalSeal.chamber_bore`), ISO 5597 / 3601-2
+  metric housings, wiper grooves.
 
 ## Vendor catalogs: `cadbuildr.stdlib.catalogs`
 

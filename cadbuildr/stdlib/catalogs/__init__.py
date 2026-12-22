@@ -25,8 +25,12 @@ images or prices are stored. Per-vendor rules: ``<vendor>/LICENSING.md``.
 
 from .core import (
     BUSES,
+    CABINET_KINDS,
     ENTRY_POINT_GROUP,
+    EXTENSIONS,
+    FIXINGS,
     GEAR_TYPES,
+    OVERLAYS,
     SPEC_FIELDS,
     AmbiguousSku,
     CatalogError,
@@ -124,6 +128,10 @@ __all__ = [
     "BUSES",
     "GEAR_TYPES",
     "SPEC_FIELDS",
+    "CABINET_KINDS",
+    "EXTENSIONS",
+    "FIXINGS",
+    "OVERLAYS",
     "SpecField",
     "load_vendor_packages",
     "select",

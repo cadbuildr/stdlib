@@ -5,6 +5,27 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [0.6.4]
+
+Cabinetry and kitchen catalogs (`cadbuildr-vendor-blum`,
+`cadbuildr-vendor-ikea`) need 0.6.4.
+
+### Added
+
+- Cabinetry spec fields in `SPEC_FIELDS`: `width_mm`, `depth_mm`,
+  `height_mm`, `cabinet_kind`, `opening_angle_deg`, `overlay`,
+  `soft_close`, `self_closing`, `fixing`, `plate_spacing_mm`, `load_kg`,
+  `extension`, `drawer_side_max_mm`, with canonical values `OVERLAYS`,
+  `FIXINGS`, `EXTENSIONS` and `CABINET_KINDS`, so
+  `select(opening_angle_deg__ge=110, soft_close=True)` works across hinge
+  catalogs.
+
+### Changed
+
+- Require cadbuildr-foundation >=0.4.0: `standards.materials` imports
+  `cadbuildr.foundation.materials`, which 0.3 lacks (the web Prototype installed
+  0.3.0 from the `^0.3.0` pin and failed).
+
 ## [0.6.2] - 2026-12-19
 
 ### Fixed

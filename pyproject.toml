@@ -1,14 +1,16 @@
 [project]
 name = "cadbuildr-stdlib"
-version = "0.6.2"
-description = "Standard library for cadbuildr with tools, parts, assemblies built on top of foundation"
+version = "0.6.4"
+description = "Standard parts for CADbuildr, the Python CAD-as-code library: screws, nuts, bearings, gears, motors, linear rails, extrusions and more, to DIN/ISO sizes, as parametric parts with anchors and interfaces"
+readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10.0,<4.0.0"
 authors = [
     {name = "Cadbuildr Team"},
 ]
 dependencies = [
-    "cadbuildr-foundation>=0.3.0,<0.5.0",
+    # standards/materials.py imports cadbuildr.foundation.materials (0.4.0+).
+    "cadbuildr-foundation>=0.4.0,<0.5.0",
 ]
 
 # Library discovery (cadbuildr.foundation.library): id = import root.
@@ -28,7 +30,7 @@ dir = "."
 branch = "gh-pages"
 
 [tool.cadbuildr.dependencies]
-cadbuildr-foundation = ">=0.3.0,<0.5.0"
+cadbuildr-foundation = ">=0.4.0,<0.5.0"
 
 [dependency-groups]
 dev = [

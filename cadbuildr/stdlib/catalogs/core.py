@@ -47,6 +47,10 @@ __all__ = [
     "ENTRY_POINT_GROUP",
     "Family",
     "SPEC_FIELDS",
+    "OVERLAYS",
+    "FIXINGS",
+    "EXTENSIONS",
+    "CABINET_KINDS",
     "SkuRow",
     "SpecField",
     "UnknownSku",
@@ -114,6 +118,20 @@ GEAR_TYPES: Tuple[str, ...] = (
     "planetary", "harmonic", "cycloidal", "direct-drive", "spur", "worm", "belt",
 )  # fmt: skip
 
+#: Canonical door-overlay variants of a concealed hinge (``overlay`` spec).
+OVERLAYS: Tuple[str, ...] = ("full", "half", "inset")
+#: Canonical ways a hinge / plate / fitting is fixed (``fixing`` spec).
+FIXINGS: Tuple[str, ...] = (
+    "screw-on", "press-in", "knock-in", "INSERTA", "EXPANDO", "clip", "dowel",
+)  # fmt: skip
+#: Canonical drawer-runner extension (``extension`` spec).
+EXTENSIONS: Tuple[str, ...] = ("single", "partial", "full", "over")
+#: Canonical cabinet kinds (``cabinet_kind`` spec).
+CABINET_KINDS: Tuple[str, ...] = (
+    "base", "wall", "high", "corner-base", "corner-wall", "sink-base",
+    "appliance-base", "appliance-high", "top", "hood-wall",
+)  # fmt: skip
+
 #: Vendor-neutral spec keys. A row's ``specs`` may only use these keys
 #: (a typo would otherwise silently drop out of :func:`select`); add a
 #: field here, not in a vendor package, when a new vendor publishes a new
@@ -164,6 +182,30 @@ SPEC_FIELDS: Dict[str, SpecField] = {
         SpecField("hollow_bore_mm", "mm", "number", "through-hole diameter for cables"),
         SpecField("outer_diameter_mm", "mm", "number", "largest housing diameter"),
         SpecField("length_mm", "mm", "number", "overall axial length"),
+        # --- cabinetry: carcasses, hinges, runners -------------------------
+        SpecField("width_mm", "mm", "number", "overall width, along X"),
+        SpecField("depth_mm", "mm", "number", "overall depth, along Y (front to back)"),
+        SpecField("height_mm", "mm", "number", "overall height / thickness, along Z"),
+        SpecField("cabinet_kind", "", "text", "carcass / frame kind", CABINET_KINDS),
+        SpecField("opening_angle_deg", "°", "number", "hinge opening angle"),
+        SpecField("overlay", "", "text", "hinge arm: door overlay variant", OVERLAYS),
+        SpecField("soft_close", "", "bool", "integrated soft-close damping"),
+        SpecField("self_closing", "", "bool", "sprung (self-closing) hinge"),
+        SpecField("fixing", "", "text", "how it is fixed to the panel", FIXINGS),
+        SpecField(
+            "plate_spacing_mm",
+            "mm",
+            "number",
+            "hinge mounting-plate spacing (distance P in the overlay formula)",
+        ),
+        SpecField("load_kg", "kg", "number", "dynamic load rating"),
+        SpecField("extension", "", "text", "drawer-runner extension", EXTENSIONS),
+        SpecField(
+            "drawer_side_max_mm",
+            "mm",
+            "number",
+            "thickest drawer side the runner takes",
+        ),
     )
 }
 
@@ -232,8 +274,9 @@ class Vendor:
     """A vendor whose public catalog we model.
 
     ``data_policy`` is the one-line rule for this vendor (what we store,
-    what we never store); ``licensing`` is the package-relative path of the
-    vendor's full ``LICENSING.md``. ``step`` says how vendor CAD may be used:
+    what we never store); ``licensing`` is the path of the vendor's full
+    ``LICENSING.md`` from the distribution root, the same in the repo and the
+    installed wheel (``cadbuildr/vendors/<id>/LICENSING.md``). ``step`` says how vendor CAD may be used:
     ``"user-download"`` (the user fetches it into their own cache, never
     redistributed), ``"none"`` (no vendor CAD at all). ``package`` is the
     distribution that ships the catalog and ``catalog_version`` its data
