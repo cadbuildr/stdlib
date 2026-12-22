@@ -11,6 +11,10 @@ import {
   type SerializedMeshPayload,
 } from "@cadbuildr/sdk-react";
 import React from "react";
+import { MOUSE } from "three";
+
+/** Middle-drag pans, as in the CADbuildr viewers. */
+const MOUSE_BUTTONS = { LEFT: MOUSE.ROTATE, MIDDLE: MOUSE.PAN, RIGHT: MOUSE.PAN };
 
 export function BuiltViewer(props: {
   /** Changes when another example is shown: the camera frames it and every part is shown again. */
@@ -48,7 +52,9 @@ export function BuiltViewer(props: {
             hidden={hidden}
           />
         </Bounds>
-        <OrbitControls makeDefault />
+        {/* This site installs the published SDK: use its CadNavigation (orbit around the
+            cursor, pinch to the fingers) once a release has it. */}
+        <OrbitControls makeDefault zoomToCursor mouseButtons={MOUSE_BUTTONS} />
       </Canvas>
       {props.treeTitle ? (
         <CadbuildrPartsTree

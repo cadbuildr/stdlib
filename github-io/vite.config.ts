@@ -5,9 +5,15 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
-import { LOCAL_STDLIB_URL_SEGMENT, LOCAL_STDLIB_WHEEL_FILE } from "./src/stdlibLocal";
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/** Same folder as `LOCAL_STDLIB_URL_SEGMENT` in src/stdlibLocal.ts. */
+const LOCAL_STDLIB_URL_SEGMENT = "local-stdlib";
+
+/** The wheel `uv build` writes for the version in ../pyproject.toml; the page gets the name as `__STDLIB_WHEEL_FILE__`. */
+const STDLIB_VERSION = /^version\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.resolve(__dirname, "..", "pyproject.toml"), "utf8"))?.[1];
+if (!STDLIB_VERSION) throw new Error("No version in ../pyproject.toml");
+const LOCAL_STDLIB_WHEEL_FILE = `cadbuildr_stdlib-${STDLIB_VERSION}-py3-none-any.whl`;
 
 /** Dev-only: stream the wheel from `../dist/` (run `uv build` in the stdlib package dir). */
 function serveLocalStdlibWheelFromDist(): Plugin {
@@ -37,7 +43,7 @@ function serveLocalStdlibWheelFromDist(): Plugin {
   };
 }
 
-/** Build: stop when the wheel the page will ask for is not in `public/` (a stale name in `src/stdlibLocal.ts`). */
+/** Build: stop when the wheel the page will ask for is not in `public/`. */
 function requireStdlibWheelInPublic(): Plugin {
   return {
     name: "require-stdlib-wheel-in-public",
@@ -45,7 +51,7 @@ function requireStdlibWheelInPublic(): Plugin {
     buildStart() {
       const wheelPath = path.resolve(__dirname, "public", LOCAL_STDLIB_URL_SEGMENT, LOCAL_STDLIB_WHEEL_FILE);
       if (!fs.existsSync(wheelPath) && !process.env.VITE_STDLIB_PACKAGE_WHEEL_URL) {
-        this.error(`Missing ${wheelPath}. Run: npm run sync-stdlib-wheel (and keep src/stdlibLocal.ts on the package version).`);
+        this.error(`Missing ${wheelPath}. Run: npm run sync-stdlib-wheel`);
       }
     },
   };
@@ -55,6 +61,7 @@ export default defineConfig({
   // Relative, so one build is served at a domain root (cadbuildr.io) or under a path (GitHub Pages).
   base: (process.env.VITE_APP_BASE_PATH as string | undefined) ?? "./",
   plugins: [react(), serveLocalStdlibWheelFromDist(), requireStdlibWheelInPublic()],
+  define: { __STDLIB_WHEEL_FILE__: JSON.stringify(LOCAL_STDLIB_WHEEL_FILE) },
   server: {
     host: "0.0.0.0",
     port: 3009,
