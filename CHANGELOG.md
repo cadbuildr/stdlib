@@ -5,6 +5,17 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [0.6.3] - 2026-12-22
+
+### Added
+
+- `cadbuildr.stdlib.testing` (extra `testing`): checks for the tests of
+  libraries and vendor catalogs, in process with `castiron`.
+  `assert_sound_mesh(obj)` fails on open edges and folded faces;
+  `assert_no_overlaps(assembly, allow=...)` runs the exact interference check
+  without a kernel API; `mesh_faults` and `part_frame_mesher` are the parts
+  they are made of.
+
 ## [0.6.2] - 2026-12-19
 
 ### Fixed
