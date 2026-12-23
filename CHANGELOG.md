@@ -22,6 +22,12 @@ Cabinetry and kitchen catalogs (`cadbuildr-vendor-blum`,
 
 ### Changed
 
+- **Breaking for code that reads a piping part's `__bom__()` directly**
+  (coming from 0.6.1): `name` is now `extra["kind"]`, `estimated` (a list) is
+  now text in `notes`, and a valve's `face_to_face_mm` is now
+  `extra["face_to_face_mm"]`. Records also have a `designation`, and `Pipe`
+  records are stock lines with `stock` and `cut_length`.
+  `FlangedJoint.bom()` rows keep their `name`.
 - Require cadbuildr-foundation >=0.4.0: `standards.materials` imports
   `cadbuildr.foundation.materials`, which 0.3 lacks (the web Prototype installed
   0.3.0 from the `^0.3.0` pin and failed).
