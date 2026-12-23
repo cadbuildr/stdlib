@@ -17,7 +17,7 @@ Numbers:
 
 Threads are drawn as plain cylinders at the major (male) / tap-drill
 (female) diameter: a foundation ``Thread`` combined with a boolean does not
-paint (bug #1454).
+paint.
 """
 
 from __future__ import annotations
