@@ -5,10 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
-## [0.6.4]
-
-Cabinetry and kitchen catalogs (`cadbuildr-vendor-blum`,
-`cadbuildr-vendor-ikea`) need 0.6.4.
+## [0.6.4] - 2026-12-23
 
 ### Added
 
@@ -29,8 +26,7 @@ Cabinetry and kitchen catalogs (`cadbuildr-vendor-blum`,
   records are stock lines with `stock` and `cut_length`.
   `FlangedJoint.bom()` rows keep their `name`.
 - Require cadbuildr-foundation >=0.4.0: `standards.materials` imports
-  `cadbuildr.foundation.materials`, which 0.3 lacks (the web Prototype installed
-  0.3.0 from the `^0.3.0` pin and failed).
+  `cadbuildr.foundation.materials`, which 0.3 lacks.
 
 ## [0.6.2] - 2026-12-19
 

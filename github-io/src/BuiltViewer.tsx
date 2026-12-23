@@ -52,8 +52,6 @@ export function BuiltViewer(props: {
             hidden={hidden}
           />
         </Bounds>
-        {/* This site installs the published SDK: use its CadNavigation (orbit around the
-            cursor, pinch to the fingers) once a release has it. */}
         <OrbitControls makeDefault zoomToCursor mouseButtons={MOUSE_BUTTONS} />
       </Canvas>
       {props.treeTitle ? (
