@@ -83,6 +83,15 @@ def test_pan_head_screw_is_a_fastener():
     assert screw.head_radius == pytest.approx(2.0)
 
 
+def test_heat_set_insert_variants_follow_the_chart():
+    assert HeatSetInsert("M3").length == pytest.approx(5.7)
+    short = HeatSetInsert("M3", variant="voron")
+    assert (short.length, short.outer_radius) == pytest.approx((4.0, 2.5))
+    assert short.pocket_diameter == pytest.approx(4.45)
+    with pytest.raises(ValueError):
+        HeatSetInsert("M2", variant="voron")
+
+
 def test_heat_set_insert_sits_flush_and_cuts_its_pocket():
     base = _plate(30.0, 30.0, 8.0)
     insert = HeatSetInsert("M3")

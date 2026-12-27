@@ -98,6 +98,8 @@ class CountersunkSlottedScrew(Fastener):
     # countersink size), dka = actual head diameter (min), k = head height
     # (max), n = slot width (nominal), t = slot depth (max).
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
+        "M2": {"dk": 4.4, "dka": 3.8, "k": 1.2, "n": 0.5, "t": 0.6},
+        "M2.5": {"dk": 5.5, "dka": 4.7, "k": 1.5, "n": 0.6, "t": 0.75},
         "M3": {"dk": 6.3, "dka": 5.5, "k": 1.65, "n": 0.8, "t": 0.85},
         "M4": {"dk": 9.4, "dka": 8.4, "k": 2.7, "n": 1.2, "t": 1.3},
         "M5": {"dk": 10.4, "dka": 9.3, "k": 2.7, "n": 1.2, "t": 1.4},

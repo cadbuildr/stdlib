@@ -51,6 +51,8 @@ UNDER_HEAD = [
 OVERALL = [
     (lambda: CountersunkSocketScrew("M6", 20, with_thread=False), 20),
     (lambda: CountersunkSlottedScrew("M4", 16, with_thread=False), 16),
+    (lambda: CountersunkSlottedScrew("M2", 6, with_thread=False), 6),
+    (lambda: CountersunkSlottedScrew("M2.5", 12, with_thread=False), 12),
     (lambda: WoodScrew("8", 32), 32),
 ]
 

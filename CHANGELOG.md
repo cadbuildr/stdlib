@@ -5,6 +5,16 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [0.6.5] - 2026-12-27
+
+### Added
+
+- `CountersunkSlottedScrew` in M2 and M2.5 (ISO 2009).
+- `CountersunkSocketScrew(series="DIN 7991")`: the smaller head, M3 to M12.
+- `HeatSetInsert(variant=...)`: the `short` and `voron` rows of the insert
+  chart, next to `standard`.
+- `DeepGrooveBearing("MR85")`: 5 x 8 x 2.5 mm.
+
 ## [0.6.4] - 2026-12-23
 
 ### Added

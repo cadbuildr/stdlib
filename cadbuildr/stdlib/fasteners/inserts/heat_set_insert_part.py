@@ -9,7 +9,7 @@ insert on a face anchor and cuts the pocket in one call.
 
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import ClassVar, Literal
 
 from cadbuildr.foundation import Part, make_anchor
 from cadbuildr.foundation.interfaces import ScrewHole
@@ -51,12 +51,24 @@ class HeatSetInsert(Part):
         if size in ("M2", "M2.5", "M3", "M4", "M5", "M6")
     }
 
-    def __init__(self, size: OneOf[TABLE] = "M3", with_thread: bool = False):
+    def __init__(
+        self,
+        size: OneOf[TABLE] = "M3",
+        with_thread: bool = False,
+        variant: Literal["standard", "short", "voron"] = "standard",
+    ):
         """Args:
         size: thread of the insert (knurl diameter, length and pocket from ``TABLE``).
         with_thread: model the internal thread (off by default: tiny, slow).
+        variant: row of the insert chart: ``short`` (M3 to M6), or ``voron``
+            (M3 x 4 mm, 5 mm outside, the insert of Voron printers).
         """
-        d = require_option(self.TABLE, size, what="size", owner="HeatSetInsert")
+        require_option(self.TABLE, size, what="size", owner="HeatSetInsert")
+        row = HEAT_SET_INSERTS[size]
+        hole, length, od = require_option(
+            row, variant, what=f"{size} variant", owner="HeatSetInsert"
+        )[:3]
+        d = {"od": od, "l": length, "hole": hole}
         bore_r = nominal_diameter(size) / 2
         r_out, length = d["od"] / 2, d["l"]
         r_groove = r_out - 0.12 * d["od"]
@@ -86,7 +98,7 @@ class HeatSetInsert(Part):
             add_internal_thread(
                 self, nominal_radius=bore_r, length=length, pitch=ISO_COARSE_PITCH[size]
             )
-        self.size, self.length = size, length
+        self.size, self.length, self.variant = size, length, variant
         self.outer_radius = r_out
         self.pocket_diameter = d["hole"]
         self.pocket_depth = length + 0.5

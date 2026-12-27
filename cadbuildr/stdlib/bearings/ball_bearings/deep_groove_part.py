@@ -21,6 +21,7 @@ class DeepGrooveBearing(Part):
     # bore (d), outer diameter (D), width (B)
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "623": {"d": 3.0, "D": 10.0, "B": 4.0},
+        "MR85": {"d": 5.0, "D": 8.0, "B": 2.5},
         "624": {"d": 4.0, "D": 13.0, "B": 5.0},
         "625": {"d": 5.0, "D": 16.0, "B": 5.0},
         "626": {"d": 6.0, "D": 19.0, "B": 6.0},

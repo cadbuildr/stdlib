@@ -1,7 +1,7 @@
 """Socket-drive screws with non-cap heads: countersunk (DIN 7991) and button (DIN 7380)."""
 
 import math
-from typing import ClassVar
+from typing import ClassVar, Literal
 
 from cadbuildr.foundation.library import Num, OneOf, part
 from cadbuildr.stdlib.common import (
@@ -32,6 +32,9 @@ def _core_radius(radius: float, pitch: float, with_thread: bool) -> float:
     example={"size": "M6", "length": 20},
 )
 class CountersunkSocketScrew(Fastener):
+    """ISO 10642 has the larger head; DIN 7991 heads (3 mm radius for M3) are
+    what many printed and older countersinks are drawn for."""
+
     # ISO 10642: dk = theoretical head diameter (max, the countersink
     # size), dka = actual head diameter (min), k = head height (max),
     # s = socket across flats, t = socket depth (min).
@@ -44,19 +47,38 @@ class CountersunkSocketScrew(Fastener):
         "M10": {"dk": 22.40, "dka": 19.22, "k": 6.20, "s": 6.0, "t": 3.6},
         "M12": {"dk": 26.88, "dka": 23.12, "k": 7.44, "s": 8.0, "t": 4.3},
     }
+    # DIN 7991: dk, k (max), s, t (min). Estimated: dka, the edge of the head,
+    # 0.2 mm under dk.
+    # http://almetal.nl/en/techinfo/soc/sd7991.htm, as tabulated by
+    # https://boltsparts.github.io/en/parts/standards/DIN7991.html
+    DIN7991: ClassVar[dict[str, dict[str, float]]] = {
+        "M3": {"dk": 6.0, "dka": 5.8, "k": 1.7, "s": 2.0, "t": 1.2},
+        "M4": {"dk": 8.0, "dka": 7.8, "k": 2.3, "s": 2.5, "t": 1.8},
+        "M5": {"dk": 10.0, "dka": 9.8, "k": 2.8, "s": 3.0, "t": 2.3},
+        "M6": {"dk": 12.0, "dka": 11.8, "k": 3.3, "s": 4.0, "t": 2.5},
+        "M8": {"dk": 16.0, "dka": 15.8, "k": 4.4, "s": 5.0, "t": 3.5},
+        "M10": {"dk": 20.0, "dka": 19.8, "k": 5.5, "s": 6.0, "t": 4.4},
+        "M12": {"dk": 24.0, "dka": 23.8, "k": 6.5, "s": 8.0, "t": 4.6},
+    }
 
     def __init__(
         self,
         size: OneOf[TABLE] = "M6",
         length: Num(min=6, max=60, step=1) = 20,
         with_thread: bool = True,
+        series: Literal["ISO 10642", "DIN 7991"] = "ISO 10642",
     ):
         """Args:
-        size: metric thread size (head and socket dimensions from ``TABLE``).
+        size: metric thread size (head and socket dimensions from the table of
+            ``series``).
         length: overall length, head included (the head sits flush).
         with_thread: model the helical thread (slower to render).
+        series: ``ISO 10642`` or ``DIN 7991`` (smaller head).
         """
-        d = require_option(self.TABLE, size, what="size", owner=type(self).__name__)
+        owner = type(self).__name__
+        tables = {"ISO 10642": self.TABLE, "DIN 7991": self.DIN7991}
+        table = require_option(tables, series, what="series", owner=owner)
+        d = require_option(table, size, what="size", owner=owner)
         radius = nominal_diameter(size) / 2
         pitch = ISO_COARSE_PITCH[size]
         core_r = _core_radius(radius, pitch, with_thread)
@@ -76,7 +98,7 @@ class CountersunkSocketScrew(Fastener):
         # Countersunk: embeds fully, the seat is the flush head top.
         self.head_radius, self.head_height = head_r, k
         self._set_fastener_contract(body_radius=radius, body_height=length)
-        self.size, self.length = size, length
+        self.size, self.length, self.series = size, length, series
         self.paint("grey")
 
 
