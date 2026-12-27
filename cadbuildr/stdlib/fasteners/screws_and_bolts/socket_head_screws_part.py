@@ -33,7 +33,8 @@ def _core_radius(radius: float, pitch: float, with_thread: bool) -> float:
 )
 class CountersunkSocketScrew(Fastener):
     """ISO 10642 has the larger head; DIN 7991 heads (3 mm radius for M3) are
-    what many printed and older countersinks are drawn for."""
+    what many printed and older countersinks are drawn for. M2 comes with a
+    DIN 7991 head only."""
 
     # ISO 10642: dk = theoretical head diameter (max, the countersink
     # size), dka = actual head diameter (min), k = head height (max),
@@ -51,7 +52,10 @@ class CountersunkSocketScrew(Fastener):
     # 0.2 mm under dk.
     # http://almetal.nl/en/techinfo/soc/sd7991.htm, as tabulated by
     # https://boltsparts.github.io/en/parts/standards/DIN7991.html
+    # M2: dk, k, s and the 90 deg angle from the drawing of a stocked screw,
+    # https://www.mcmaster.com/91294A004/; its socket depth is estimated.
     DIN7991: ClassVar[dict[str, dict[str, float]]] = {
+        "M2": {"dk": 4.0, "dka": 3.8, "k": 1.2, "s": 1.3, "t": 0.65},
         "M3": {"dk": 6.0, "dka": 5.8, "k": 1.7, "s": 2.0, "t": 1.2},
         "M4": {"dk": 8.0, "dka": 7.8, "k": 2.3, "s": 2.5, "t": 1.8},
         "M5": {"dk": 10.0, "dka": 9.8, "k": 2.8, "s": 3.0, "t": 2.3},
@@ -63,20 +67,24 @@ class CountersunkSocketScrew(Fastener):
 
     def __init__(
         self,
-        size: OneOf[TABLE] = "M6",
+        size: OneOf[DIN7991] = "M6",
         length: Num(min=6, max=60, step=1) = 20,
         with_thread: bool = True,
-        series: Literal["ISO 10642", "DIN 7991"] = "ISO 10642",
+        series: Literal["standard", "ISO 10642", "DIN 7991"] = "standard",
     ):
         """Args:
         size: metric thread size (head and socket dimensions from the table of
             ``series``).
         length: overall length, head included (the head sits flush).
         with_thread: model the helical thread (slower to render).
-        series: ``ISO 10642`` or ``DIN 7991`` (smaller head).
+        series: ``ISO 10642`` or ``DIN 7991`` (smaller head); ``standard`` is
+            ISO 10642, and DIN 7991 for M2.
         """
         owner = type(self).__name__
         tables = {"ISO 10642": self.TABLE, "DIN 7991": self.DIN7991}
+        require_option(self.DIN7991, size, what="size", owner=owner)
+        if series == "standard":
+            series = "ISO 10642" if size in self.TABLE else "DIN 7991"
         table = require_option(tables, series, what="series", owner=owner)
         d = require_option(table, size, what="size", owner=owner)
         radius = nominal_diameter(size) / 2

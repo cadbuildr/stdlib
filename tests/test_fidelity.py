@@ -170,10 +170,11 @@ def test_countersunk_heads_follow_the_iso_tables(cls_name):
 def test_din7991_heads_are_smaller_than_iso10642():
     from cadbuildr.stdlib.fasteners import CountersunkSocketScrew as Screw
 
-    assert Screw.DIN7991.keys() == Screw.TABLE.keys()
+    assert Screw.DIN7991.keys() == {"M2", *Screw.TABLE}
     for size, row in Screw.DIN7991.items():
         assert row["dka"] < row["dk"], size
-        assert row["dk"] < Screw.TABLE[size]["dk"], size
+        if size in Screw.TABLE:
+            assert row["dk"] < Screw.TABLE[size]["dk"], size
         # the 90° cone from the shank to dk fits in the head height
         assert (row["dk"] - float(size[1:])) / 2 <= row["k"], size
     screw = Screw("M3", 16, with_thread=False, series="DIN 7991")
@@ -181,3 +182,7 @@ def test_din7991_heads_are_smaller_than_iso10642():
     assert Screw("M3", 16, with_thread=False).series == "ISO 10642"
     with pytest.raises(ValueError, match="series"):
         Screw("M3", 16, series="DIN 965")
+    small = Screw("M2", 6, with_thread=False)
+    assert (small.series, small.head_radius, small.head_height) == ("DIN 7991", 2.0, 1.2)
+    with pytest.raises(ValueError, match="size"):
+        Screw("M2", 6, series="ISO 10642")

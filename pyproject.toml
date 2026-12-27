@@ -1,6 +1,6 @@
 [project]
 name = "cadbuildr-stdlib"
-version = "0.6.5"
+version = "0.6.6"
 description = "Standard parts for CADbuildr, the Python CAD-as-code library: screws, nuts, bearings, gears, motors, linear rails, extrusions and more, to DIN/ISO sizes, as parametric parts with anchors and interfaces"
 readme = "README.md"
 license = "MIT"
