@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
-## [0.6.6] - unreleased
+## [0.6.6] - 2026-12-27
 
 ### Added
 

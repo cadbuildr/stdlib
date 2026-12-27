@@ -196,7 +196,7 @@ def test_misumi_grammar():
     assert row.params == {"type": "PSFJ", "d": 6.0, "length": 20.0, "economy": True}
     assert parse_linear_shaft("1120-0005-0144") is None
     assert lookup("PSFJ8-150").vendor == "misumi"
-    shaft = from_sku("misumi:SFJ12-300")
+    shaft = from_sku("misumi:PSFJ12-300")
     assert isinstance(shaft, MisumiLinearShaft)
     assert _z(shaft, "end_b") == 300.0
 
