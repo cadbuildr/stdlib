@@ -5,6 +5,15 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [Unreleased]
+
+### Added
+
+- Tolerance stack-ups in `cadbuildr.stdlib.standards`: `stack_up` gives the
+  worst case, the RSS range, the reject rate and which dimension to tighten;
+  `dimension` takes ± limits, an ISO 286 zone or the ISO 2768-1 default;
+  `simulate` samples a gap that is not a plain sum.
+
 ## [0.6.6] - 2026-12-27
 
 ### Added
