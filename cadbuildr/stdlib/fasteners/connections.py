@@ -29,7 +29,9 @@ from cadbuildr.foundation import (
     RigidJoint,
     Sketch,
     anchor_plane,
+    owner_of,
 )
+from cadbuildr.foundation.interfaces import Ring, thread_radii
 
 from cadbuildr.stdlib.fasteners.base import require_fastener
 
@@ -95,6 +97,11 @@ def connect_with_screw(
             _clearance_drill(into, 0.8 * screw.body_radius, float(into_depth))
         )
     _mate(assembly, hole_anchor, screw.anchor("head_seat"), modifiers)
+    radii = thread_radii(getattr(screw, "fastener_size", None)) if into is not None else None
+    if radii is not None:
+        # The exact interference check leaves out the thread cut into that part.
+        ring = Ring(radii[0], radii[1], -float(into_depth), 0.0)
+        assembly.add_contact(owner_of(into), screw, "thread", ring, at=into)
     return screw
 
 
@@ -205,4 +212,15 @@ def connect_heat_set_insert(
             modifiers=modifiers,
         )
     )
+    if hasattr(insert, "outer_radius"):
+        # The knurl melts into the wall of the pocket.
+        wall = Ring(
+            insert.pocket_diameter / 2.0,
+            insert.outer_radius,
+            -float(insert.length),
+            0.0,
+        )
+        assembly.add_contact(
+            owner_of(face_anchor), insert, "insert", wall, at=face_anchor
+        )
     return insert

@@ -9,11 +9,13 @@ TOP, flush with the face it is driven into.
 """
 
 import math
-from typing import ClassVar
+from typing import ClassVar, Optional
 
+from cadbuildr.foundation.interfaces import add_thread_sizes
 from cadbuildr.foundation.library import Num, OneOf, part
 from cadbuildr.stdlib.common import add_screwdriver_slot, lathe_revolve
 from cadbuildr.stdlib.fasteners.base import Fastener
+from cadbuildr.stdlib.standards.wood import wood_pilot
 
 
 @part(
@@ -96,3 +98,12 @@ class WoodScrew(Fastener):
         )
         self.gauge, self.length = gauge, length
         self.paint("grey")
+
+
+@add_thread_sizes
+def _gauge_diameters(size: str) -> Optional[tuple[float, float]]:
+    """(major, core) diameters of a wood screw gauge (``"#8"``), for the regions
+    where the exact interference check expects a thread. The core is the pilot
+    hole for softwood."""
+    row = WoodScrew.TABLE.get(size[1:]) if size.startswith("#") else None
+    return None if row is None else (row["d"], wood_pilot(size, "softwood").pilot)

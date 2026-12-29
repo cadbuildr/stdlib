@@ -120,8 +120,8 @@ class StudBolt(Part):
         self.add_anchor(make_anchor("nut_end", (0.0, 0.0, total)))
         self.add_anchor(make_anchor("stud_seat", (0.0, 0.0, bm)))
         self.add_anchor(make_anchor("axis", (0.0, 0.0, 0.0)))
-        self.add_interface(ScrewTip(size=size), "metal_end")
-        self.add_interface(ScrewTip(size=size), "nut_end")
+        self.add_interface(ScrewTip(size=size, length=bm), "metal_end")
+        self.add_interface(ScrewTip(size=size, length=b), "nut_end")
         self.add_interface(Shaft(d=d), "axis")
         self.paint(STEEL)
 
@@ -175,6 +175,6 @@ class DIN976Rod(Part):
         self.chamfer = (d - th.minor_external) / 2
         add_axial_anchors(self, L, ends=("end_a", "end_b"))
         for end in ("end_a", "end_b"):
-            self.add_interface(ScrewTip(size=size), end)
+            self.add_interface(ScrewTip(size=size, length=L), end)
         self.add_interface(Shaft(d=d), "axis")
         self.paint(STEEL)

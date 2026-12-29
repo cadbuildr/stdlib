@@ -33,6 +33,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
 
+from cadbuildr.foundation.interfaces import add_thread_sizes
+
 from ._common import StandardsError, UnknownSize, lookup, metric_diameter
 
 __all__ = [
@@ -368,6 +370,16 @@ def thread(designation: str) -> Thread:
     return Thread(
         fine_key, "metric", "fine", d, pitch, round(d - pitch, 3), close, normal, loose
     )
+
+
+@add_thread_sizes
+def _unified_diameters(size: str) -> Optional[Tuple[float, float]]:
+    """(major, core) diameters of a unified size, for the regions where the
+    exact interference check expects a thread."""
+    if size.replace(" UNC", "").replace(" UNF", "").replace(" ", "") not in UNIFIED:
+        return None
+    t = thread(size)
+    return t.major, min(t.major - 1.226869 * t.pitch, 0.8 * t.major)
 
 
 def tap_drill(designation: str) -> float:

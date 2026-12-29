@@ -5,6 +5,22 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file starts at 0.6.0;
 earlier releases are listed on PyPI.
 
+## [Unreleased]
+
+### Added
+
+- Screws, nuts, standoffs, threaded rods, studs and threaded inserts declare
+  where they share volume with the part they hold, so
+  `check_interference(exact=True)` is silent about their threads and knurls and
+  still reports a screw that is too long or a hole that is too small.
+  `connect_with_screw(into=...)` and `connect_heat_set_insert` do the same.
+- `InsertBody` takes `D`, `hole` and `length`.
+- Unified sizes (`1/4-20`) and wood screw gauges (`#8`) are known to the check.
+
+### Changed
+
+- Needs the `cadbuildr-foundation` release that has contact regions.
+
 ## [0.6.6] - 2026-12-27
 
 ### Added

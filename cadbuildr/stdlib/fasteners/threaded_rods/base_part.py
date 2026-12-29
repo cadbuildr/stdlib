@@ -62,7 +62,7 @@ class ThreadedRod(Part):
         # Interfaces: a nut runs on from either end (NutSeat <-> ScrewTip).
         size = f"M{float(diameter):g}"
         for end in ("end_a", "end_b"):
-            self.add_interface(ScrewTip(size=size), end)
+            self.add_interface(ScrewTip(size=size, length=float(length)), end)
 
     def create_body(self):
         s = Sketch(self.xz())

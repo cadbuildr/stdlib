@@ -246,7 +246,7 @@ class NylonInsertNut(Part):
         self.width_across_flats, self.thickness, self.hex_height = s, h, m
         self.insert_bore, self.nominal_diameter, self.thread_pitch = D1, d, th.pitch
         add_axial_anchors(self, h)
-        self.add_interface(NutSeat(size=size), "bottom")
+        self.add_interface(NutSeat(size=size, depth=h, thread=True), "bottom")
         self.paint(STEEL)
 
 
@@ -299,7 +299,7 @@ class CapNut(Part):
         self.thread_depth, self.dome_diameter = t, dk
         self.nominal_diameter, self.thread_pitch = th.major, th.pitch
         add_axial_anchors(self, h)
-        self.add_interface(NutSeat(size=size), "bottom")
+        self.add_interface(NutSeat(size=size, depth=t, thread=True), "bottom")
         self.paint(STEEL)
 
 
@@ -353,5 +353,5 @@ class FlangeNut(Part):
         self.flange_diameter, self.flange_thickness, self.flange_top = dc, c, zf
         self.nominal_diameter, self.thread_pitch = th.major, th.pitch
         add_axial_anchors(self, m)
-        self.add_interface(NutSeat(size=size), "bottom")
+        self.add_interface(NutSeat(size=size, depth=m, thread=True), "bottom")
         self.paint(STEEL)

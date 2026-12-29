@@ -60,7 +60,7 @@ class TSlotNut(Part):
         # Interfaces: the neck top (flush with the profile face) takes the
         # screw's clamped face (NutSeat on ``top``) and sits in a 6 mm slot
         # (``slot_seat``, same place, +X along the slot).
-        self.add_interface(NutSeat(size=size), "top")
+        self.add_interface(NutSeat(size=size, depth=total_h, thread=True), "top")
         seat = make_anchor(
             "slot_seat",
             (0.0, 0.0, total_h),

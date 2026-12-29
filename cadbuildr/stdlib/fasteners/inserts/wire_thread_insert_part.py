@@ -125,6 +125,6 @@ class WireThreadInsert(Part):
         add_axial_anchors(self, L)
         # ``seat`` (flush with the face) takes the pocket; ``top`` the screw.
         self.add_anchor(make_anchor("seat", (0.0, 0.0, L)))
-        self.add_interface(InsertBody(size=size), "seat")
+        self.add_interface(InsertBody(size=size, D=2 * r_out, hole=drill, length=L), "seat")
         self.add_interface(ScrewHole(size=size, depth=L, thread=True), "top")
         self.paint(STAINLESS)
