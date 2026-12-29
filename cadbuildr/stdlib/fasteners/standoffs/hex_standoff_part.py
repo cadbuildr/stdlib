@@ -97,13 +97,17 @@ class HexStandoff(Part):
         add_axial_anchors(self, length)
         # Interfaces: each body end bears on a hole face (NutSeat); the stud
         # of a male-female standoff takes a nut (ScrewTip).
-        self.add_interface(NutSeat(size=size), "bottom")
-        self.add_interface(NutSeat(size=size), "top")
+        tapped = depth if kind == "male-female" else length
+        self.add_interface(NutSeat(size=size, depth=tapped, thread=True), "bottom")
+        if kind == "female-female":
+            self.add_interface(NutSeat(size=size, depth=length, thread=True), "top")
+        else:
+            self.add_interface(NutSeat(size=size), "top")
         if kind == "male-female":
             tip = self.add_anchor(
                 make_anchor("stud_tip", (0.0, 0.0, length + d["stud"]))
             )
-            self.add_interface(ScrewTip(size=size), tip)
+            self.add_interface(ScrewTip(size=size, length=d["stud"]), tip)
             if with_thread:
                 # Thread the stud only: a separate helix starting at the shoulder.
                 self._stud_thread(r, d["stud"], pitch, length)

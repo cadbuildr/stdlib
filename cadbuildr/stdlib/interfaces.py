@@ -27,7 +27,7 @@ register a ``mate_rule``. Importing a stdlib part module imports this one, so
 
 from __future__ import annotations
 
-from cadbuildr.foundation.interfaces import Interface, mate_rule
+from cadbuildr.foundation.interfaces import ContactZone, Interface, mate_rule
 from cadbuildr.foundation.interfaces.types import same_value
 
 __all__ = [
@@ -52,13 +52,29 @@ class InsertPocket(Interface):
     ROLE = "female"
     AXISYMMETRIC = True
 
+    def contact_zones(self):
+        if self.size is None or self.depth is None:
+            return ()
+        return (ContactZone("insert", "female", self.size, z0=-float(self.depth), z1=0.0),)
+
 
 class InsertBody(Interface):
-    """Top face of a threaded insert (+Z out of it; it sits flush)."""
+    """Top face of a threaded insert (+Z out of it; it sits flush).
 
-    PARAMS = ("size",)
+    ``D``: diameter over the knurl or outer thread; ``hole``: the hole it is
+    made for; ``length``. What lies between the two diameters is pressed or
+    melted into the wall of the pocket."""
+
+    PARAMS = ("size", "D", "hole", "length")
     ROLE = "male"
     AXISYMMETRIC = True
+
+    def contact_zones(self):
+        if None in (self.size, self.D, self.hole, self.length):
+            return ()
+        r_in, r_out = float(self.hole) / 2, float(self.D) / 2
+        z0 = -float(self.length)
+        return (ContactZone("insert", "male", self.size, r_in, r_out, z0, 0.0),)
 
 
 class RailTrack(Interface):

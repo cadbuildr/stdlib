@@ -107,6 +107,6 @@ class HeatSetInsert(Part):
         # Interfaces (one per anchor): ``seat`` (same pose as ``top``) sits
         # flush in an InsertPocket; ``top`` is the tapped face a screw lands on.
         seat = self.add_anchor(make_anchor("seat", (0.0, 0.0, length)))
-        self.add_interface(InsertBody(size=size), seat)
+        self.add_interface(InsertBody(size=size, D=d["od"], hole=d["hole"], length=length), seat)
         self.add_interface(ScrewHole(size=size, depth=length, thread=True), "top")
         self.paint(BRASS)

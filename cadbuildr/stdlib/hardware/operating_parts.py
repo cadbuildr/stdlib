@@ -236,5 +236,5 @@ class LevellingFoot(Part):
         self.add_anchor(make_anchor("stud_tip", (0.0, 0.0, top)))
         self.add_anchor(make_anchor("axis", (0.0, 0.0, 0.0)))
         self.add_interface(PlaneFace(name="floor"), "bottom")
-        self.add_interface(ScrewTip(size=size), "stud_tip")
+        self.add_interface(ScrewTip(size=size, length=Ls), "stud_tip")
         self.paint(STEEL)

@@ -170,7 +170,7 @@ class _BoredNut(Part):
         self.thickness = thickness
         add_axial_anchors(self, thickness)
         # Interface: the bearing face lands on a hole face, like HexNut.
-        self.add_interface(NutSeat(size=size), "bottom")
+        self.add_interface(NutSeat(size=size, depth=thickness, thread=True), "bottom")
         self.paint("grey")
 
 

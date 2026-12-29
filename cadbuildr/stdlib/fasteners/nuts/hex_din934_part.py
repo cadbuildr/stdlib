@@ -115,7 +115,7 @@ class HexNut(Part):
         # Anchors: bearing faces (bottom/top) + thread axis.
         add_axial_anchors(self, self.thickness)
         # Interface: the bearing face lands on a hole face (exit side of a bolt).
-        self.add_interface(NutSeat(size=size), "bottom")
+        self.add_interface(NutSeat(size=size, depth=self.thickness, thread=True), "bottom")
         self.paint("grey")
 
     def get_body_sketch(self):
