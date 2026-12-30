@@ -511,15 +511,30 @@ def vendors() -> List[Vendor]:
     return list(_VENDORS.values())
 
 
+def _unknown_vendor(vendor_id: str) -> str:
+    """Why this vendor can't be used, and what to do about it."""
+    if vendor_id in _PACKAGE_ERRORS:
+        return (
+            f"vendor {vendor_id!r} is installed but its package failed to load: "
+            f"{_PACKAGE_ERRORS[vendor_id]}"
+        )
+    close = closest(vendor_id, _VENDORS)
+    hint = f"Did you mean {close[0]!r}? " if close else ""
+    package = "cadbuildr-vendor-" + vendor_id.lower().replace("_", "-")
+    return (
+        f"unknown vendor {vendor_id!r}. {hint}Each vendor is a package of its own: "
+        f"add {package!r} to the project's dependencies if you need this one. "
+        f"Installed: {sorted(_VENDORS)}"
+    )
+
+
 def vendor(vendor_id: str) -> Vendor:
     if vendor_id not in _VENDORS:
         load_vendor_packages()
     try:
         return _VENDORS[vendor_id]
     except KeyError:
-        raise CatalogError(
-            f"unknown vendor {vendor_id!r}; known: {sorted(_VENDORS)}"
-        ) from None
+        raise CatalogError(_unknown_vendor(str(vendor_id))) from None
 
 
 def families(vendor_id: Optional[str] = None) -> List[Family]:

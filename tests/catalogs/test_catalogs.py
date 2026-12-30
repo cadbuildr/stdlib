@@ -458,3 +458,22 @@ def test_no_vendor_cad_files_in_the_package():
         if p.suffix.lower() in {".step", ".stp", ".stl", ".iges", ".igs", ".sldprt"}
     ]
     assert offenders == [], "never commit vendor CAD files"
+
+
+def test_an_absent_vendor_names_the_package_to_add():
+    with pytest.raises(CatalogError, match="'cadbuildr-vendor-no-such-maker'"):
+        catalogs.vendor("no_such_maker")
+
+
+def test_a_misspelt_vendor_gets_the_right_one():
+    known = catalogs.vendors()[0].id
+    with pytest.raises(CatalogError, match=f"Did you mean '{known}'"):
+        catalogs.vendor(known + "x")
+
+
+def test_a_vendor_that_fails_to_load_says_why(monkeypatch):
+    from cadbuildr.stdlib.catalogs import core
+
+    monkeypatch.setitem(core._PACKAGE_ERRORS, "brokenmaker", "ImportError: no paint")
+    with pytest.raises(CatalogError, match="failed to load: ImportError: no paint"):
+        core.vendor("brokenmaker")

@@ -11,6 +11,9 @@ earlier releases are listed on PyPI.
 
 ### Added
 
+- An unknown vendor (`from_sku("pololu:994")` without its catalog) names the
+  package to add, such as `cadbuildr-vendor-pololu`. A catalog that is installed
+  but fails to load says why.
 - `cadbuildr.stdlib.choices`: `pick(name, value, valid)` returns a valid value
   or raises `UnknownChoice` (a `ValueError` and a `KeyError`) that names the
   closest valid values and lists them. A number and its text are the same
