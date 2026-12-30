@@ -1,6 +1,6 @@
 ---
 name: cadbuildr-stdlib-standards
-description: Engineering standards data in cadbuildr.stdlib.standards — ISO 286 fits (fit("H7/g6", 10)), metric/UNC/UNF threads with tap drills and ISO 273 clearance holes, counterbores/countersinks, screw lengths, Tr lead-screw / BSP / NPT pipe threads, wood pilot holes, heat-set inserts, self-tapping into plastic, DIN 6885 keys, DIN 471/472 circlips, O-ring glands, preferred numbers/sheet gauges/stock, materials (density, E, yield, cost), surface finish, ISO 2768 general tolerances — plus hole features that bind ScrewHole/Bore interfaces so stdlib screws connect, and shaft cuts (D-flats, keyways, circlip and O-ring grooves, captive-nut pockets).
+description: Engineering standards data in cadbuildr.stdlib.standards — ISO 286 fits (fit("H7/g6", 10)), metric/UNC/UNF threads with tap drills and ISO 273 clearance holes, counterbores/countersinks, screw lengths, Tr lead-screw / BSP / NPT pipe threads, wood pilot holes, heat-set inserts, self-tapping into plastic, DIN 6885 keys, DIN 471/472 circlips, O-ring glands, preferred numbers/sheet gauges/stock, materials (density, E, yield, cost), surface finish, ISO 2768 general tolerances, tolerance stack-ups (worst case, RSS, Monte Carlo) — plus hole features that bind ScrewHole/Bore interfaces so stdlib screws connect, and shaft cuts (D-flats, keyways, circlip and O-ring grooves, captive-nut pockets).
 ---
 
 # cadbuildr.stdlib.standards
@@ -20,6 +20,7 @@ from cadbuildr.stdlib.standards import (
     preferred, sheet_gauge, stock_size,
     material, materials_for,
     ra_grade, general_tolerance,
+    dimension, stack_up, simulate,                            # tolerance stack-ups
     tapped_hole, clearance_hole, counterbored_hole, countersunk_hole,
     heat_set_insert_hole, self_tap_screw_hole, fitted_bore,  # features
 )
@@ -42,6 +43,30 @@ Pick: `H7/g6` sliding, `H7/h6` locating, `H7/k6` bearing inner ring on a
 rotating shaft (`BEARING_SEATS` lists the usual cases), `H7/p6` press,
 `H8/f7` running, `H11/c11` loose. Model the zone **mean**; printed parts use
 `printed_clearance` instead.
+
+## Tolerance stack-ups
+
+Will the parts still fit when each one is at a limit? Lengths that open the
+gap go in the first list, lengths that close it in the second.
+
+```python
+s = stack_up(
+    [dimension(20.2, 0.05, name="groove position")],
+    [dimension(7, 0.06, name="bearing"), dimension(13, 0.1, name="spacer")],
+    minimum=0.0,
+)
+s.worst_case          # (-0.01, 0.41): every part at its worst limit
+s.rss                 # (0.073, 0.327): nearly all assemblies, if processes are centred
+s.ok, s.ok_rss        # False, True
+s.shares[0]           # ("spacer", 0.62): tighten this one first
+dimension(45)         # no tolerance given: ISO 2768-1 medium, ± 0.3
+dimension(tolerance("H7", 22), factor=0.5)   # a diameter that counts as a radius
+simulate(lambda a, b: max(a, b), {"a": dimension(10, 0.3), "b": dimension(10, 0.3)})
+```
+
+Design to `worst_case` for one-offs and small batches; `rss` and
+`reject_rate` assume independent, centred processes at ± 3 sigma. `simulate`
+is for gaps that are not a plain sum.
 
 ## Threads and holes
 

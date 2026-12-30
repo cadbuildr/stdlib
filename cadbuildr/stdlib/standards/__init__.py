@@ -12,7 +12,8 @@ made, bought and assembled, in one place instead of hard-coded per library::
     tapped_hole(block.anchor("hole_0"), "M5", depth=10)   # hole + ScrewHole
 
 Modules: :mod:`.fits` (ISO 286 limits and fits, bearing seats, printed
-clearances), :mod:`.threads` (metric / unified threads, ISO 273 clearance,
+clearances), :mod:`.stackup` (tolerance stack-ups: worst case, RSS,
+Monte Carlo), :mod:`.threads` (metric / unified threads, ISO 273 clearance,
 counterbores, countersinks, screw lengths), :mod:`.inserts` (heat-set inserts,
 self-tapping into plastic), :mod:`.shaft_features` (DIN 6885 keys, DIN 471 /
 472 circlips), :mod:`.seals` (AS568 / ISO 3601 O-rings, gland design, Parker 5-2
@@ -91,6 +92,7 @@ from .shaft_features import (
     keyway,
 )
 from .special_threads import PipeThread, TrapezoidalThread, pipe_thread, trapezoidal
+from .stackup import Dimension, Simulation, StackUp, dimension, simulate, stack_up
 from .surface import (
     flatness_tolerance,
     general_angle_tolerance,
@@ -115,6 +117,12 @@ from .threads import (
 )
 
 __all__ = [
+    "Dimension",
+    "Simulation",
+    "StackUp",
+    "dimension",
+    "simulate",
+    "stack_up",
     "BoltCircle",
     "FlangeMismatch",
     "FlangeSpec",
