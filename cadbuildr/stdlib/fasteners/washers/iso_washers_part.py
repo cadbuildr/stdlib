@@ -66,7 +66,17 @@ class ISO7090Washer(_PlainWasher):
     """ISO 7090: d1 (bore, min), d2 (outside, max), h (nominal) from ISO
     7090:2000 Table 1 (= ISO 7089 sizes; M8: 8.4 / 16 / 1.6). The standard
     covers M5 and up. Estimated: chamfer height 0.375 h (the standard gives
-    h/4 .. h/2) at 30°."""
+    h/4 .. h/2) at 30°.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ISO7090Washer
+
+        ISO7090Washer(size="M6")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` ScrewHole at (0, 0, 1.6), facing +Z.
+    """
 
     TABLE: ClassVar[dict[str, tuple[float, float, float]]] = {
         "M5": (5.3, 10.0, 1.0), "M6": (6.4, 12.0, 1.6), "M8": (8.4, 16.0, 1.6),
@@ -94,7 +104,17 @@ class ISO7090Washer(_PlainWasher):
 )
 class DIN433Washer(_PlainWasher):
     """DIN 433-1 / ISO 7092: d1 (min), d2 (max), h from ISO 7092:2000 Table 1
-    (M3: 3.2 / 6 / 0.5; M8: 8.4 / 15 / 1.6)."""
+    (M3: 3.2 / 6 / 0.5; M8: 8.4 / 15 / 1.6).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import DIN433Washer
+
+        DIN433Washer(size="M3")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` ScrewHole at (0, 0, 1), facing +Z.
+    """
 
     TABLE: ClassVar[dict[str, tuple[float, float, float]]] = {
         "M2": (2.2, 4.5, 0.3), "M2.5": (2.7, 5.0, 0.5), "M3": (3.2, 6.0, 0.5),
@@ -131,7 +151,17 @@ class ToothLockWasher(Part):
 
     Estimated: tooth counts (DIN 6798: 9..12 for M3..M12, form J one to two
     fewer); the teeth are flat — their alternating twist (which makes the
-    free height about 2 s) is not modeled."""
+    free height about 2 s) is not modeled.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ToothLockWasher
+
+        ToothLockWasher(size="M4", form="A")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` ScrewHole at (0, 0, 0.7), facing +Z.
+    """
 
     # size: (d1, d2, s, teeth A, teeth J)
     TABLE: ClassVar[dict[str, tuple[float, float, float, int, int]]] = {

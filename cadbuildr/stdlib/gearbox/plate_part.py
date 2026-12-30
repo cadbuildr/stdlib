@@ -26,6 +26,7 @@ from cadbuildr.stdlib.gearbox.geometry import (
     PLATE_THICKNESS,
     StageGeometry,
 )
+from cadbuildr.stdlib.choices import pick
 
 BEARINGS: dict = DeepGrooveBearing.TABLE
 
@@ -52,6 +53,15 @@ class GearboxPlate(Part):
     ``mount_1`` / ``mount_2`` on the outer face (outward normal), ``outer`` /
     ``inner`` faces.
 
+    Example::
+
+        from cadbuildr.stdlib.gearbox import GearboxPlate
+
+        GearboxPlate(module=2, z_pinion=11, z_gear=33)
+
+    Other interfaces (default inputs, mm): ``hole_<n>_in`` PlaneFace (n = 1 to
+    4), facing +Z; ``hole_<n>`` ScrewHole (n = 2 to 4), facing -Z.
+
     Args:
         module: gear module of the stage.
         z_pinion: pinion (input) tooth count.
@@ -73,6 +83,7 @@ class GearboxPlate(Part):
         screw: OneOf[CLEARANCE] = "M5",
         thickness: Num(min=4, max=20, step=0.5) = PLATE_THICKNESS,
     ):
+        bearing = pick("bearing", bearing, BEARINGS)
         g = StageGeometry(
             module=float(module),
             z_pinion=int(z_pinion),

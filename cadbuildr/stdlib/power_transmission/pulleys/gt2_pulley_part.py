@@ -37,6 +37,21 @@ _PLD = 0.254  # GT2 pitch line differential: OD = pitch diameter - 2 x PLD
     example={"teeth": 20, "bore": 5, "belt_width": 6},
 )
 class GT2Pulley(Part):
+    """Toothed GT2 timing-belt pulley with flanges and a bore; set the tooth
+    count, bore and belt width.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.pulleys import GT2Pulley
+
+        GT2Pulley(teeth=20, bore=5, belt_width=6)
+
+    Interfaces (default inputs, mm): ``set_screw_0`` ScrewHole at (7.87, 0,
+    11.5), facing +X; ``set_screw_1`` ScrewHole at (0, 7.87, 11.5), facing +Y;
+    ``axis`` Bore at (0, 0, 0), facing +Z; ``bottom`` PlaneFace at (0, 0, 0),
+    facing -Z; ``top`` ScrewHole at (0, 0, 15), facing +Z.
+    """
+
     def __init__(
         self,
         teeth: Num(min=10, max=60, step=1, unit=None, integer=True) = 20,

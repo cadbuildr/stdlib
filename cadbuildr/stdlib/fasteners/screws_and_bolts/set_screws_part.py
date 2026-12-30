@@ -50,6 +50,19 @@ POINT_STANDARD = {
     example={"size": "M4", "length": 10, "point": "cup"},
 )
 class SetScrew(Fastener):
+    """Headless hex-socket grub screw with a flat, cone, dog or cup point — locks
+    a hub or collar on a shaft.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import SetScrew
+
+        SetScrew(size="M3", length=4, point="cup")
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 10),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # s = socket across flats, t = socket depth, dp = dog-point diameter,
     # dz = cup diameter (ISO 4026-4029 nominal values).
     TABLE: ClassVar[dict[str, dict[str, float]]] = {

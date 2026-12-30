@@ -30,6 +30,20 @@ from cadbuildr.stdlib.common import (
     example={"diameter": "4", "length": 20},
 )
 class DowelPin(Part):
+    """Hardened parallel pin with chamfered ends that locates two parts precisely;
+    press it into a reamed bore.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import DowelPin
+
+        DowelPin(diameter="3", length=10)
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    20), facing +Z.
+    """
+
     # nominal diameter -> end chamfer (mm)
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "2": {"d": 2.0, "c": 0.3},

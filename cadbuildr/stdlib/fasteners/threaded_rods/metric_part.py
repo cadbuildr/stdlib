@@ -20,6 +20,19 @@ from cadbuildr.stdlib.fasteners.threaded_rods.base_part import ThreadedRod
     example={"size": "M8", "length": 100},
 )
 class MetricThreadedRod(ThreadedRod):
+    """Fully-threaded metric rod — pick the size and length; the ISO coarse pitch
+    is applied automatically.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import MetricThreadedRod
+
+        MetricThreadedRod(size="M8", length=100, with_thread=True)
+
+    Interfaces (default inputs, mm): ``end_a`` ScrewTip at (0, 0, 0), facing
+    -Z; ``end_b`` ScrewTip at (0, 0, 100), facing +Z.
+    """
+
     def __init__(
         self,
         size: OneOf[ISO_COARSE_PITCH] = "M8",

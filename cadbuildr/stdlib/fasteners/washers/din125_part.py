@@ -3,6 +3,7 @@ from cadbuildr.foundation.library import OneOf, part
 from cadbuildr.foundation.interfaces import NutSeat, ScrewHole
 from cadbuildr.stdlib.common import add_axial_anchors
 from typing import ClassVar
+from cadbuildr.stdlib.choices import pick
 
 
 class Washer(Part):
@@ -42,6 +43,18 @@ class Washer(Part):
     example={"size": "M8"},
 )
 class DIN125Washer(Washer):
+    """Plain flat washer that spreads load under a bolt head or nut.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import DIN125Washer
+
+        DIN125Washer(size="M6")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` ScrewHole at (0, 0, 1.6), facing +Z.
+    """
+
     DIN_SPECS: ClassVar[dict[str, dict[str, float]]] = {
         "M1.6": {"outer_diameter": 4, "inner_radius": 1.7 / 2, "thickness": 0.3},
         "M2": {"outer_diameter": 5, "inner_radius": 2.2 / 2, "thickness": 0.3},
@@ -66,6 +79,7 @@ class DIN125Washer(Washer):
         """Args:
         size: metric size the washer fits (outer diameter, bore and thickness from ``DIN_SPECS``).
         """
+        size = pick("size", size, self.DIN_SPECS)
         if size not in self.DIN_SPECS:
             raise ValueError(f"Size '{size}' not found in DIN specifications.")
 

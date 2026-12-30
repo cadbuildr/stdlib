@@ -22,6 +22,7 @@ from cadbuildr.stdlib.gearbox.plate_part import GearboxPlate
 from cadbuildr.stdlib.gearbox.spacer_part import Spacer
 from cadbuildr.stdlib.power_transmission.gears.spur_gear_part import SpurGear
 from cadbuildr.stdlib.power_transmission.shafts.base_part import Shaft
+from cadbuildr.stdlib.choices import pick
 
 BEARINGS: dict = STAGE_BEARINGS
 
@@ -43,6 +44,12 @@ class GearStage(Assembly):
     ``input_axis`` / ``output_axis`` (+Z along each shaft on plate A's outer
     face), ``face_a`` / ``face_b`` (outer plate faces, outward normals).
 
+    Example::
+
+        from cadbuildr.stdlib.gearbox import GearStage
+
+        GearStage(module=2, z_pinion=11, z_gear=33)
+
     Args:
         module: gear module (drives both gears and the plates' centre distance).
         z_pinion: input pinion tooth count.
@@ -57,6 +64,7 @@ class GearStage(Assembly):
         z_gear: Num(min=8, max=120, step=1, integer=True, unit=None) = 33,
         bearing: OneOf[BEARINGS] = "608",
     ):
+        bearing = pick("bearing", bearing, BEARINGS)
         g = StageGeometry(
             module=float(module),
             z_pinion=int(z_pinion),

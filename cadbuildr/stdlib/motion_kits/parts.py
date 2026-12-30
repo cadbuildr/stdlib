@@ -45,6 +45,7 @@ from cadbuildr.stdlib.common import oriented_rectangle_shape
 from cadbuildr.stdlib.linear_motion.linear_bearings.lm_bearing_part import (
     LinearBearing,
 )
+from cadbuildr.stdlib.choices import pick
 
 PLATE_COLOR = "#3f6fb5"  # anodised aluminium plates
 CARRIAGE_COLOR = "#d08a2e"
@@ -164,6 +165,21 @@ class RodEndPlate(Part):
     (``motor=True``: boss hole + 4 tapped holes on the outer face) or a 608
     bearing seat for the lead screw end (``motor=False``).
 
+    Example::
+
+        from cadbuildr.stdlib.motion_kits.parts import RodEndPlate
+
+        RodEndPlate(rod="8", spacing=80, thickness=10)
+
+    Interfaces (default inputs, mm): ``rod_hole_a`` RodHole at (0, -40, 30),
+    facing +X; ``foot_hole_a`` ScrewHole at (20, -40, 8), facing +Z;
+    ``foot_nut_a`` ScrewHole at (20, -40, 0), facing -Z; ``rail_seat_a``
+    PlaneFace at (0, -40, 0), facing -Z; ``rod_hole_b`` RodHole at (0, 40, 30),
+    facing +X; ``foot_hole_b`` ScrewHole at (20, 40, 8), facing +Z;
+    ``foot_nut_b`` ScrewHole at (20, 40, 0), facing -Z; ``rail_seat_b``
+    PlaneFace at (0, 40, 0), facing -Z; ``motor_face`` NemaFace at (0, 0, 30),
+    facing -X; ``motor_hole_<n>`` ScrewHole (n = 0 to 3), facing +X.
+
     Args:
         rod: smooth rod diameter (mm); bearings are the matching LMxUU.
         spacing: distance between the two rod axes.
@@ -186,6 +202,7 @@ class RodEndPlate(Part):
         nema: OneOf[NEMA] = "NEMA17",
         lightening: bool = True,
     ):
+        nema = pick("nema", nema, NEMA)
         r = _check_rod(rod)
         d, t, s = r["d"], float(thickness), float(spacing)
         m = NEMA[nema]
@@ -331,6 +348,16 @@ class Carriage(Part):
     on top whose slot holds the belt run of 20T GT2 pulleys centred on
     ``y = 0`` (``belt_clamp`` anchor).
 
+    Example::
+
+        from cadbuildr.stdlib.motion_kits.parts import Carriage
+
+        Carriage(rod="8", spacing=80, length=70)
+
+    Other interfaces (default inputs, mm): ``bearing_pocket_1`` BearingPocket
+    at (-35, 40, 0), facing +X; ``bearing_pocket_<n>`` BearingPocket (n = 2 to
+    3), facing -X; ``mount_hole_<n>`` ScrewHole (n = 0 to 3), facing +Z.
+
     Args:
         rod: smooth rod diameter (mm); bearings are the matching LMxUU.
         spacing: distance between the two rod axes.
@@ -405,6 +432,22 @@ class GantryCarriage(Part):
     ``z = X_ROD_Z``; both side faces (``y = -+width/2``) carry two M5 holes
     ``SIDE_HOLE_X`` either side of centre at the X rod height, for a
     :class:`MotorMount`.
+
+    Example::
+
+        from cadbuildr.stdlib.motion_kits.parts import GantryCarriage
+
+        GantryCarriage(rod="8", spacing=60, length=90)
+
+    Other interfaces (default inputs, mm): ``bearing_pocket_<n>`` BearingPocket
+    (n = 0 to 1), facing +X; ``bearing_pocket_<n>`` BearingPocket (n = 2 to 3),
+    facing -X; ``nut_face`` PlaneFace at (-45, 0, 0), facing -X;
+    ``nut_hole_<n>`` ScrewHole (n = 0 to 3), facing -X; ``side_face_p``
+    PlaneFace at (0, 46.5, 24), facing +Y; ``side_hole_p0`` ScrewHole at (-15,
+    46.5, 24), facing +Y; ``side_hole_p1`` ScrewHole at (15, 46.5, 24), facing
+    +Y; ``side_face_n`` PlaneFace at (0, -46.5, 24), facing -Y;
+    ``side_hole_n0`` ScrewHole at (-15, -46.5, 24), facing -Y; ``side_hole_n1``
+    ScrewHole at (15, -46.5, 24), facing -Y.
 
     Args:
         rod: Y rod diameter (mm); bearings are the matching LMxUU.
@@ -489,6 +532,17 @@ class MotorMount(Part):
     heads), shaft up through the boss hole. With ``motor=False`` the
     horizontal leg has an M5 hole on that axis for an idler pulley instead.
 
+    Example::
+
+        from cadbuildr.stdlib.motion_kits.parts import MotorMount
+
+        MotorMount(nema="NEMA17", thickness=5, height=32.5)
+
+    Interfaces (default inputs, mm): ``mount_face`` PlaneFace at (0, 0, 10),
+    facing -X; ``mount_screw_<n>`` ScrewHole (n = 0 to 1), facing +X;
+    ``motor_face`` NemaFace at (33.15, 0, 27.5), facing -Z; ``motor_hole_<n>``
+    ScrewHole (n = 0 to 3), facing +Z.
+
     Args:
         nema: NEMA frame size (``StepperMotor.TABLE``).
         thickness: plate thickness of both legs.
@@ -506,6 +560,7 @@ class MotorMount(Part):
         height: Num(min=25, max=80, step=0.5) = 32.5,
         motor: bool = True,
     ):
+        nema = pick("nema", nema, NEMA)
         m = NEMA[nema]
         t, H = float(thickness), float(height)
         if H < t + 15:

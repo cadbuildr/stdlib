@@ -17,6 +17,10 @@ pip install cadbuildr-stdlib
 from cadbuildr.foundation import show
 from cadbuildr.stdlib.fasteners import DIN912Screw
 from cadbuildr.stdlib.examples import rack_and_pinion
+from cadbuildr.stdlib.power_transmission.drives import MotorBeltDrive
+
+# A stepper, two GT2 pulleys and the belt between them, placed and checked
+show(MotorBeltDrive(motor="NEMA17", teeth_driver=20, teeth_driven=60, center_distance=120))
 
 show(DIN912Screw(size="M8", length=30))
 show(rack_and_pinion(angle=0.5))

@@ -8,6 +8,7 @@ from typing import Optional
 from cadbuildr.foundation.interfaces import BearingFace
 from cadbuildr.foundation.library import OneOf, part
 from cadbuildr.stdlib.common import BLACK_OXIDE, add_axial_anchors
+from cadbuildr.stdlib.choices import pick
 
 
 @part(
@@ -20,6 +21,18 @@ from cadbuildr.stdlib.common import BLACK_OXIDE, add_axial_anchors
     example={"model": "LM8UU"},
 )
 class LinearBearing(Part):
+    """Closed-type linear ball bushing for round rod (LMxUU series sizing).
+
+    Example::
+
+        from cadbuildr.stdlib.motion_kits.parts import LinearBearing
+
+        LinearBearing(model="LM8UU")
+
+    Interfaces (default inputs, mm): ``end_a`` BearingFace at (0, 0, 0), facing
+    -Z; ``end_b`` BearingFace at (0, 0, 24), facing +Z.
+    """
+
     # bore (d), outer diameter (D), length (L)
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "LM6UU": {"d": 6.0, "D": 12.0, "L": 19.0},
@@ -46,6 +59,9 @@ class LinearBearing(Part):
         rod: rod diameter; when given it picks the model (``"8"`` -> LM8UU), so
             one ``rod`` input can drive rods, plates and their bearings.
         """
+        model = pick("model", model, self.TABLE)
+        if rod is not None:
+            rod = pick("rod", rod, self.BY_ROD)
         if rod is not None:
             key = f"{float(rod):g}" if not isinstance(rod, str) else rod
             if key not in self.BY_ROD:

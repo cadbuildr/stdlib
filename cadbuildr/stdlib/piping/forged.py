@@ -233,6 +233,15 @@ class _SocketWeldFitting(ForgedBase):
 class SocketWeldElbow(_SocketWeldFitting):
     """ASME B16.11 class 3000 socket-weld elbow.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import SocketWeldElbow
+
+        SocketWeldElbow(nps="1", angle=90)
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -23.6), facing
+    -Z; ``end_b`` PipeEnd at (23.6, 0, 0), facing +X.
+
     Args:
         nps: nominal pipe size (1/2 - 4).
         angle: 90 or 45.
@@ -253,6 +262,16 @@ class SocketWeldElbow(_SocketWeldFitting):
 class SocketWeldTee(_SocketWeldFitting):
     """ASME B16.11 class 3000 socket-weld equal tee.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import SocketWeldTee
+
+        SocketWeldTee(nps="1")
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -23.6), facing
+    -Z; ``end_b`` PipeEnd at (0, 0, 23.6), facing +Z; ``branch`` PipeEnd at
+    (23.6, 0, 0), facing +X.
+
     Args:
         nps: nominal pipe size (1/2 - 4).
     """
@@ -270,6 +289,15 @@ class SocketWeldTee(_SocketWeldFitting):
 )
 class SocketWeldCoupling(_SocketWeldFitting):
     """ASME B16.11 class 3000 socket-weld full coupling.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import SocketWeldCoupling
+
+        SocketWeldCoupling(nps="1")
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -8.1), facing
+    -Z; ``end_b`` PipeEnd at (0, 0, 8.1), facing +Z.
 
     Args:
         nps: nominal pipe size (1/2 - 4).
@@ -352,6 +380,15 @@ class _ThreadedFitting(ForgedBase):
 class ThreadedElbow(_ThreadedFitting):
     """ASME B16.11 class 3000 threaded elbow.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import ThreadedElbow
+
+        ThreadedElbow(nps="1", angle=90)
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -27.21),
+    facing -Z; ``end_b`` PipeEnd at (27.21, 0, 0), facing +X.
+
     Args:
         nps: nominal pipe size (1/2 - 4).
         angle: 90 or 45.
@@ -372,6 +409,16 @@ class ThreadedElbow(_ThreadedFitting):
 class ThreadedTee(_ThreadedFitting):
     """ASME B16.11 class 3000 threaded equal tee.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import ThreadedTee
+
+        ThreadedTee(nps="1")
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -27.21),
+    facing -Z; ``end_b`` PipeEnd at (0, 0, 27.21), facing +Z; ``branch``
+    PipeEnd at (27.21, 0, 0), facing +X.
+
     Args:
         nps: nominal pipe size (1/2 - 4).
     """
@@ -389,6 +436,15 @@ class ThreadedTee(_ThreadedFitting):
 )
 class ThreadedCoupling(_ThreadedFitting):
     """ASME B16.11 class 3000 threaded full coupling.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import ThreadedCoupling
+
+        ThreadedCoupling(nps="1")
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -13.21),
+    facing -Z; ``end_b`` PipeEnd at (0, 0, 13.21), facing +Z.
 
     Args:
         nps: nominal pipe size (1/2 - 4).
@@ -408,6 +464,15 @@ class ThreadedCoupling(_ThreadedFitting):
 class ThreadedUnion(ForgedBase):
     """MSS SP-83 class 3000 threaded union (laying length ``L``, nut ``N``
     across flats), modelled as one body: female end, nut, male end.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import ThreadedUnion
+
+        ThreadedUnion(nps="1")
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -14.21),
+    facing -Z; ``end_b`` PipeEnd at (0, 0, 14.21), facing +Z.
 
     Args:
         nps: nominal pipe size (1/2 - 3).

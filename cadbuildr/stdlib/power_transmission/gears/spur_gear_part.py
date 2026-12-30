@@ -135,6 +135,19 @@ def spur_gear_outline(
     example={"module": 1, "teeth": 20, "face_width": 6, "bore": 5},
 )
 class SpurGear(Part):
+    """Parametric spur gear by module and tooth count, with a central bore.
+    Involute teeth (20° pressure angle) with a little backlash, so gears placed
+    by mesh_gears() do not overlap.
+
+    Example::
+
+        from cadbuildr.stdlib.gearbox.stage import SpurGear
+
+        SpurGear(module=1, teeth=12, face_width=6, bore=5)
+
+    Interfaces (default inputs, mm): ``axis`` Bore at (0, 0, 0), facing +Z.
+    """
+
     def __init__(
         self,
         module: Num(min=0.5, max=3, step=0.5) = 1,

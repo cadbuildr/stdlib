@@ -90,6 +90,15 @@ class BlindRivet(Part):
     ranges to the manufacturer; this is the usual catalogue rule); the
     mandrel head is a d x 0.8 dm cylinder under the sleeve; ISO 15983 head
     and mandrel sizes are taken equal to ISO 15977.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import BlindRivet
+
+        BlindRivet(diameter="3.2", length=8, series="ISO 15977")
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 10),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
     """
 
     # d: (dk max, k max, dm max, p min, hole min)
@@ -177,7 +186,17 @@ class SolidRivet(Part):
     l - 1.3 d`` for a round closing head.
 
     Estimated: no under-head fillet; the grip rule above is the usual
-    DIN 101 guidance for a snap closing head."""
+    DIN 101 guidance for a snap closing head.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import SolidRivet
+
+        SolidRivet(diameter="4", length=12, head="round")
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 12),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
 
     # d: (dk round, k round, dk csk, k csk, hole)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float, float]]] = {

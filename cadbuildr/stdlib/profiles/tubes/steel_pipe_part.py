@@ -32,6 +32,12 @@ class SteelPipe(Part):
     ``weld_a`` / ``weld_b`` (same poses as the ends;
     ``PortEnd(kind="weld", size=OD)``).
 
+    Example::
+
+        from cadbuildr.stdlib.profiles.tubes import SteelPipe
+
+        SteelPipe(size="1", schedule="40")
+
     Args:
         size: nominal pipe size (NPS).
         schedule: wall schedule.

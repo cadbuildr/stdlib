@@ -64,6 +64,16 @@ FRAME_MOUNTS = {
 class GoBildaMotorFrame(Assembly):
     """A goBILDA channel frame with a stepper on a face-tapped mount and a hub.
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaMotorFrame
+
+        GoBildaMotorFrame(
+            channel="1120-0005-0144",
+            leg="1120-0003-0096",
+            motor_mount="1700-0016-0017",
+        )
+
     Args:
         channel: goBILDA 1120 U-channel part number of the main beam.
         leg: part number of the channel bolted across the beam's side wall.
@@ -119,6 +129,12 @@ DRIVE_CHANNELS = {
 )
 class GoBildaDriveModule(Assembly):
     """A channel with a Yellow Jacket motor + hub and a bearing-carried REX axle.
+
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaDriveModule
+
+        GoBildaDriveModule(motor="5203-2402-0005")
 
     Args:
         channel: goBILDA 1120 U-channel part number.

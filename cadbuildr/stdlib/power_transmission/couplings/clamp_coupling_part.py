@@ -24,6 +24,19 @@ from cadbuildr.stdlib.common import ALUMINIUM, add_axial_anchors
     example={"bore_a": 5, "bore_b": 8, "length": 25},
 )
 class ClampCoupling(Part):
+    """Aluminium clamping coupling with a stepped bore for two shaft diameters and
+    a clamp slit at each end.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.basics import ClampCoupling
+
+        ClampCoupling(bore_a=5, bore_b=8, length=25)
+
+    Interfaces (default inputs, mm): ``bore_a_stop`` Bore at (0, 0, 12.5),
+    facing -Z; ``bore_b_stop`` Bore at (0, 0, 12.5), facing +Z.
+    """
+
     def __init__(
         self,
         bore_a: Num(min=3, max=12, step=1) = 5,

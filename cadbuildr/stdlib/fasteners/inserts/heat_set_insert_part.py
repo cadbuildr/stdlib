@@ -38,6 +38,19 @@ from cadbuildr.stdlib.standards.inserts import HEAT_SET_INSERTS
     example={"size": "M3"},
 )
 class HeatSetInsert(Part):
+    """Knurled brass insert melted into a 3D-printed pocket to give plastic a
+    metal thread; sits flush with the face.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import HeatSetInsert
+
+        HeatSetInsert(size="M3", with_thread=False, variant="standard")
+
+    Interfaces (default inputs, mm): ``seat`` InsertBody at (0, 0, 5.7), facing
+    +Z; ``top`` ScrewHole at (0, 0, 5.7), facing +Z.
+    """
+
     # od = outer (knurl) diameter, l = length, hole = pocket diameter in
     # printed plastic: the default-vendor (CNC Kitchen [S42]) standard rows of
     # cadbuildr.stdlib.standards.inserts, the one insert table.

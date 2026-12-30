@@ -12,6 +12,7 @@ from cadbuildr.stdlib.fasteners.base import Fastener
 from cadbuildr.foundation.library import Num, OneOf, part
 from typing import ClassVar
 import math
+from cadbuildr.stdlib.choices import pick
 
 
 class Screw(Fastener):
@@ -137,6 +138,18 @@ class Screw(Fastener):
     example={"size": "M8", "length": 30},
 )
 class DIN912Screw(Screw):
+    """Hex-socket (Allen) cap-head screw with a modeled ISO metric thread.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import DIN912Screw
+
+        DIN912Screw(size="M6", length=20)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 30),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # Class constant: dimension table
     # ISO 4762: head_diameter = dk, head_height = k, hexagon_width = s,
     # hexagon_depth = t (min socket depth).
@@ -245,6 +258,7 @@ class DIN912Screw(Screw):
         length: nominal length under the head.
         with_thread: model the helical thread (slower to render).
         """
+        size = pick("size", size, self.dimension_table)
         if size not in self.dimension_table:
             raise ValueError(f"Size '{size}' not found in dimension table.")
 

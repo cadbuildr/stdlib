@@ -75,6 +75,21 @@ class ExtensionSpring(Part):
     ``initial_tension``, not geometry); the loop is joined to the body by a
     straight riser of length R at the body's end point, not a bent
     transition; wire tensile strength from ``standards.materials``.
+
+    Example::
+
+        from cadbuildr.stdlib.springs import ExtensionSpring
+
+        ExtensionSpring(
+            wire_diameter=1.0,
+            mean_diameter=8.0,
+            body_coils=20,
+            hook="german",
+        )
+
+    Interfaces (default inputs, mm): ``hook_a`` PivotHole at (0, 0, 0), facing
+    +Y; ``hook_b`` PivotHole at (0, 0, 36.48), facing +Y; ``axis`` Bore at (0,
+    0, 0), facing +Z.
     """
 
     WIRES: ClassVar = SPRING_WIRES

@@ -227,6 +227,16 @@ class RigidCoupling(_CouplingMeta, BomMixin, Part):
     Estimated: OD / length / torque per size (typical Ruland MCC / MSC
     rows); 0.5 mm chamfers; clamp slit 0.5 mm.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import RigidCoupling
+
+        RigidCoupling(size="20", bore_a=5, bore_b=8, style="clamp")
+
+    Other interfaces (default inputs, mm): ``clamp_a_seat`` ScrewHole at (6.25,
+    2.85, 7.5), facing +Y; ``clamp_b_seat`` ScrewHole at (7, 2.85, 22.5),
+    facing +Y.
+
     Args:
         size: outside diameter series.
         bore_a: bore at z = 0.
@@ -310,6 +320,16 @@ class BellowsCoupling(_CouplingMeta, BomMixin, Part):
     Estimated: OD / length / convolution count / torque per size (typical
     Ruland MBC rows); bellows wall 0.3 mm, convolution depth 0.3 x OD/2; hub
     length 0.3 L.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import BellowsCoupling
+
+        BellowsCoupling(size="20", bore_a=6.35, bore_b=8)
+
+    Other interfaces (default inputs, mm): ``clamp_a_seat`` ScrewHole at (6.59,
+    2.85, 4.8), facing +Y; ``clamp_b_seat`` ScrewHole at (-7, 2.85, 27.2),
+    facing +Y.
 
     Args:
         size: outside diameter series.
@@ -404,6 +424,16 @@ class JawHub(BomMixin, Part):
     Estimated: 3 jaws of 40 deg, jaw inner radius (max bore / 2 + 1.5),
     set screw size; no jaw crowning.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import JawHub
+
+        JawHub(size="L070", bore=12)
+
+    Other interfaces (default inputs, mm): ``set_screw_0`` ScrewHole at (8.63,
+    14.94, 10.45); ``back`` PlaneFace at (0, 0, 0), facing -Z; ``jaw_base``
+    CouplingFace at (0, 0, 20.9), facing +Z.
+
     Args:
         size: L-series size.
         bore: bore diameter.
@@ -462,6 +492,15 @@ class JawSpider(BomMixin, Part):
     Estimated: leg width 20 deg, ring inner radius (max bore / 2 + 0.5),
     legs stop 0.5 mm inside the OD.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import JawSpider
+
+        JawSpider(size="L070")
+
+    Interfaces (default inputs, mm): ``side_a`` CouplingSeat at (0, 0, 0),
+    facing -Z; ``side_b`` CouplingSeat at (0, 0, 9), facing +Z.
+
     Args:
         size: L-series size.
     """
@@ -513,6 +552,12 @@ def _named(p, name: str):
 class JawCoupling(_CouplingMeta, Assembly):
     """Jaw coupling: hub A grounded (bore at its back face), spider on its
     jaws, hub B on the spider clocked 60 deg so the jaws interleave.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import JawCoupling
+
+        JawCoupling(size="L070", bore_a=12, bore_b=14)
 
     Args:
         size: L-series size.
@@ -575,6 +620,15 @@ class OldhamHub(BomMixin, Part):
 
     Estimated: tongue width 0.3 D, height 0.3 x disc thickness; disc 0.28 L.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import OldhamHub
+
+        OldhamHub(size="20", bore=8)
+
+    Other interfaces (default inputs, mm): ``clamp_seat`` ScrewHole at (7,
+    2.85, 3.28), facing +Y; ``face`` CouplingFace at (0, 0, 9.36), facing +Z.
+
     Args:
         size: outside diameter series.
         bore: bore diameter.
@@ -626,6 +680,15 @@ class OldhamDisc(BomMixin, Part):
     """Disc z 0 .. disc; slot across X on the bottom face, across Y on top.
 
     Estimated: slot clearance 0.1 mm, slot depth tongue + 0.2.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import OldhamDisc
+
+        OldhamDisc(size="20")
+
+    Interfaces (default inputs, mm): ``side_a`` CouplingSeat at (0, 0, 0),
+    facing -Z; ``side_b`` CouplingSeat at (0, 0, 7.28), facing +Z.
 
     Args:
         size: outside diameter series.
@@ -688,6 +751,12 @@ class OldhamDisc(BomMixin, Part):
 class OldhamCoupling(_CouplingMeta, Assembly):
     """Oldham coupling (hub tongues seat 0.2 mm short of the slot floors).
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import OldhamCoupling
+
+        OldhamCoupling(size="20", bore_a=6.35, bore_b=8)
+
     Args:
         size: outside diameter series.
         bore_a: hub A bore.
@@ -748,6 +817,15 @@ class DiscHub(BomMixin, Part):
     X, 2 head-relief pockets on Y.
 
     Estimated: bolt circle 0.72 D, relief depth 0.6 x screw, clamp length 0.6 lh.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import DiscHub
+
+        DiscHub(size="25", bore=8)
+
+    Other interfaces (default inputs, mm): ``clamp_seat`` ScrewHole at (8.25,
+    2.85, 3.93), facing +Y.
 
     Args:
         size: outside diameter series.
@@ -817,6 +895,15 @@ class DiscPack(BomMixin, Part):
     Estimated: pack 0.8 mm (several 0.1-0.2 mm laminations), inner
     diameter 0.45 D.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import DiscPack
+
+        DiscPack(size="25")
+
+    Interfaces (default inputs, mm): ``side_a`` CouplingSeat at (0, 0, 0),
+    facing -Z; ``side_b`` CouplingSeat at (0, 0, 0.8), facing +Z.
+
     Args:
         size: outside diameter series.
     """
@@ -864,6 +951,12 @@ class DiscPack(BomMixin, Part):
 )
 class DiscCoupling(_CouplingMeta, Assembly):
     """Disc coupling.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import DiscCoupling
+
+        DiscCoupling(size="25", bore_a=8, bore_b=8)
 
     Args:
         size: outside diameter series.

@@ -4,6 +4,7 @@ from cadbuildr.foundation.interfaces import NutSeat
 from cadbuildr.stdlib.common import add_axial_anchors
 from typing import ClassVar
 import math
+from cadbuildr.stdlib.choices import pick
 
 
 @part(
@@ -17,6 +18,22 @@ import math
     example={"size": "M8"},
 )
 class HexNut(Part):
+    """Hexagonal nut, DIN 934 / ISO 4032.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import HexNut
+
+        HexNut(size="M6", with_thread=True)
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+
+    Args:
+        size: metric size, for example ``"M6"``.
+        with_thread: model the thread; False leaves a plain bore.
+    """
+
     # ISO 4032: width_across_flats = s, thickness = m (max).
     dimension_table: ClassVar[dict[str, dict[str, float]]] = {
         "M2": {
@@ -100,6 +117,7 @@ class HexNut(Part):
     }
 
     def __init__(self, size: OneOf[dimension_table] = "M6", with_thread: bool = True):
+        size = pick("size", size, self.dimension_table)
         self.size = size
         self.with_thread = with_thread
 

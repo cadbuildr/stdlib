@@ -32,6 +32,19 @@ _THREAD_LABEL = {"with_thread": {"label": "Modeled thread"}}
     example={"size": "M8"},
 )
 class ThinNut(HexNut):
+    """Reduced-height (jam) hex nut, used as a locknut or where clearance is
+    tight.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ThinNut
+
+        ThinNut(size="M6", with_thread=True)
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
+
     dimension_table: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {
             "width_across_flats": 5.5,
@@ -96,6 +109,19 @@ class ThinNut(HexNut):
     example={"size": "M8"},
 )
 class NylonLockNut(HexNut):
+    """Hex nut with a taller body carrying a nylon insert that resists loosening
+    under vibration.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import NylonLockNut
+
+        NylonLockNut(size="M6", with_thread=True)
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
+
     dimension_table: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {
             "width_across_flats": 5.5,
@@ -184,6 +210,19 @@ class _BoredNut(Part):
     example={"size": "M6"},
 )
 class SquareNut(_BoredNut):
+    """Four-flat square nut, often dropped into channels or held against a flat to
+    stop it turning.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import SquareNut
+
+        SquareNut(size="M6", with_thread=True)
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
+
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M4": {"w": 7.0, "m": 3.2, "p": 0.7},
         "M5": {"w": 8.0, "m": 4.0, "p": 0.8},
@@ -215,6 +254,18 @@ class SquareNut(_BoredNut):
     example={"size": "M6"},
 )
 class WingNut(_BoredNut):
+    """Round-body nut with two upright wings for hand tightening without a tool.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import WingNut
+
+        WingNut(size="M6", with_thread=True)
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
+
     # body_d = round body diameter, m = body thickness, wing_l/h/t = wing length/height/thickness
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M4": {

@@ -88,6 +88,20 @@ def _drill(part_, anchor, radius, depth):
     example={"series": "MGN12", "length": 300},
 )
 class LinearRail(Part):
+    """Profile linear guide rail with counterbored mounting holes at the series
+    pitch; an MGN carriage runs along it.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.motion import LinearRail
+
+        LinearRail(series="MGN12", length=300)
+
+    Interfaces (default inputs, mm): ``datum`` RailTrack at (0, 0, 0), facing
+    +Z; ``bottom`` PlaneFace at (0, 0, 150), facing -X; ``mount_hole_<n>``
+    ScrewHole (n = 0 to 11), facing +X.
+    """
+
     def __init__(
         self,
         series: OneOf[MGN_SERIES] = "MGN12",
@@ -165,6 +179,20 @@ class LinearRail(Part):
     example={"series": "MGN12", "block": "H"},
 )
 class RailCarriage(Part):
+    """Ball-recirculating carriage block for an MGN rail with four tapped mounting
+    holes on top; runs along the rail on a slider joint.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.motion import RailCarriage
+
+        RailCarriage(series="MGN12", block="H")
+
+    Interfaces (default inputs, mm): ``datum`` RailBlock at (0, 0, 0), facing
+    +Z; ``top`` PlaneFace at (13, 0, 0), facing +X; ``mount_hole_<n>``
+    ScrewHole (n = 0 to 3), facing +X.
+    """
+
     def __init__(self, series: OneOf[MGN_SERIES] = "MGN12", block: Block = "H"):
         """Args:
         series: rail size the carriage runs on (``MGN_SERIES`` key).

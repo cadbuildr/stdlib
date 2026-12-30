@@ -6,6 +6,7 @@ from cadbuildr.foundation import Part, Sketch, Point, Circle, Extrusion
 from cadbuildr.foundation.interfaces import RodAxis, RodEnd
 from cadbuildr.foundation.library import Num, OneOf, part
 from cadbuildr.stdlib.common import STEEL, add_axial_anchors
+from cadbuildr.stdlib.choices import pick
 
 
 @part(
@@ -18,6 +19,20 @@ from cadbuildr.stdlib.common import STEEL, add_axial_anchors
     example={"diameter": "8", "length": 250},
 )
 class SmoothRod(Part):
+    """Ground and hardened round rod for linear motion — the rail an LMxUU bearing
+    slides along.
+
+    Example::
+
+        from cadbuildr.stdlib.linear_motion.smooth_rods.smooth_rod_part import SmoothRod
+
+        SmoothRod(diameter="8", length=300)
+
+    Interfaces (default inputs, mm): ``end_a`` RodEnd at (0, 0, 0), facing -Z;
+    ``end_b`` RodEnd at (0, 0, 250), facing +Z; ``axis`` RodAxis at (0, 0, 0),
+    facing +Z.
+    """
+
     # nominal diameter -> the LMxUU bearing that rides it (LinearBearing.TABLE key)
     TABLE: ClassVar[dict[str, dict]] = {
         "6": {"d": 6.0, "bearing": "LM6UU"},
@@ -36,6 +51,7 @@ class SmoothRod(Part):
         diameter: rod diameter in mm (a ``TABLE`` key; numbers are accepted too).
         length: cut length, end to end.
         """
+        diameter = pick("diameter", diameter, self.TABLE)
         self.diameter = float(diameter)
         self.length = length
         s = Sketch(self.xy())

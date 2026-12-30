@@ -10,6 +10,7 @@ from cadbuildr.foundation.library import OneOf, part
 
 from cadbuildr.stdlib.interfaces import Port
 from cadbuildr.stdlib.standards.flanges import flange, flange_designations
+from cadbuildr.stdlib.choices import pick
 
 from ._profile import STEEL, revolve
 
@@ -54,6 +55,12 @@ class Flange(Part):
     ``Port(kind="weld", size=pipe OD)``), ``bolt_<i>`` (plate face under
     each nut, +Z toward the gasket; ``ScrewHole``).
 
+    Example::
+
+        from cadbuildr.stdlib.fittings import Flange
+
+        Flange(designation="EN 1092-1 DN25 PN16")
+
     Args:
         designation: flange standard, size and class.
         blind: no bore (blind flange envelope).
@@ -64,6 +71,7 @@ class Flange(Part):
         designation: OneOf[DESIGNATIONS] = "EN 1092-1 DN25 PN16",
         blind: bool = False,
     ):
+        designation = pick("designation", designation, DESIGNATIONS)
         f = flange(designation)
         self.spec = f
         L = f.length

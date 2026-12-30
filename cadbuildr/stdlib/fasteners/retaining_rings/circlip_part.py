@@ -99,6 +99,20 @@ class _Circlip(Part):
     example={"size": "8"},
 )
 class ExternalCirclip(_Circlip):
+    """Spring-steel retaining ring that snaps into a shaft groove to stop a
+    bearing, gear or pulley sliding along the shaft.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners.retaining_rings import ExternalCirclip
+
+        ExternalCirclip(size="8")
+
+    Interfaces (default inputs, mm): ``axis`` Bore at (0, 0, 0), facing +Z;
+    ``bottom`` PlaneFace at (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0,
+    0.8), facing +Z.
+    """
+
     def __init__(self, size: OneOf[DIN471] = "8"):
         """Args:
         size: shaft diameter (thickness, groove and section from ``DIN471``).
@@ -115,6 +129,20 @@ class ExternalCirclip(_Circlip):
     example={"size": "22"},
 )
 class InternalCirclip(_Circlip):
+    """Spring-steel retaining ring that snaps into a bore groove to hold a bearing
+    in its housing.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners.retaining_rings import InternalCirclip
+
+        InternalCirclip(size="22")
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``bottom`` PlaneFace at (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0,
+    1), facing +Z.
+    """
+
     def __init__(self, size: OneOf[DIN472] = "22"):
         """Args:
         size: bore diameter (thickness, groove and section from ``DIN472``).

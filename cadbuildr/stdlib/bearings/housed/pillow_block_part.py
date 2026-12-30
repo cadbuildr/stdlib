@@ -29,6 +29,20 @@ HOUSING_GREY = "#8d939a"
     example={"model": "KP08"},
 )
 class PillowBlock(Part):
+    """Two-bolt pillow block: an insert bearing in a cast housing that carries a
+    shaft parallel to the mounting face (lead-screw end supports).
+
+    Example::
+
+        from cadbuildr.stdlib.bearings import PillowBlock
+
+        PillowBlock(model="KP08")
+
+    Interfaces (default inputs, mm): ``bottom`` PlaneFace at (0, 0, 0), facing
+    -Z; ``axis`` Bore at (0, 0, 15), facing +Y; ``mount_hole_<n>`` ScrewHole (n
+    = 0 to 1), facing +Z.
+    """
+
     # d = bore, L = length, J = bolt spacing, A = width (along the shaft),
     # H = overall height, H1 = shaft centre height, N = bolt hole, bolt = screw size
     TABLE: ClassVar[dict[str, dict]] = {

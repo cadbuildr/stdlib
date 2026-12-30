@@ -27,6 +27,12 @@ class RoundTube(Part):
 
     Anchors: ``end_a`` / ``end_b`` on the end faces and ``axis`` at the origin
     (+Z along the tube), the base for :meth:`radial_anchor`.
+
+    Example::
+
+        from cadbuildr.stdlib.profiles.tubes import RoundTube
+
+        RoundTube(outer_diameter=26.9, wall=2.3)
     """
 
     def __init__(

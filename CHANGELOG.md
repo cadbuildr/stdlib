@@ -7,12 +7,26 @@ earlier releases are listed on PyPI.
 
 ## [Unreleased]
 
+## [0.6.7] - 2026-12-30
+
 ### Added
 
+- `cadbuildr.stdlib.choices`: `pick(name, value, valid)` returns a valid value
+  or raises `UnknownChoice` (a `ValueError` and a `KeyError`) that names the
+  closest valid values and lists them. A number and its text are the same
+  choice.
+- Every part and assembly docstring has a runnable example, its frame and its
+  interface names, and every input a description with its unit.
 - Tolerance stack-ups in `cadbuildr.stdlib.standards`: `stack_up` gives the
   worst case, the RSS range, the reject rate and which dimension to tighten;
   `dimension` takes ± limits, an ISO 286 zone or the ISO 2768-1 default;
   `simulate` samples a gap that is not a plain sum.
+
+### Changed
+
+- A size, model or thread outside its table is refused with the closest valid
+  values and the whole list; an unknown part number names the closest ones.
+- The quick starts begin with a whole assembly (`MotorBeltDrive`).
 
 ## [0.6.6] - 2026-12-27
 

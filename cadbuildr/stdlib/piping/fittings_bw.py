@@ -89,6 +89,15 @@ class Elbow(PipingPart):
     """ASME B16.9 butt-weld elbow. Inlet ``end_a`` at the origin (flow +Z),
     bending toward +X in the XZ plane about a centre at (R, 0, tangent).
 
+    Example::
+
+        from cadbuildr.stdlib.piping import Elbow
+
+        Elbow(nps="2", angle=90, radius="LR")
+
+    Other interfaces (default inputs, mm): ``end_b`` PipeEnd at (76.2, 0,
+    76.2), facing +X.
+
     Args:
         nps: nominal pipe size.
         angle: 90 or 45 (degrees).
@@ -175,6 +184,12 @@ class Tee(PipingPart):
     """ASME B16.9 tee: run along Z (``end_a`` at z=-C, ``end_b`` at z=+C),
     branch along +X (``branch`` at x=M).
 
+    Example::
+
+        from cadbuildr.stdlib.piping import Tee
+
+        Tee(nps="2")
+
     Args:
         nps: run size.
         branch: branch size (default: equal tee); a reducing outlet must be in B16.9 Table 9.
@@ -258,6 +273,12 @@ class Reducer(PipingPart):
     """ASME B16.9 reducer, large end ``end_a`` at z=0, small end ``end_b``
     at z=H. Eccentric reducers keep the -Y side flat (pump suctions: flat on
     top, turn it with ``connect(..., roll=180)``).
+
+    Example::
+
+        from cadbuildr.stdlib.piping import Reducer
+
+        Reducer(nps="4", small="2")
 
     Args:
         nps: large end size.
@@ -389,6 +410,12 @@ def cap_profile(spec: PipeSpec, E: float) -> List[Any]:
 class Cap(PipingPart):
     """ASME B16.9 cap, weld end ``end_a`` at z=0, head toward +Z.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import Cap
+
+        Cap(nps="4", schedule="40", material="carbon steel")
+
     Args:
         nps: nominal pipe size.
         schedule: wall schedule.
@@ -432,6 +459,12 @@ class Cap(PipingPart):
 class StubEnd(PipingPart):
     """Lap-joint stub end: weld end ``end_a`` at z=0, lap face ``face`` at
     z=F (gasket side), ``lap`` on the back of the lap for the flange.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import StubEnd
+
+        StubEnd(nps="4", schedule="40", material="carbon steel")
 
     Args:
         nps: nominal pipe size.

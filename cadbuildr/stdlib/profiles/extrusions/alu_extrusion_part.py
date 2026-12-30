@@ -11,6 +11,7 @@ from cadbuildr.stdlib.common import (
     oriented_rectangle_shape,
     rectangle_shape,
 )
+from cadbuildr.stdlib.choices import pick
 
 _SLOT = 6.0  # slot opening width
 _DEPTH = 6.0  # how far the slot channel reaches in
@@ -27,6 +28,20 @@ _BORE_R = 2.55  # central bore radius (~M5 tap / 5 mm)
     example={"series": "2020", "length": 120},
 )
 class AluExtrusion(Part):
+    """Open-builds style aluminium T-slot extrusion with face slots and centre
+    bore(s). Pick the series and cut length.
+
+    Example::
+
+        from cadbuildr.stdlib.profiles.extrusions.alu_extrusion_part import AluExtrusion
+
+        AluExtrusion(series="2020", length=100, trim=0)
+
+    Interfaces (default inputs, mm): ``slot_px_0`` TSlot at (10, 0, 0), facing
+    +X; ``slot_nx_0`` TSlot at (-10, 0, 0), facing -X; ``slot_py`` TSlot at (0,
+    10, 0), facing +Y; ``slot_ny`` TSlot at (0, -10, 0), facing -Y.
+    """
+
     # series -> (width, height, cell centres on Y)
     GEOMETRY: ClassVar[dict[str, dict]] = {
         "2020": {"w": 20.0, "h": 20.0, "cells": [0.0]},
@@ -45,6 +60,7 @@ class AluExtrusion(Part):
         trim: cut this much off ``length`` (the profile is ``length - trim``),
             so ``length`` can follow the same input as rods or other rails.
         """
+        series = pick("series", series, self.GEOMETRY)
         length = float(length) - float(trim)
         if length <= 0:
             raise ValueError("trim leaves no profile")

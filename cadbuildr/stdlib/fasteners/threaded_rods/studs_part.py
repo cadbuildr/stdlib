@@ -80,7 +80,17 @@ class StudBolt(Part):
     ``ScrewTip`` (a nut runs on, the tapped hole takes the metal end).
 
     Estimated: the shank is modeled at the nominal diameter (DIN 938 allows
-    a reduced shank ~ pitch diameter for rolled studs)."""
+    a reduced shank ~ pitch diameter for rolled studs).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import StudBolt
+
+        StudBolt(size="M8", length=30, series="DIN 938")
+
+    Other interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing
+    +Z.
+    """
 
     SIZES: ClassVar[list[str]] = ["M5", "M6", "M8", "M10", "M12", "M16", "M20", "M24"]
     BM: ClassVar[dict[str, float]] = {"DIN 938": 1.0, "DIN 939": 1.25}
@@ -145,7 +155,18 @@ class DIN976Rod(Part):
     major and root diameters from ISO 261 / ISO 724 (``standards.thread``);
     the ends are chamfered 45° to d3. Stock lengths are 1 m / 2 m / 3 m
     (DIN 976-1 §4); ``length`` is the cut length. ``MetricThreadedRod``
-    (DIN 975 label, square ends) is kept for compatibility."""
+    (DIN 975 label, square ends) is kept for compatibility.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import DIN976Rod
+
+        DIN976Rod(size="M6", length=100)
+
+    Interfaces (default inputs, mm): ``end_a`` ScrewTip at (0, 0, 0), facing
+    -Z; ``end_b`` ScrewTip at (0, 0, 250), facing +Z; ``axis`` Shaft at (0, 0,
+    0), facing +Z.
+    """
 
     SIZES: ClassVar[list[str]] = [
         "M3", "M4", "M5", "M6", "M8", "M10", "M12", "M16", "M20", "M24", "M30",

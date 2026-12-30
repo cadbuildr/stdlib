@@ -35,6 +35,17 @@ class Servo(Part):
     with hole rows, gear-cover step, cable) use ``cadbuildr.robotics``
     (``servos.HobbyServo``, ``horns.ServoHorn``); this stdlib version is a
     simplified stand-in kept for compatibility and is not developed further.
+
+    Example::
+
+        from cadbuildr.stdlib.actuators.servos import Servo
+
+        Servo(model="SG90")
+
+    Interfaces (default inputs, mm): ``mount_face`` PlaneFace at (0, 0, 15.9),
+    facing -Z; ``shaft`` Shaft at (5.9, 0, 26.7), facing +Z; ``horn`` ShaftEnd
+    at (5.9, 0, 29.9), facing +Z; ``mount_hole_<n>`` ScrewHole (n = 0 to 1),
+    facing +Z.
     """
 
     # L / W / H body, ear_l total ear length, ear_t ear thickness, ear_z ear

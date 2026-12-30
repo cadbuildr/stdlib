@@ -78,6 +78,22 @@ class CompressionSpring(Part):
     Estimated: closed end coils are laid at a pitch of 1.02 d (a 2 % gap so
     the swept solid does not self-intersect); the transition between dead
     and active coils is a pitch step at whole turns, not a gradual one.
+
+    Example::
+
+        from cadbuildr.stdlib.springs import CompressionSpring
+
+        CompressionSpring(
+            wire_diameter=1.0,
+            mean_diameter=10.0,
+            free_length=30.0,
+            active_coils=6,
+            ends="ground",
+        )
+
+    Interfaces (default inputs, mm): ``bottom`` PlaneFace at (0, 0, 0), facing
+    -Z; ``top`` PlaneFace at (0, 0, 40), facing +Z; ``axis`` Bore at (0, 0, 0),
+    facing +Z.
     """
 
     WIRES: ClassVar = SPRING_WIRES

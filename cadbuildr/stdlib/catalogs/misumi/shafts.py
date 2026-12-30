@@ -112,6 +112,16 @@ def parse_linear_shaft(part_number: str) -> Optional[SkuRow]:
 class MisumiLinearShaft(Part):
     """Misumi straight linear shaft from its part number (Type + D - L).
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import MisumiLinearShaft
+
+        MisumiLinearShaft(part_number="PSFJ8-150")
+
+    Interfaces (default inputs, mm): ``end_a`` RodEnd at (0, 0, 0), facing -Z;
+    ``end_b`` RodEnd at (0, 0, 150), facing +Z; ``axis`` RodAxis at (0, 0, 0),
+    facing +Z.
+
     Args:
         part_number: Misumi part number, e.g. PSFJ8-150 (D 8 mm, L 150 mm).
     """

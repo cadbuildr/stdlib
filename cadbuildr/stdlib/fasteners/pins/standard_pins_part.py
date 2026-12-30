@@ -97,7 +97,18 @@ class ParallelPin(Part):
     (d 2: 0.35 .. d 12: 2.5); the diameter is modeled at the middle of its
     ISO 286 zone (``standards.tolerance``: 6 m6 = 6.008). Hole: H7 for m6
     (``HOLE_FIT``), H8 for h8. Length range per ISO 2338 (2 d .. 20 d,
-    capped at 100)."""
+    capped at 100).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ParallelPin
+
+        ParallelPin(diameter="4", length=16, tolerance="m6")
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    24), facing +Z.
+    """
 
     TABLE: ClassVar[dict[str, float]] = {
         "2": 0.35, "3": 0.5, "4": 0.63, "5": 0.8, "6": 1.2, "8": 1.6, "10": 2.0, "12": 2.5,
@@ -160,7 +171,18 @@ class SpringPin(Part):
     .. 5.6, s 1.0, a 0.9). Hole: nominal d, H12 (ISO 8752 §5).
 
     Estimated: the slot is as wide as the free-state oversize closes,
-    pi (d1 - d) + 0.1 s; the ends taper over a to 0.9 d1."""
+    pi (d1 - d) + 0.1 s; the ends taper over a to 0.9 d1.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import SpringPin
+
+        SpringPin(diameter="3", length=16)
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    24), facing +Z.
+    """
 
     # nominal: (d1 min, d1 max, s, a)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float]]] = {
@@ -229,7 +251,18 @@ class CoiledPin(Part):
 
     Estimated: 2¼ coils (typical for standard duty); the spiral layers keep
     a 5 % gap so the profile stays a simple polygon; square-cut ends (the
-    standard's end chamfer is not modeled)."""
+    standard's end chamfer is not modeled).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import CoiledPin
+
+        CoiledPin(diameter="3", length=16)
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    24), facing +Z.
+    """
 
     TABLE: ClassVar[dict[str, tuple[float, float, float]]] = {
         "2": (2.13, 2.25, 0.17), "3": (3.15, 3.3, 0.25), "4": (4.2, 4.4, 0.33),
@@ -324,7 +357,16 @@ class CotterPin(Part):
     1, "over .. up to").
 
     Estimated: the eye is a revolved half-round ring of outer width c; the
-    legs are straight (no bend) and the long leg's end is square."""
+    legs are straight (no bend) and the long leg's end is square.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import CotterPin
+
+        CotterPin(size="2", length=16)
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z.
+    """
 
     # nominal: (d, a, b, c)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float]]] = {
@@ -410,7 +452,14 @@ class ClevisPin(Part):
     (form B) is the cross hole's axis (+Z along part +Y) with ``Bore(d1)``.
     ``SPLIT_PIN`` gives the matching ISO 1234 size (= d1).
 
-    Estimated: tip chamfer c / 2 at 45°, head edge chamfer 0.1 k."""
+    Estimated: tip chamfer c / 2 at 45°, head edge chamfer 0.1 k.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ClevisPin
+
+        ClevisPin(diameter="6", length=20, form="B")
+    """
 
     # d: (dk, k, d1, le, c)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float, float]]] = {
@@ -494,7 +543,14 @@ class RClip(Part):
 
     Estimated: loop inner diameter 2.5 d3; straight leg 0.85 l; the curved
     leg is a spline through five points (bulge at mid-length, d2 max / 2 +
-    d3 above the straight leg)."""
+    d3 above the straight leg).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import RClip
+
+        RClip(size="2.5")
+    """
 
     # nominal d1: (d2 min, d2 max, d3, l)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float]]] = {

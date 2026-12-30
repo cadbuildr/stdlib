@@ -33,6 +33,19 @@ from cadbuildr.stdlib.fasteners.base import Fastener
     example={"size": "M8", "length": 35, "grip_length": 12},
 )
 class HexBolt(Fastener):
+    """Hexagonal-head bolt. Fully threaded by default; set a grip length for a DIN
+    931 partial thread.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import HexBolt
+
+        HexBolt(size="M8", length=35, grip_length=12)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 35),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # width across flats (mm) and head height k (mm), ISO 4017/4014.
     HEAD_TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {"waf": 5.5, "k": 2.0},

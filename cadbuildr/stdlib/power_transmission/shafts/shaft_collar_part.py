@@ -47,7 +47,18 @@ Kind = Literal["set-screw", "clamp"]
 )
 class ShaftCollar(Part):
     """Sources: DIN 705 A (set-screw collars). Estimated: clamp-collar width /
-    OD taken equal to the set-screw series; no edge chamfers."""
+    OD taken equal to the set-screw series; no edge chamfers.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.shafts.shaft_collar_part import ShaftCollar
+
+        ShaftCollar(bore="8", kind="set-screw")
+
+    Interfaces (default inputs, mm): ``set_screw`` ScrewHole at (8, 0, 4),
+    facing +X; ``axis`` Bore at (0, 0, 0), facing +Z; ``bottom`` PlaneFace at
+    (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0, 8), facing +Z.
+    """
 
     # D outer diameter, w width, screw = set / clamp screw thread
     TABLE: ClassVar[dict[str, dict]] = {

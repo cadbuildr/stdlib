@@ -247,6 +247,15 @@ class HiwinMgnRail(_HiwinPart, Part):
     Note: ``cadbuildr.stdlib``'s ``LinearRail`` draws its own MGN section
     (and gives MGN15 h = 5.3 where this table gives 4.5).
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import HiwinMgnRail
+
+        HiwinMgnRail(model_code="MGNR12R250")
+
+    Interfaces (default inputs, mm): ``track`` HiwinRailTrack at (0, 0, 8),
+    facing +X; ``bottom`` PlaneFace at (0, 0, 0), facing -Z.
+
     Args:
         model_code: HIWIN rail code MGNR<size>R<length mm>, e.g. MGNR12R250.
     """
@@ -347,6 +356,15 @@ class HiwinMgnBlock(_HiwinPart, Part):
     Estimated: end caps 1 mm narrower than the body; tapped holes drawn at
     0.8 x thread diameter; the rail slot is rectangular (no ball grooves).
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import HiwinMgnBlock
+
+        HiwinMgnBlock(model_code="MGN12H")
+
+    Interfaces (default inputs, mm): ``seat`` HiwinBlockSeat at (0, 0, 0),
+    facing +X; ``top`` PlaneFace at (0, 0, 5), facing +Z.
+
     Args:
         model_code: HIWIN block code MGN<size><C|H>[options], e.g. MGN12H or MGN12CZ1P.
     """
@@ -422,9 +440,15 @@ class HiwinMgnBlock(_HiwinPart, Part):
 class HiwinLinearGuide(_HiwinPart, Assembly):
     """HIWIN MGN rail + blocks from a non-interchangeable model code.
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import HiwinLinearGuide
+
+        HiwinLinearGuide(model_code="MGN12H2R400")
+
     Args:
         model_code: HIWIN set code MGN<size><C|H><blocks>R<length>, e.g. MGN12H2R400.
-        travel: where the block group sits along the rail (0 = centred).
+        travel: where the block group sits along the rail (0 = centred) (mm).
     """
 
     def __init__(self, model_code: str = "MGN12H2R400", travel: float = 0.0):

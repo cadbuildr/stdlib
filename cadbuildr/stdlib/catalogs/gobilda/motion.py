@@ -210,6 +210,15 @@ class GoBildaYellowJacket(_GoBildaPart, Part):
     Estimated: the face block length is taken as the same for every ratio
     (measured on the 19.2:1); side screws, connector and wires not modelled.
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaYellowJacket
+
+        GoBildaYellowJacket(sku="5203-2402-0019")
+
+    Other interfaces (default inputs, mm): ``shaft_tip`` ShaftEnd at (0, 0,
+    23.5), facing +Z.
+
     Args:
         sku: goBILDA part number; ratio and speed follow it.
         use_vendor_step: use the vendor STEP from your cache instead of the
@@ -340,6 +349,14 @@ class GoBildaRexShaft(_GoBildaPart, Part):
 
     Estimated: the 0.5 mm end chamfers are not drawn.
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaRexShaft
+
+        GoBildaRexShaft(sku="2106-4008-0480")
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z.
+
     Args:
         sku: goBILDA part number; the length follows it.
         use_vendor_step: use the vendor STEP from your cache instead of the
@@ -449,6 +466,15 @@ class GoBildaFlangedBearing(_GoBildaPart, Part):
     groove at the flange.
 
     Not modelled: balls and cage (hidden behind the shields), edge chamfers.
+
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaFlangedBearing
+
+        GoBildaFlangedBearing(sku="1611-0514-4008", use_vendor_step=False)
+
+    Frame (default inputs, mm): ``flange`` BearingFace at (0, 0, 0), facing +Z;
+    ``bore`` Bore at (0, 0, -1), facing +Z.
 
     Args:
         sku: goBILDA part number (8 mm REX or 8 mm round bore).
@@ -608,6 +634,19 @@ class GoBildaSquareBeam(_GoBildaPart, Part):
     drill).
 
     Not modelled: the end chamfers, thread form.
+
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaSquareBeam
+
+        GoBildaSquareBeam(sku="1106-0005-0040")
+
+    Interfaces (default inputs, mm): ``top_<n>`` GoBildaPatternThru (n = 0 to
+    4), facing +Z; ``bottom_<n>`` GoBildaPatternThru (n = 0 to 4), facing -Z;
+    ``left_<n>`` GoBildaPatternThru (n = 0 to 4), facing -Y; ``right_<n>``
+    GoBildaPatternThru (n = 0 to 4), facing +Y; ``end_a`` GoBildaPatternTapped
+    at (-20, 0, 0), facing -X; ``end_b`` GoBildaPatternTapped at (20, 0, 0),
+    facing +X.
 
     Args:
         sku: goBILDA part number; hole count and length follow it.

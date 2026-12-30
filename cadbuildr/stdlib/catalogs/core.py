@@ -39,6 +39,8 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
+from cadbuildr.stdlib.choices import closest
+
 __all__ = [
     "BUSES",
     "GEAR_TYPES",
@@ -564,11 +566,19 @@ def lookup(sku: str) -> SkuRow:
                 if row is not None:
                     hits.append(row)
     if not hits:
+        listed = [
+            k
+            for (v, _), f in _FAMILIES.items()
+            if wanted_vendor in (None, v)
+            for k in f.skus
+        ]
+        near = closest(text, listed)
         raise UnknownSku(
             f"no catalog lists part number {sku!r}"
             + (f" (vendor {wanted_vendor})" if wanted_vendor else "")
-            + f"; vendors: {sorted(_VENDORS)}. List them with "
-            "cadbuildr.stdlib.catalogs.vendor_manifest()"
+            + (f". Closest: {', '.join(map(repr, near))}" if near else "")
+            + f". Vendors: {sorted(_VENDORS)}; find a part by its published "
+            "specs with cadbuildr.stdlib.catalogs.select('torque_nm>=0.1')"
         )
     if len(hits) > 1:
         raise AmbiguousSku(
@@ -671,7 +681,7 @@ def select(
 
     Conditions are strings (``"peak_torque_nm>=40"``, ``"mass_kg<=1"``,
     ``"bus==EtherCAT"``) or keywords (``peak_torque_nm__ge=40``,
-    ``gear_type="harmonic"``, ``brake=False``). Keys are :data:`SPEC_FIELDS`
+    ``gear_type="harmonic"``, ``brake=False``) through ``**where``. Keys are :data:`SPEC_FIELDS`
     or an alias (``torque_nm`` = rated torque). A row that does not publish
     a spec never matches a condition on it. ``vendor`` / ``family`` narrow
     the search; ``sort`` orders by one spec (prefix ``-`` for descending),

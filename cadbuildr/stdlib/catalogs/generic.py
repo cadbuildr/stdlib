@@ -31,6 +31,19 @@ class CatalogItem(Assembly):
     """Any catalog part by its vendor part number (``vendor:number`` if two
     vendors share it).
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import CatalogItem
+
+        CatalogItem(part_number="1120-0005-0144")
+
+    Interfaces (default inputs, mm): ``web_<n>`` GoBildaPatternThru (n = 0 to
+    4), facing -Z; ``web_<n>_r90`` GoBildaPatternThru (n = 0 to 4), facing -Z;
+    ``seat_web_<n>`` BearingSeat (n = 0 to 4), facing -Z; ``side_l_<n>``
+    GoBildaPatternThru (n = 0 to 4), facing -Y; ``seat_side_l_<n>`` BearingSeat
+    (n = 0 to 4), facing -Y; ``side_r_<n>`` GoBildaPatternThru (n = 0 to 4),
+    facing +Y; ``seat_side_r_<n>`` BearingSeat (n = 0 to 4), facing +Y.
+
     Args:
         part_number: the vendor part number, e.g. 1120-0005-0144 (goBILDA),
             PSFJ8-150 (Misumi), MGN12H (HIWIN).

@@ -40,6 +40,20 @@ LEADS: dict[str, dict[str, int]] = {"8": {"starts": 4}, "2": {"starts": 1}}
     example={"length": 300},
 )
 class LeadScrewT8(Part):
+    """8 mm stainless trapezoidal lead screw (30°), 4-start 8 mm lead by default —
+    the standard printer Z-axis drive screw.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.basics import LeadScrewT8
+
+        LeadScrewT8(length=300, lead="8")
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    300), facing +Z.
+    """
+
     def __init__(
         self,
         length: Num(min=50, max=1000, step=10) = 300,
@@ -96,6 +110,20 @@ class LeadScrewT8(Part):
     example={},
 )
 class LeadScrewNutT8(Part):
+    """Flanged brass nut for the T8 lead screw (trapezoidal thread, matching
+    lead), with four flange mounting holes on a 16 mm circle.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.basics import LeadScrewNutT8
+
+        LeadScrewNutT8(with_thread=True, lead="8")
+
+    Interfaces (default inputs, mm): ``flange_seat`` PlaneFace at (0, 0, 3.5),
+    facing +Z; ``axis`` Bore at (0, 0, 0), facing +Z; ``flange_hole_<n>``
+    ScrewHole (n = 0 to 3), facing -Z.
+    """
+
     FLANGE_D: ClassVar[float] = 22.0
     FLANGE_H: ClassVar[float] = 3.5
     BODY_D: ClassVar[float] = 10.2

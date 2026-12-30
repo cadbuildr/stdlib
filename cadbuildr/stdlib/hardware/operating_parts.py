@@ -67,7 +67,14 @@ class BallKnob(Part):
 
     Estimated: that page's column headers are garbled — h1 is read from
     the d6 column and t from the h / t2 columns (consistent with Elesa+Ganter
-    thread lengths, e.g. 32-M8-C 14.5); no base boss or shoulder recess."""
+    thread lengths, e.g. 32-M8-C 14.5); no base boss or shoulder recess.
+
+    Example::
+
+        from cadbuildr.stdlib.hardware import BallKnob
+
+        BallKnob(d1="16")
+    """
 
     # d1: (thread, h1, t form C, t form E)
     TABLE: ClassVar[dict[str, tuple[str, float, float, float]]] = {
@@ -124,7 +131,14 @@ class FixedHandle(Part):
 
     Estimated: the grip is a cone from the collar to 0.8 d1 on the ball (the
     standard's curved flank is straightened; the catalogue mass is matched
-    within ~10 %); l3 is read as the collar length."""
+    within ~10 %); l3 is read as the collar length.
+
+    Example::
+
+        from cadbuildr.stdlib.hardware import FixedHandle
+
+        FixedHandle(d1="16")
+    """
 
     # d1: (thread, d4, l1, l2, l3, mass g)
     TABLE: ClassVar[dict[str, tuple[str, float, float, float, float, float]]] = {
@@ -188,7 +202,14 @@ class LevellingFoot(Part):
 
     Estimated: l4 for the 40 / 50 bases (not in the excerpt); the hex
     occupies the top 40 % of l2 above a conical neck; the base is rigid
-    (the GN 343.1 ball joint and swivel are not modeled)."""
+    (the GN 343.1 ball joint and swivel are not modeled).
+
+    Example::
+
+        from cadbuildr.stdlib.hardware import LevellingFoot
+
+        LevellingFoot(base="32-M10", stud_length=50)
+    """
 
     # key: (d1, thread, l2, l4, A/F, t)
     TABLE: ClassVar[dict[str, tuple[float, str, float, float, float, float]]] = {

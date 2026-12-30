@@ -105,6 +105,17 @@ class VSheave(BomMixin, Part):
     solid web (no spokes or lightening recesses), hub diameter
     (max(1.6 bore + 10, bore + 3 screw)).
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import VSheave
+
+        VSheave(section="SPZ", datum_diameter=100, grooves=1, bore=19)
+
+    Interfaces (default inputs, mm): ``set_screw_0`` ScrewHole at (20.2, 0,
+    22), facing +X; ``axis`` Bore at (0, 0, 0), facing +Z; ``bottom`` PlaneFace
+    at (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0, 28), facing +Z;
+    ``pitch_plane`` PitchPlane at (0, 0, 8), facing +Z.
+
     Args:
         section: belt section (SPZ, SPA, A, B, C).
         datum_diameter: datum (pitch) diameter.

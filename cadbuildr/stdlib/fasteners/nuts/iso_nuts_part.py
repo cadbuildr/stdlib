@@ -114,7 +114,17 @@ class ISO4032Nut(_TableHexNut):
     ISO 261 (``standards.thread``).
 
     Estimated: the 30° chamfer starts on the across-flats circle (the
-    standard allows dw min .. s); no thread countersink at the bore."""
+    standard allows dw min .. s); no thread countersink at the bore.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ISO4032Nut
+
+        ISO4032Nut(size="M5")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
 
     TABLE: ClassVar[dict[str, tuple[float, float]]] = {
         "M2": (4.0, 1.6), "M2.5": (5.0, 2.0), "M3": (5.5, 2.4), "M4": (7.0, 3.2),
@@ -145,7 +155,17 @@ class ISO4032Nut(_TableHexNut):
 )
 class ISO4035Nut(_TableHexNut):
     """ISO 4035 thin hexagon nut: s and m (max) from ISO 4035:2012 Table 1
-    (M8 m 4, M10 s 16 m 5). Estimated: chamfer as :class:`ISO4032Nut`."""
+    (M8 m 4, M10 s 16 m 5). Estimated: chamfer as :class:`ISO4032Nut`.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ISO4035Nut
+
+        ISO4035Nut(size="M6")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
 
     TABLE: ClassVar[dict[str, tuple[float, float]]] = {
         "M3": (5.5, 1.8), "M4": (7.0, 2.2), "M5": (8.0, 2.7), "M6": (10.0, 3.2),
@@ -192,6 +212,15 @@ class NylonInsertNut(Part):
     Estimated: ISO 7040 hex height = ISO 4032 m (the standard only gives a
     minimum wrenching height); collar diameter 0.9 s (about dw min); the
     collar top is chamfered 45° over half the collar height.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import NylonInsertNut
+
+        NylonInsertNut(size="M6", series="ISO 7040")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
     """
 
     TABLE: ClassVar[dict[str, dict[str, tuple[float, float, float]]]] = {
@@ -267,7 +296,17 @@ class CapNut(Part):
     t 7.71..8.29, dk 9.5).
 
     Estimated: the dome is a hemisphere of dk on a cylinder of dk; the
-    blind bore is cut to t with a flat floor (no drill point)."""
+    blind bore is cut to t with a flat floor (no drill point).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import CapNut
+
+        CapNut(size="M5")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
 
     # size: (s, h, m, t, dk)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float, float]]] = {
@@ -321,7 +360,17 @@ class FlangeNut(Part):
 
     Estimated: the flange top rises as a 25° cone from the rim to the hex;
     the bearing face is plain (the serrated option of DIN 6923 is not
-    modeled)."""
+    modeled).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import FlangeNut
+
+        FlangeNut(size="M6")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z.
+    """
 
     # size: (s, m, dc, c)
     TABLE: ClassVar[dict[str, tuple[float, float, float, float]]] = {
