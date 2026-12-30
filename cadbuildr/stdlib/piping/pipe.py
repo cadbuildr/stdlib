@@ -155,6 +155,15 @@ class PipeBase(PipingPart):
 class Pipe(PipeBase):
     """ASME B36.10M / B36.19M steel pipe.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import Pipe
+
+        Pipe(nps="2", schedule="40", length=1000)
+
+    Other interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, 0),
+    facing -Z.
+
     Args:
         nps: nominal pipe size.
         schedule: wall schedule (5S, 10S, 10, 40, 80, 160, XXS, STD, XS, 40S, 80S).
@@ -188,6 +197,15 @@ class Pipe(PipeBase):
 class ENPipe(PipeBase):
     """EN 10220 / ISO 4200 series-1 steel tube.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import ENPipe
+
+        ENPipe(dn=50, length=1000.0, end="BW")
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, 0), facing -Z;
+    ``end_b`` PipeEnd at (0, 0, 1000), facing +Z.
+
     Args:
         dn: nominal size DN.
         wall: wall thickness (mm), an EN 10220 preferred value (default: the commonly stocked wall).
@@ -217,6 +235,15 @@ class ENPipe(PipeBase):
 class CopperTube(PipeBase):
     """ASTM B88 copper water tube (OD = nominal + 1/8 in).
 
+    Example::
+
+        from cadbuildr.stdlib.piping import CopperTube
+
+        CopperTube(size="1", type="L", length=1000.0)
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, 0), facing -Z;
+    ``end_b`` PipeEnd at (0, 0, 1000), facing +Z.
+
     Args:
         size: nominal tube size.
         type: wall type K (thick), L or M (thin).
@@ -243,6 +270,15 @@ class CopperTube(PipeBase):
 )
 class PVCPipe(PipeBase):
     """ASTM D1785 PVC pipe (steel-pipe OD, schedule 40 / 80 minimum walls).
+
+    Example::
+
+        from cadbuildr.stdlib.piping import PVCPipe
+
+        PVCPipe(nps="2", schedule="40", length=1000.0)
+
+    Interfaces (default inputs, mm): ``end_a`` PipeEnd at (0, 0, 0), facing -Z;
+    ``end_b`` PipeEnd at (0, 0, 1000), facing +Z.
 
     Args:
         nps: nominal pipe size.

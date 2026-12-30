@@ -173,7 +173,17 @@ def belt_loop(r1: float, r2: float, center_distance: float, segments: int = 48):
 class GT2Belt(Part):
     """Closed GT2 belt. Sources: Gates PowerGrip GT2 2MGT (pitch 2, height 1.38,
     tooth 0.75, PLD 0.254). Estimated: tooth flank modelled as a semi-ellipse
-    1.0 wide (the real GT2 flank is a compound arc); no tensile cords."""
+    1.0 wide (the real GT2 flank is a compound arc); no tensile cords.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.pulleys import GT2Belt
+
+        GT2Belt(teeth_a=20, teeth_b=20, center_distance=100, width="6")
+
+    Interfaces (default inputs, mm): ``back`` PlaneFace at (40, 9.93, 0),
+    facing +Y.
+    """
 
     WIDTHS: ClassVar[dict[str, float]] = {"6": 6.0, "9": 9.0, "10": 10.0}
 
@@ -253,7 +263,18 @@ class GT2Belt(Part):
 )
 class GT2Idler(Part):
     """GT2 idler. Estimated: flange diameter and thickness (pitch + 4 / 1 mm);
-    the bearings inside are not modelled (bore = bearing bore)."""
+    the bearings inside are not modelled (bore = bearing bore).
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.pulleys import GT2Idler
+
+        GT2Idler(kind="toothed", bore="5", belt_width=6)
+
+    Interfaces (default inputs, mm): ``axis`` Bore at (0, 0, 0), facing +Z;
+    ``bottom`` PlaneFace at (0, 0, 0), facing -Z; ``top`` ScrewHole at (0, 0,
+    8), facing +Z.
+    """
 
     BORES: ClassVar[dict[str, float]] = {"3": 3.0, "5": 5.0}
 

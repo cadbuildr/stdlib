@@ -50,7 +50,18 @@ class ServoHorn(Part):
 
     Estimated: arm length, widths, plate thickness and hole sizes from
     measured stock SG90 / MG996R horns (no published drawing); the spline
-    is a plain bore of the spline major diameter (no 21T / 25T serrations)."""
+    is a plain bore of the spline major diameter (no 21T / 25T serrations).
+
+    Example::
+
+        from cadbuildr.stdlib.actuators.servos import ServoHorn
+
+        ServoHorn(servo="SG90", kind="double")
+
+    Interfaces (default inputs, mm): ``spline_stop`` Bore at (0, 0, 3), facing
+    -Z; ``bottom`` PlaneFace at (0, 0, 0), facing -Z; ``top`` ScrewHole at (0,
+    0, 4.2), facing +Z.
+    """
 
     # spline_d / spline_h spline bore, hub_d / hub_h hub, arm length (centre
     # to tip), arm root / tip widths, plate thickness, disc diameter, hole d

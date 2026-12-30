@@ -34,6 +34,19 @@ from cadbuildr.stdlib.fasteners.base import Fastener
     example={"gauge": "8", "length": 32},
 )
 class WoodScrew(Fastener):
+    """Pointed, gauge-sized wood screw with a flush countersunk head — the
+    fastener for slat/board construction (decks, chairs, fences).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import WoodScrew
+
+        WoodScrew(gauge="8", length=32)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 32),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # gauge -> major thread diameter d, head diameter dk (mm, ASME B18.6.1)
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "4": {"d": 2.9, "dk": 5.7},

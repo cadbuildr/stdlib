@@ -91,6 +91,19 @@ def rack_outline(
     example={"module": 1, "length": 200, "face_width": 6, "height": 8},
 )
 class GearRack(Part):
+    """Straight-toothed gear rack by module and length; mesh it with a spur gear
+    pinion through mesh_rack() and a rack-and-pinion joint relation.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.motion import GearRack
+
+        GearRack(module=1, length=200, face_width=6, height=8)
+
+    Interfaces (default inputs, mm): ``back`` PlaneFace at (0, -8, 3), facing
+    -Y.
+    """
+
     def __init__(
         self,
         module: Num(min=0.5, max=3, step=0.5) = 1,

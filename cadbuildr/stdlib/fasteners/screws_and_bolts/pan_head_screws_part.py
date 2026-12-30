@@ -39,6 +39,19 @@ from cadbuildr.stdlib.fasteners.base import Fastener
     example={"size": "M3", "length": 10},
 )
 class PanHeadScrew(Fastener):
+    """Low domed pan head with a Phillips cross recess — the screw for servos,
+    PCBs and small electronics.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import PanHeadScrew
+
+        PanHeadScrew(size="M2", length=6)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 10),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # dk = head diameter, k = head height, m = recess diameter (ISO 7045).
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M2": {"dk": 4.0, "k": 1.6, "m": 1.9},

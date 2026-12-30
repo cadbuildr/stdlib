@@ -23,6 +23,19 @@ from cadbuildr.stdlib.common import (
     example={"size": "M5"},
 )
 class TSlotNut(Part):
+    """Slide-in T-nut for the 6 mm slot of 2020/2040 aluminium extrusion: wide
+    flange under the lips, narrow neck through the opening.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import TSlotNut
+
+        TSlotNut(size="M5", with_thread=True)
+
+    Interfaces (default inputs, mm): ``top`` NutSeat at (0, 0, 3.2), facing +Z;
+    ``slot_seat`` TSlotNutSeat at (0, 0, 3.2), facing +Z.
+    """
+
     # Geometry of the 6 mm slot interface (mm), shared by all thread sizes.
     FLANGE_W: ClassVar[float] = 10.0  # across the slot, catches under the lips
     NECK_W: ClassVar[float] = 5.8  # passes through the 6 mm opening

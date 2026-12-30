@@ -263,8 +263,20 @@ class SyncPulley(BomMixin, Part):
     standards define the exact flank by the generating rack, which differs
     per tooth count by a few hundredths of a mm).
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import SyncPulley
+
+        SyncPulley(profile="GT2-2M", teeth=20, bore=5, belt_width=6)
+
+    Other interfaces (default inputs, mm): ``set_screw_0`` ScrewHole at (7, 0,
+    12.1), facing +X; ``set_screw_1`` ScrewHole at (0, 7, 12.1), facing +Y;
+    ``axis`` Bore at (0, 0, 0), facing +Z; ``pitch_plane`` PitchPlane at (0, 0,
+    4.3), facing +Z.
+
     Args:
-        profile: belt profile (GT2-2M, HTD5M, T5, XL...).
+        profile: belt profile, for example GT2-2M, HTD5M, T5 or XL (short names: GT2,
+            GT2-2, 3M, 5M, 8M).
         teeth: number of grooves.
         belt_width: belt width (the toothed band is ISO 5294 Table 4 wider).
         bore: bore diameter.
@@ -273,7 +285,8 @@ class SyncPulley(BomMixin, Part):
         hub: add a hub above the top flange.
         hub_length: hub length.
         hub_diameter: hub diameter (0 = automatic).
-        material: aluminium or steel.
+        material: aluminium or steel, or any other text (it only names the part
+            in the BOM).
     """
 
     def __init__(
@@ -411,8 +424,19 @@ class BeltIdler(BomMixin, Part):
     Sources: toothed rim as :class:`SyncPulley`. Estimated: flanges as the
     pulley's; smooth idler crown is flat (no crowning).
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import BeltIdler
+
+        BeltIdler(profile="GT2-2M", kind="toothed", teeth=20, bore=5)
+
+    Interfaces (default inputs, mm): ``axis`` Bore at (0, 0, 0), facing +Z;
+    ``bottom`` PlaneFace at (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0,
+    8.6), facing +Z; ``pitch_plane`` PitchPlane at (0, 0, 4.3), facing +Z.
+
     Args:
-        profile: belt profile it guides.
+        profile: belt profile it guides, for example GT2-2M, HTD5M, T5 or XL (short names: GT2,
+            GT2-2, 3M, 5M, 8M).
         kind: toothed (inside the loop, on the teeth) or smooth (on the belt back).
         teeth: teeth of a toothed idler.
         outside_diameter: running diameter of a smooth idler.
@@ -637,8 +661,24 @@ class SyncBelt(SyncBeltLoop):
     Sources: pitch length = teeth x pitch (ISO 5296 / DIN 7721 / Gates);
     centre distance solved exactly from the open-belt length.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import SyncBelt
+
+        SyncBelt(
+            profile="GT2-2M",
+            teeth_1=20,
+            teeth_2=20,
+            belt_teeth=200,
+            width=6,
+        )
+
+    Interfaces (default inputs, mm): ``datum`` BeltDatum at (0, 0, 0), facing
+    +Z.
+
     Args:
-        profile: belt profile.
+        profile: belt profile, for example GT2-2M, HTD5M, T5 or XL (short names: GT2,
+            GT2-2, 3M, 5M, 8M).
         teeth_1: teeth of pulley 1 (origin).
         teeth_2: teeth of pulley 2 (+X).
         belt_teeth: belt tooth count (pitch length = teeth x pitch).

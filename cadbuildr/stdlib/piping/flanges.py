@@ -163,6 +163,15 @@ class FlangeBase(PipingPart):
 class WeldNeckFlange(FlangeBase):
     """ASME B16.5 weld-neck flange; weld end ``end_a`` at z = -Y.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import WeldNeckFlange
+
+        WeldNeckFlange(nps="4", pressure_class=150)
+
+    Other interfaces (default inputs, mm): ``bolt_<n>`` FlangeBoltHole (n = 0
+    to 7), facing -Z; ``face`` PipeEnd at (0, 0, 0), facing +Z.
+
     Args:
         nps: nominal pipe size.
         pressure_class: 150, 300 or 600.
@@ -229,6 +238,15 @@ class SlipOnFlange(FlangeBase):
     pipe end sits: inset ``wall + 3 mm`` from the face (Estimated) for the
     inside fillet weld.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import SlipOnFlange
+
+        SlipOnFlange(nps="4", pressure_class=150)
+
+    Other interfaces (default inputs, mm): ``bolt_<n>`` FlangeBoltHole (n = 0
+    to 7), facing -Z.
+
     Args:
         nps: nominal pipe size.
         pressure_class: 150, 300 or 600.
@@ -282,6 +300,15 @@ class SlipOnFlange(FlangeBase):
 class BlindFlange(FlangeBase):
     """ASME B16.5 blind flange.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import BlindFlange
+
+        BlindFlange(nps="4", pressure_class=150)
+
+    Interfaces (default inputs, mm): ``bolt_<n>`` FlangeBoltHole (n = 0 to 7),
+    facing -Z; ``face`` PipeEnd at (0, 0, 0), facing +Z.
+
     Args:
         nps: nominal pipe size.
         pressure_class: 150, 300 or 600.
@@ -312,6 +339,15 @@ class BlindFlange(FlangeBase):
 class LapJointFlange(FlangeBase):
     """ASME B16.5 lap-joint flange. Its front face (``backing``, z=0) bears
     on a :class:`StubEnd` lap; the gasket face is the stub end's.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import LapJointFlange
+
+        LapJointFlange(nps="4", pressure_class=150)
+
+    Other interfaces (default inputs, mm): ``bolt_<n>`` FlangeBoltHole (n = 0
+    to 7), facing -Z.
 
     Args:
         nps: nominal pipe size.
@@ -378,6 +414,15 @@ class GasketBase(PipingPart):
 class FlatRingGasket(GasketBase):
     """ASME B16.21 flat ring gasket (1.6 mm).
 
+    Example::
+
+        from cadbuildr.stdlib.piping import FlatRingGasket
+
+        FlatRingGasket(nps="4", pressure_class=150, thickness=1.6)
+
+    Interfaces (default inputs, mm): ``side_a`` PipeEnd at (0, 0, 0), facing
+    -Z; ``side_b`` PipeEnd at (0, 0, 1.6), facing +Z.
+
     Args:
         nps: nominal pipe size.
         pressure_class: flange class it fits (sets the OD).
@@ -427,6 +472,15 @@ class SpiralWoundGasket(GasketBase):
     """ASME B16.20 spiral wound gasket: inner ring (d1-d2), winding (d2-d3,
     4.45 mm), centering ring (d3-d4); rings 3.0 mm, centred on the winding.
     Modelled uncompressed (installed it compresses to about 3.3 mm).
+
+    Example::
+
+        from cadbuildr.stdlib.piping import SpiralWoundGasket
+
+        SpiralWoundGasket(nps="4", pressure_class=300, inner_ring=True)
+
+    Interfaces (default inputs, mm): ``side_a`` PipeEnd at (0, 0, 0), facing
+    -Z; ``side_b`` PipeEnd at (0, 0, 4.45), facing +Z.
 
     Args:
         nps: nominal pipe size.
@@ -527,6 +581,12 @@ def thread_data(d_in: float) -> Dict[str, float]:
 class HeavyHexNut(PipingPart):
     """ASME B18.2.2 heavy hex nut; bearing face ``bearing`` at z=0.
 
+    Example::
+
+        from cadbuildr.stdlib.piping import HeavyHexNut
+
+        HeavyHexNut(diameter=0.625)
+
     Args:
         diameter: bolt diameter (inches).
     """
@@ -600,6 +660,12 @@ def _chamfer_removed(F: float, r0: float, t30: float, n: int = 400) -> float:
 class StudBolt(PipingPart):
     """Flange stud bolt along +Z from 0 to ``length``. ``seat_a`` /
     ``seat_b`` (``StudSeat``) sit ``grip`` apart, centred.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import StudBolt
+
+        StudBolt(diameter=0.625, length=88.9)
 
     Args:
         diameter: bolt diameter (inches).
@@ -803,6 +869,15 @@ def make_flange(kind: str, nps: str, cls: int, schedule: str = "40"):
 class FlangedJoint(Assembly):
     """A bolted B16.5 joint. Exposes ``end_a`` / ``end_b`` (the flanges' pipe
     ends) so a run connects pipes to it.
+
+    Example::
+
+        from cadbuildr.stdlib.piping import FlangedJoint
+
+        FlangedJoint(nps="4", pressure_class=150)
+
+    Frame (default inputs, mm): ``end_a`` PipeEnd at (0, 0, -74.68), facing -Z;
+    ``end_b`` PipeEnd at (0, 0, 76.28), facing +Z.
 
     Args:
         nps: nominal pipe size.

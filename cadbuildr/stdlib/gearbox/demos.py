@@ -214,12 +214,18 @@ def ratio_presets(module: float = 2, teeth_sum: int = 44) -> Dict[str, Dict[str,
 
 
 def build_single_stage(**kwargs: Any) -> Any:
-    """:func:`single_stage_layout` (same keywords) built with ground / connect."""
+    """:func:`single_stage_layout` built with ground / connect.
+
+    ``**kwargs`` are the inputs of :func:`single_stage_layout`.
+    """
     return build_layout(single_stage_layout(**kwargs))
 
 
 def build_two_stage(**kwargs: Any) -> Any:
-    """:func:`two_stage_layout` (same keywords) built with ground / connect."""
+    """:func:`two_stage_layout` built with ground / connect.
+
+    ``**kwargs`` are the inputs of :func:`two_stage_layout`.
+    """
     return build_layout(two_stage_layout(**kwargs))
 
 

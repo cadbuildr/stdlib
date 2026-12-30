@@ -6,6 +6,7 @@ from cadbuildr.foundation import Part, Sketch, Point, Circle, Extrusion
 from cadbuildr.foundation.interfaces import BearingFace, Bore
 from cadbuildr.foundation.library import OneOf, part
 from cadbuildr.stdlib.common import STEEL, BLACK_OXIDE, add_axial_anchors
+from cadbuildr.stdlib.choices import pick
 
 
 @part(
@@ -18,6 +19,20 @@ from cadbuildr.stdlib.common import STEEL, BLACK_OXIDE, add_axial_anchors
     example={"model": "608"},
 )
 class DeepGrooveBearing(Part):
+    """Shielded deep-groove ball bearing modeled as inner + outer races with a
+    recessed shield face.
+
+    Example::
+
+        from cadbuildr.stdlib.bearings import DeepGrooveBearing
+
+        DeepGrooveBearing(model="608")
+
+    Interfaces (default inputs, mm): ``bottom`` BearingFace at (0, 0, 0),
+    facing -Z; ``top`` BearingFace at (0, 0, 7), facing +Z; ``axis`` Bore at
+    (0, 0, 0), facing +Z.
+    """
+
     # bore (d), outer diameter (D), width (B)
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "623": {"d": 3.0, "D": 10.0, "B": 4.0},
@@ -52,6 +67,7 @@ class DeepGrooveBearing(Part):
         """Args:
         model: bearing designation (bore x outer diameter x width from ``TABLE``).
         """
+        model = pick("model", model, self.TABLE)
         if model not in self.TABLE:
             raise ValueError(f"Unknown bearing '{model}'.")
         b = self.TABLE[model]

@@ -85,10 +85,28 @@ class KeyedShaft(BomMixin, Part):
     Estimated: end chamfer 0.1 d (at most 1.5 mm); keyseat length default
     1.5 d (rounded to the DIN 6885 length series is left to the caller).
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import KeyedShaft
+
+        KeyedShaft(
+            diameter=20,
+            length=120,
+            keyseats="20,100",
+            grooves="40,80",
+        )
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    120), facing +Z; ``keyseat_<n>`` Keyseat (n = 0 to 1), facing +X;
+    ``groove_<n>_a`` PlaneFace (n = 0 to 1), facing +Z; ``groove_<n>_b``
+    PlaneFace (n = 0 to 1), facing -Z.
+
     Args:
         diameter: shaft diameter.
         length: shaft length.
-        keyseats: keyseat centre positions along the shaft (mm, comma separated).
+        keyseats: positions of the keyseat centres along the shaft (mm), any
+            comma-separated list, for example ``"20,100"``.
         keyseat_length: keyseat length (0 = 1.5 x diameter).
         grooves: DIN 471 ring-groove positions (groove centre, comma separated).
         chamfer: end chamfer (0 = automatic).
@@ -217,6 +235,15 @@ class ParallelKey(BomMixin, Part):
     Sources: DIN 6885-1 b x h by shaft diameter. Estimated: edge chamfer
     s = 0.25 mm (DIN 6885 s min 0.16 .. 0.4 by size), as a top-edge bevel.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import ParallelKey
+
+        ParallelKey(shaft_diameter=20, length=30)
+
+    Interfaces (default inputs, mm): ``bottom`` KeyFace at (0, 0, 0), facing
+    -Z.
+
     Args:
         shaft_diameter: shaft the key is for (selects b x h).
         length: key length.
@@ -270,6 +297,17 @@ class ClampCollar(BomMixin, Part):
     minor diameter ISO 261 / ISO 68-1 (cosmetic threads).
     Estimated: OD / width / screw size per bore (typical Ruland MCL / MSPC
     rows), slit width 0.5 mm, 0.4 mm edge chamfers.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import ClampCollar
+
+        ClampCollar(bore="10", pieces="one-piece")
+
+    Interfaces (default inputs, mm): ``screw_seat_0`` ScrewHole at (8.5, 3.05,
+    4.5), facing +Y; ``axis`` Bore at (0, 0, 0), facing +Z; ``bottom``
+    PlaneFace at (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0, 9), facing
+    +Z.
 
     Args:
         bore: shaft diameter.

@@ -7,6 +7,7 @@ from cadbuildr.foundation import Part, Sketch, Point, Circle, Extrusion, make_an
 from cadbuildr.foundation.interfaces import NemaBody, ScrewHole, Shaft, ShaftEnd
 from cadbuildr.foundation.library import Num, OneOf, part
 from cadbuildr.stdlib.common import BLACK_OXIDE
+from cadbuildr.stdlib.choices import pick
 
 
 @part(
@@ -19,6 +20,21 @@ from cadbuildr.stdlib.common import BLACK_OXIDE
     example={"frame": "NEMA17", "body_length": 40, "shaft_length": 24},
 )
 class StepperMotor(Part):
+    """Hybrid stepper motor: chamfered body, front boss, output shaft and four
+    mounting holes. Pick the frame and body length.
+
+    Example::
+
+        from cadbuildr.stdlib.examples.basics import StepperMotor
+
+        StepperMotor(frame="NEMA17", body_length=40, shaft_length=24)
+
+    Interfaces (default inputs, mm): ``mount_face`` NemaBody at (0, 0, 40),
+    facing +Z; ``shaft`` Shaft at (0, 0, 40), facing +Z; ``shaft_tip`` ShaftEnd
+    at (0, 0, 64), facing +Z; ``mount_hole_<n>`` ScrewHole (n = 0 to 3), facing
+    +Z.
+    """
+
     # body = frame size, pitch = mounting-hole spacing, boss_d, shaft_d, hole_d
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "NEMA14": {
@@ -55,6 +71,7 @@ class StepperMotor(Part):
         body_length: motor body length behind the mounting face.
         shaft_length: output shaft length beyond the mounting face.
         """
+        frame = pick("frame", frame, self.TABLE)
         if frame not in self.TABLE:
             raise ValueError(f"Unknown frame '{frame}'.")
         d = self.TABLE[frame]

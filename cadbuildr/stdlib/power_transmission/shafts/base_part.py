@@ -18,6 +18,19 @@ from cadbuildr.stdlib.common import add_axial_anchors
     example={"diameter": 10, "length": 100},
 )
 class Shaft(Part):
+    """Plain cylindrical shaft / round stock of the given diameter and length.
+
+    Example::
+
+        from cadbuildr.stdlib.gearbox.stage import Shaft
+
+        Shaft(diameter=8, length=100)
+
+    Interfaces (default inputs, mm): ``axis`` Shaft at (0, 0, 0), facing +Z;
+    ``end_a`` ShaftEnd at (0, 0, 0), facing -Z; ``end_b`` ShaftEnd at (0, 0,
+    100), facing +Z.
+    """
+
     def __init__(
         self,
         diameter: Num(min=3, max=40, step=1) = 10,

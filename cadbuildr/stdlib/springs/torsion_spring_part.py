@@ -57,6 +57,21 @@ class TorsionSpring(Part):
 
     Estimated: coil pitch 1.02 d (a small gap so the swept solid does not
     self-touch); legs are straight cylinders (no end bends).
+
+    Example::
+
+        from cadbuildr.stdlib.springs import TorsionSpring
+
+        TorsionSpring(
+            wire_diameter=1.0,
+            mean_diameter=8.0,
+            coils=5.25,
+            leg_length=20.0,
+        )
+
+    Interfaces (default inputs, mm): ``axis`` Bore at (0, 0, 0), facing +Z;
+    ``leg_a`` PlaneFace at (6, -25, 0.75), facing -Y; ``leg_b`` PlaneFace at
+    (-6, -25, 10.7), facing -Y.
     """
 
     WIRES: ClassVar = SPRING_WIRES

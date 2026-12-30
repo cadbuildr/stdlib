@@ -27,6 +27,7 @@ from cadbuildr.foundation.checks import Report, issue
 from cadbuildr.foundation.library import Num, OneOf
 from cadbuildr.stdlib._library import drives_assembly as assembly
 from cadbuildr.stdlib.actuators.stepper_motors.nema_stepper_part import StepperMotor
+from cadbuildr.stdlib.choices import pick
 
 from ._geom import Wheel, WrapPath, solve_monotone
 from .calc import belt_length, center_distance_for_belt, drive_report
@@ -151,8 +152,20 @@ class MotorBeltDrive(_Reporting, Assembly):
     tensioner (a smooth idler on the belt back, mid top span) is lowered
     until the path length is exactly the belt's pitch length.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import MotorBeltDrive
+
+        MotorBeltDrive(
+            profile="GT2-2M",
+            teeth_driver=20,
+            teeth_driven=60,
+            center_distance=120,
+        )
+
     Args:
-        profile: belt profile.
+        profile: belt profile, for example GT2-2M, HTD5M, T5 or XL (short names: GT2,
+            GT2-2, 3M, 5M, 8M).
         motor: NEMA frame (stdlib StepperMotor).
         teeth_driver: motor pulley teeth.
         teeth_driven: driven pulley teeth.
@@ -177,6 +190,7 @@ class MotorBeltDrive(_Reporting, Assembly):
         speed_rpm: Num(min=1, max=10000, step=1, unit="rpm") = 600,
         torque_nm: Num(min=0.01, max=100, step=0.01, unit="Nm") = 0.4,
     ):
+        motor = pick("motor", motor, MOTORS)
         prof = sync_profile(profile)
         z1, z2 = int(teeth_driver), int(teeth_driven)
         p = prof.pitch
@@ -331,6 +345,12 @@ class MotorBeltDrive(_Reporting, Assembly):
 class ChainDrive(_Reporting, Assembly):
     """Chain drive in the XY plane: shaft 1 at the origin, shaft 2 on +X.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import ChainDrive
+
+        ChainDrive(chain_number="40", teeth_1=15, teeth_2=30, links=60)
+
     Args:
         chain_number: chain (#25..#60, 06B..10B).
         teeth_1: driver sprocket teeth.
@@ -453,6 +473,15 @@ class ChainDrive(_Reporting, Assembly):
 class ChainDrivePair(ChainDrive):
     """Demo chain drive. Args:
     links: chain length in pitches (try 61 for the offset-link warning).
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import ChainDrivePair
+
+        ChainDrivePair(links=60)
+
+    Args:
+        links: number of chain links.
     """
 
     def __init__(
@@ -486,6 +515,12 @@ class GT2XYBeltPath(_Reporting, Assembly):
     slotted mount): its drop is solved so the 2 mm-pitch belt fits exactly.
     The loop is closed for the model; a real gantry belt is cut and clamped
     to the carriage.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import GT2XYBeltPath
+
+        GT2XYBeltPath(width=300, depth=200)
 
     Args:
         width: idler spacing along X.

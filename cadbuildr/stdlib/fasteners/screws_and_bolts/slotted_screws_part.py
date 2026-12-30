@@ -31,6 +31,19 @@ def _core_radius(radius: float, pitch: float, with_thread: bool) -> float:
     example={"size": "M4", "length": 16},
 )
 class CheeseHeadSlottedScrew(Fastener):
+    """Cylindrical head with a straight screwdriver slot — a classic slotted
+    machine screw.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import CheeseHeadSlottedScrew
+
+        CheeseHeadSlottedScrew(size="M4", length=16, with_thread=True)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 16),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # dk = head diameter, k = head height, n = slot width, t = slot depth
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {"dk": 5.5, "k": 2.0, "n": 0.8, "t": 0.85},
@@ -93,6 +106,19 @@ class CheeseHeadSlottedScrew(Fastener):
     example={"size": "M4", "length": 16},
 )
 class CountersunkSlottedScrew(Fastener):
+    """Flat 90° countersunk head with a straight screwdriver slot — sits flush
+    with the surface.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import CountersunkSlottedScrew
+
+        CountersunkSlottedScrew(size="M4", length=16, with_thread=True)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 16),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # dk = head diameter, k = head height, n = slot width, t = slot depth
     # ISO 2009 (DIN 963): dk = theoretical head diameter (max, the
     # countersink size), dka = actual head diameter (min), k = head height

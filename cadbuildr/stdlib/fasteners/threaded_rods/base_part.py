@@ -29,6 +29,18 @@ import math
     example={"diameter": 8, "length": 80, "thread_pitch": 1.25},
 )
 class ThreadedRod(Part):
+    """Fully-threaded metric rod; set the diameter, length and pitch directly.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ThreadedRod
+
+        ThreadedRod(diameter=8, length=80, thread_pitch=1.25)
+
+    Interfaces (default inputs, mm): ``end_a`` ScrewTip at (0, 0, 0), facing
+    -Z; ``end_b`` ScrewTip at (0, 0, 80), facing +Z.
+    """
+
     def __init__(
         self,
         diameter: Num(min=3, max=24, step=1) = 8,

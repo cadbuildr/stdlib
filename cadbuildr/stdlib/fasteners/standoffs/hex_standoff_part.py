@@ -46,6 +46,20 @@ Kind = Literal["female-female", "male-female"]
     example={"size": "M3", "length": 10, "kind": "male-female"},
 )
 class HexStandoff(Part):
+    """Hexagonal spacer that holds a PCB or panel off a base: female-female, or
+    male-female with a threaded stud.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import HexStandoff
+
+        HexStandoff(size="M3", length=10, kind="female-female")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` NutSeat at (0, 0, 10), facing +Z; ``stud_tip`` ScrewTip at (0,
+    0, 16), facing +Z.
+    """
+
     # waf = width across flats, stud = male stud length
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M2": {"waf": 4.0, "stud": 4.0},

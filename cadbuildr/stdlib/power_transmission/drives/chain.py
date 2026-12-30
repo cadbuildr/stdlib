@@ -168,6 +168,24 @@ class Sprocket(BomMixin, Part):
     gives the radius rx = p, ba = 0.1 .. 0.15 p); hub diameter (ANSI B29.1
     max hub p (cot(180/z) - 1) - 0.76, at least bore + 3 screw) and length.
 
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import Sprocket
+
+        Sprocket(
+            chain_number="25",
+            teeth=15,
+            hub_type="A",
+            bore=6,
+            bore_type="pilot",
+        )
+
+    Interfaces (default inputs, mm): ``set_screw_0`` ScrewHole at (16, 0,
+    14.8), facing +X; ``set_screw_1`` ScrewHole at (0, 16, 14.8), facing +Y;
+    ``axis`` Bore at (0, 0, 0), facing +Z; ``bottom`` PlaneFace at (0, 0, 0),
+    facing -Z; ``top`` PlaneFace at (0, 0, 22.3), facing +Z; ``pitch_plane``
+    PitchPlane at (0, 0, 3.65), facing +Z.
+
     Args:
         chain_number: ANSI (#25..#60) or ISO 606 B (06B..10B) chain.
         teeth: number of teeth.
@@ -512,6 +530,15 @@ class RollerChain(ChainLoop):
 
     Sources: ISO 606 Table 1 chain dimensions; length in pitches ISO 10823;
     the centre distance is solved so the chain closes exactly.
+
+    Example::
+
+        from cadbuildr.stdlib.power_transmission.drives import RollerChain
+
+        RollerChain(chain_number="40", teeth_1=15, teeth_2=30, links=60)
+
+    Interfaces (default inputs, mm): ``datum`` BeltDatum at (0, 0, 0), facing
+    +Z.
 
     Args:
         chain_number: ANSI (#25..#60) or ISO 606 B (06B..10B) chain.

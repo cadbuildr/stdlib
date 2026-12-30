@@ -33,7 +33,18 @@ from cadbuildr.stdlib.common import (
 class VWheel(Part):
     """Sources: OpenBuilds solid / mini V-wheel drawings (OD, width).
     Estimated: V flank depth; the two 625 bearings are merged into the
-    wheel body (5 mm bore)."""
+    wheel body (5 mm bore).
+
+    Example::
+
+        from cadbuildr.stdlib.linear_motion.rollers import VWheel
+
+        VWheel(model="solid")
+
+    Interfaces (default inputs, mm): ``axis`` Bore at (0, 0, 0), facing +Z;
+    ``bottom`` PlaneFace at (0, 0, 0), facing -Z; ``top`` PlaneFace at (0, 0,
+    10.23), facing +Z.
+    """
 
     # od = ridge tip diameter, w = width, flank = V depth, bore = bearing bore
     TABLE: ClassVar[dict[str, dict[str, float]]] = {

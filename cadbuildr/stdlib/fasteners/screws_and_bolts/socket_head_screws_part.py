@@ -34,7 +34,17 @@ def _core_radius(radius: float, pitch: float, with_thread: bool) -> float:
 class CountersunkSocketScrew(Fastener):
     """ISO 10642 has the larger head; DIN 7991 heads (3 mm radius for M3) are
     what many printed and older countersinks are drawn for. M2 comes with a
-    DIN 7991 head only."""
+    DIN 7991 head only.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import CountersunkSocketScrew
+
+        CountersunkSocketScrew(size="M6", length=20, with_thread=True)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 20),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
 
     # ISO 10642: dk = theoretical head diameter (max, the countersink
     # size), dka = actual head diameter (min), k = head height (max),
@@ -120,6 +130,19 @@ class CountersunkSocketScrew(Fastener):
     example={"size": "M6", "length": 16},
 )
 class ButtonHeadSocketScrew(Fastener):
+    """Low domed head with a hex (Allen) socket — a rounded, low-profile
+    alternative to the cap screw.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import ButtonHeadSocketScrew
+
+        ButtonHeadSocketScrew(size="M6", length=20, with_thread=True)
+
+    Interfaces (default inputs, mm): ``head_seat`` ScrewHead at (0, 0, 16),
+    facing -Z; ``tip`` ScrewTip at (0, 0, 0), facing -Z.
+    """
+
     # dk = head diameter, k = head height, s = socket width across flats, t = socket depth
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {"dk": 5.7, "k": 1.65, "s": 2.0, "t": 1.05},

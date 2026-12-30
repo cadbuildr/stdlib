@@ -25,6 +25,19 @@ def _washer_interfaces(washer, size: str, thickness: float) -> None:
     example={"size": "M6"},
 )
 class SplitLockWasher(Part):
+    """Square-section spring ring with a radial split that bites into the joint to
+    resist loosening.
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import SplitLockWasher
+
+        SplitLockWasher(size="M6")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` ScrewHole at (0, 0, 1.6), facing +Z.
+    """
+
     # d1 = inner dia, d2 = outer dia, s = section size (square wire)
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {"d1": 3.1, "d2": 6.2, "s": 0.8},
@@ -74,6 +87,19 @@ class SplitLockWasher(Part):
     example={"size": "M6"},
 )
 class FenderWasher(Washer):
+    """Oversized-OD flat washer that spreads load over a wide area (~3× the bolt
+    diameter).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import FenderWasher
+
+        FenderWasher(size="M6")
+
+    Interfaces (default inputs, mm): ``bottom`` NutSeat at (0, 0, 0), facing
+    -Z; ``top`` ScrewHole at (0, 0, 1.6), facing +Z.
+    """
+
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "M3": {"d1": 3.2, "d2": 9.0, "s": 0.8},
         "M4": {"d1": 4.3, "d2": 12.0, "s": 1.0},

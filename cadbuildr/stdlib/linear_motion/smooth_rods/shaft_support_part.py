@@ -25,6 +25,20 @@ from cadbuildr.stdlib.common import ALUMINIUM, rectangle_shape, require_option
     example={"model": "SK8"},
 )
 class ShaftSupport(Part):
+    """Aluminium rod-end support: a split clamp bore above a two-bolt foot that
+    holds a smooth rod parallel to the mounting face.
+
+    Example::
+
+        from cadbuildr.stdlib.linear_motion.smooth_rods.shaft_support_part import ShaftSupport
+
+        ShaftSupport(model="SK8")
+
+    Interfaces (default inputs, mm): ``bottom`` PlaneFace at (0, 0, 0), facing
+    -Z; ``rod_hole`` RodHole at (0, 7, 20), facing -Y; ``mount_hole_<n>``
+    ScrewHole (n = 0 to 1), facing +Z.
+    """
+
     # d = rod, h = centre height, H = overall height, W = foot width,
     # T = thickness along the rod, B = bolt spacing, foot = foot height
     TABLE: ClassVar[dict[str, dict]] = {

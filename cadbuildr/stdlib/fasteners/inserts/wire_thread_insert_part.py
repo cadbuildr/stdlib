@@ -82,7 +82,17 @@ class WireThreadInsert(Part):
 
     Estimated: the wire section is a rhombus (60° flanks are approximated
     by joining the inner and outer crest radii); the tang is a round bar
-    0.6 P thick; the installed coil is shown (no free-state oversize)."""
+    0.6 P thick; the installed coil is shown (no free-state oversize).
+
+    Example::
+
+        from cadbuildr.stdlib.fasteners import WireThreadInsert
+
+        WireThreadInsert(size="M4", length="1.5d")
+
+    Interfaces (default inputs, mm): ``seat`` InsertBody at (0, 0, 9), facing
+    +Z; ``top`` ScrewHole at (0, 0, 9), facing +Z.
+    """
 
     SIZES: ClassVar[dict[str, float]] = STI_DRILL
 

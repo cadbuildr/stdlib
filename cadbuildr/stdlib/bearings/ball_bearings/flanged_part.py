@@ -26,6 +26,21 @@ def _disc(part_, radius, z0, z1, cut=False):
     example={"model": "F608"},
 )
 class FlangedBearing(Part):
+    """Shielded deep-groove ball bearing with an outer-ring flange: press it into
+    a through bore and the flange sets its depth.
+
+    Example::
+
+        from cadbuildr.stdlib.bearings import FlangedBearing
+
+        FlangedBearing(model="F608")
+
+    Interfaces (default inputs, mm): ``bottom`` BearingFace at (0, 0, 0),
+    facing -Z; ``top`` BearingFace at (0, 0, 7), facing +Z; ``flange_seat``
+    BearingFace at (0, 0, 5.5), facing -Z; ``axis`` Bore at (0, 0, 0), facing
+    +Z.
+    """
+
     # d = bore, D = outer, B = width, Df = flange diameter, Bf = flange thickness
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "F623": {"d": 3.0, "D": 10.0, "B": 4.0, "Df": 11.5, "Bf": 1.0},
@@ -80,6 +95,20 @@ class FlangedBearing(Part):
     example={"model": "51100"},
 )
 class ThrustBearing(Part):
+    """Single-direction thrust ball bearing: shaft washer, ball cage and housing
+    washer, carrying axial load (turntables, lead-screw ends).
+
+    Example::
+
+        from cadbuildr.stdlib.bearings import ThrustBearing
+
+        ThrustBearing(model="51100")
+
+    Interfaces (default inputs, mm): ``bottom`` BearingFace at (0, 0, 0),
+    facing -Z; ``top`` BearingFace at (0, 0, 9), facing +Z; ``axis`` Bore at
+    (0, 0, 0), facing +Z.
+    """
+
     # d = bore, D = outer, T = height
     TABLE: ClassVar[dict[str, dict[str, float]]] = {
         "F8-16M": {"d": 8.0, "D": 16.0, "T": 5.0},

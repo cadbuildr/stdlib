@@ -194,6 +194,19 @@ class GoBildaChannel(_GoBildaPart, Part):
     it) and the diagonal holes slotted 0.49 mm outward; low-side walls with a
     hole every 8 mm, 8 mm from the web's outer face.
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaChannel
+
+        GoBildaChannel(sku="1120-0005-0144")
+
+    Interfaces (default inputs, mm): ``web_<n>`` GoBildaPatternThru (n = 0 to
+    4), facing -Z; ``web_<n>_r90`` GoBildaPatternThru (n = 0 to 4), facing -Z;
+    ``seat_web_<n>`` BearingSeat (n = 0 to 4), facing -Z; ``side_l_<n>``
+    GoBildaPatternThru (n = 0 to 4), facing -Y; ``seat_side_l_<n>`` BearingSeat
+    (n = 0 to 4), facing -Y; ``side_r_<n>`` GoBildaPatternThru (n = 0 to 4),
+    facing +Y; ``seat_side_r_<n>`` BearingSeat (n = 0 to 4), facing +Y.
+
     Args:
         sku: goBILDA part number; series, hole count and length follow it.
         use_vendor_step: use the vendor STEP from your cache instead of the
@@ -329,6 +342,15 @@ class GoBildaGridPlate(_GoBildaPart, Part):
 
     Estimated: 1116 aluminium thickness 2.5 mm; sharp corners.
 
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaGridPlate
+
+        GoBildaGridPlate(sku="1116-0040-0056")
+
+    Interfaces (default inputs, mm): ``top_2_3`` GoBildaPatternThru at (0, 0,
+    2.5), facing +Z; ``bottom_2_3`` GoBildaPatternThru at (0, 0, 0), facing -Z.
+
     Args:
         sku: goBILDA part number; hole counts, size, material follow it.
         use_vendor_step: use the vendor STEP from your cache instead of the
@@ -431,6 +453,12 @@ class GoBildaSonicHub(_GoBildaPart, Part):
     Estimated: pinch holes drawn as plain 4 mm holes through (the real ones
     are tapped on one side with a head counterbore on the other); threads
     are drawn at the 3.3 mm tap drill.
+
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaSonicHub
+
+        GoBildaSonicHub(sku="1309-0016-4008")
 
     Args:
         sku: goBILDA part number; the bore (8 mm REX, 8 mm round, 6 mm D) follows it.
@@ -569,6 +597,12 @@ class GoBildaNemaMount(_GoBildaPart, Part):
     Estimated: NEMA 8 / 11 / 14 drawn with the NEMA 17 disc and arm section
     and their own bolt circle; M2 / M2.5 clearance 2.2 / 2.7 mm; the 8 mm
     blind pockets under the clocked holes are not drawn.
+
+    Example::
+
+        from cadbuildr.stdlib.catalogs import GoBildaNemaMount
+
+        GoBildaNemaMount(sku="1700-0016-0017")
 
     Args:
         sku: goBILDA part number; the NEMA frame size follows it.

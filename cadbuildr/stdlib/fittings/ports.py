@@ -31,6 +31,7 @@ from cadbuildr.foundation.library import Num, OneOf, part
 from cadbuildr.stdlib.interfaces import Port, PortEnd
 from cadbuildr.stdlib.standards._common import StandardsError
 from cadbuildr.stdlib.standards.special_threads import pipe_thread
+from cadbuildr.stdlib.choices import pick
 
 from ._profile import BRASS, NICKEL, revolve
 
@@ -92,6 +93,12 @@ class ThreadedPortBoss(Part):
     ``Port(kind="thread", size=thread)``), ``base`` (z = 0, +Z down;
     ``PlaneFace``).
 
+    Example::
+
+        from cadbuildr.stdlib.fittings import ThreadedPortBoss
+
+        ThreadedPortBoss(thread="G1/4")
+
     Args:
         thread: BSP G size of the port.
         height: boss height.
@@ -104,6 +111,7 @@ class ThreadedPortBoss(Part):
         height: Num(min=6, max=60, step=0.5, unit="mm") = 12.0,
         depth: Num(min=3, max=40, step=0.5, unit="mm") = G_PORT_DEPTH,
     ):
+        thread = pick("thread", thread, G_THREADS)
         t = pipe_thread(thread)
         if t.tapered:
             raise StandardsError(f"{thread}: a port boss takes a parallel G thread")
@@ -155,11 +163,18 @@ class PortPlug(Part):
     Anchors: ``seat`` (head underside, +Z down into the port;
     ``PortEnd(kind="thread")``), ``top`` (+Z up; ``PlaneFace``).
 
+    Example::
+
+        from cadbuildr.stdlib.fittings import PortPlug
+
+        PortPlug(thread="G1/4")
+
     Args:
         thread: port thread (only G1/4 has a sourced head [S85]).
     """
 
     def __init__(self, thread: OneOf[["G1/4"]] = "G1/4"):
+        thread = pick("thread", thread, ["G1/4"])
         t = pipe_thread(thread)
         head_d, head_h = G14_PLUG_HEAD
         L = MALE_THREAD_LENGTH
@@ -223,6 +238,12 @@ class HoseBarb(Part):
     ``PortEnd(kind="thread")``), ``hose_end`` (barb tip, +Z up;
     ``PortEnd(kind="barb", size=hose_id)``).
 
+    Example::
+
+        from cadbuildr.stdlib.fittings import HoseBarb
+
+        HoseBarb(hose_id=10.0, thread="G1/4")
+
     Args:
         hose_id: hose inside diameter (the barb's nominal size).
         thread: male BSP G thread.
@@ -241,6 +262,7 @@ class HoseBarb(Part):
         ramp_angle: Num(min=5, max=45, step=1, unit="deg") = BARB_RAMP_ANGLE,
         thread_length: Num(min=2, max=20, step=0.5, unit="mm") = MALE_THREAD_LENGTH,
     ):
+        thread = pick("thread", thread, G_THREADS)
         t = pipe_thread(thread)
         d, n = float(hose_id), int(barbs)
         ridge = d * (1.0 + float(oversize))

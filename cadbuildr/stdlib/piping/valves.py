@@ -190,6 +190,17 @@ _CLASSES = [150, 300, 600]
 class GateValveEnvelope(ValveEnvelope):
     """Gate valve keep-out (rising stem, fully open).
 
+    Example::
+
+        from cadbuildr.stdlib.piping import GateValveEnvelope
+
+        GateValveEnvelope(nps="4", pressure_class=150)
+
+    Interfaces (default inputs, mm): ``bolt_a_<n>`` FlangeBoltHole (n = 0 to
+    7), facing +Z; ``face_a`` PipeEnd at (0, 0, -114.5), facing -Z;
+    ``bolt_b_<n>`` FlangeBoltHole (n = 0 to 7), facing -Z; ``face_b`` PipeEnd
+    at (0, 0, 114.5), facing +Z.
+
     Args:
         nps: nominal pipe size.
         pressure_class: 150, 300 or 600.
@@ -217,6 +228,17 @@ class GateValveEnvelope(ValveEnvelope):
 )
 class GlobeValveEnvelope(ValveEnvelope):
     """Globe valve keep-out (fully open).
+
+    Example::
+
+        from cadbuildr.stdlib.piping import GlobeValveEnvelope
+
+        GlobeValveEnvelope(nps="4", pressure_class=150)
+
+    Interfaces (default inputs, mm): ``bolt_a_<n>`` FlangeBoltHole (n = 0 to
+    7), facing +Z; ``face_a`` PipeEnd at (0, 0, -146), facing -Z;
+    ``bolt_b_<n>`` FlangeBoltHole (n = 0 to 7), facing -Z; ``face_b`` PipeEnd
+    at (0, 0, 146), facing +Z.
 
     Args:
         nps: nominal pipe size.
@@ -246,6 +268,17 @@ class GlobeValveEnvelope(ValveEnvelope):
 class BallValveEnvelope(ValveEnvelope):
     """Ball valve keep-out: the lever envelope is the full quarter-turn swing
     (a disc of the lever length).
+
+    Example::
+
+        from cadbuildr.stdlib.piping import BallValveEnvelope
+
+        BallValveEnvelope(nps="4", pressure_class=150)
+
+    Interfaces (default inputs, mm): ``bolt_a_<n>`` FlangeBoltHole (n = 0 to
+    7), facing +Z; ``face_a`` PipeEnd at (0, 0, -114.5), facing -Z;
+    ``bolt_b_<n>`` FlangeBoltHole (n = 0 to 7), facing -Z; ``face_b`` PipeEnd
+    at (0, 0, 114.5), facing +Z.
 
     Args:
         nps: nominal pipe size.
@@ -277,6 +310,17 @@ class BallValveEnvelope(ValveEnvelope):
 )
 class CheckValveEnvelope(ValveEnvelope):
     """Swing check valve keep-out (flow +Z).
+
+    Example::
+
+        from cadbuildr.stdlib.piping import CheckValveEnvelope
+
+        CheckValveEnvelope(nps="4", pressure_class=150)
+
+    Interfaces (default inputs, mm): ``bolt_a_<n>`` FlangeBoltHole (n = 0 to
+    7), facing +Z; ``face_a`` PipeEnd at (0, 0, -146), facing -Z;
+    ``bolt_b_<n>`` FlangeBoltHole (n = 0 to 7), facing -Z; ``face_b`` PipeEnd
+    at (0, 0, 146), facing +Z.
 
     Args:
         nps: nominal pipe size.

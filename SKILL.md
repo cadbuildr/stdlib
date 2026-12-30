@@ -10,7 +10,26 @@ hardware by hand: import it.**
 
 ## Quick start
 
-`pip install cadbuildr-stdlib` (pulls `cadbuildr-foundation`).
+`pip install cadbuildr-stdlib` (pulls `cadbuildr-foundation`). Start from a
+whole assembly when there is one, and set its options. A stepper with a belt
+reduction:
+
+```python
+from cadbuildr.foundation import show
+from cadbuildr.stdlib.power_transmission.drives import MotorBeltDrive
+
+drive = MotorBeltDrive(motor="NEMA17", profile="GT2-2M", teeth_driver=20,
+                       teeth_driven=60, center_distance=120, driven_bore=8)
+print(drive.check())
+show(drive)
+```
+
+Same place: `ChainDrive`, `JawCoupling`, `OldhamCoupling`; `GearStage` in
+`cadbuildr.stdlib.gearbox`, `FlangedJoint` in `cadbuildr.stdlib.piping`.
+A bought part by its number: `from_sku("gobilda:1120-0005-0144")`, found with
+`select(vendor="gobilda")`, both in `cadbuildr.stdlib.catalogs`.
+
+## Single parts and bolted joints
 
 ```python
 from cadbuildr.stdlib.fasteners import (
