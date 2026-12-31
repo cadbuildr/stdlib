@@ -35,7 +35,7 @@ import {
 } from "./catalog";
 import "./styles.css";
 
-const SCENE_BG = "#0e1216";
+const SCENE_BG = "#111111";
 const REPO_HTTPS = "https://github.com/cadbuildr/stdlib";
 const CATEGORY_ORDER = [
   "Fasteners",

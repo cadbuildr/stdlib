@@ -42,7 +42,7 @@ export function BuiltViewer(props: {
       <Canvas camera={{ position: props.cameraPosition, fov: props.fov, near: 0.1, far: 50000 }}>
         <color attach="background" args={[props.background]} />
         <ambientLight intensity={0.9} />
-        <hemisphereLight intensity={0.35} color="#ffffff" groundColor="#2a3238" />
+        <hemisphereLight intensity={0.35} color="#ffffff" groundColor="#2b2b2b" />
         <directionalLight intensity={1.0} position={[300, 500, 400]} />
         <Bounds key={props.modelKey} fit margin={1.3}>
           <MeshGroup
